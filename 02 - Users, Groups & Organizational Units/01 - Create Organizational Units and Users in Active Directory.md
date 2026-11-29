@@ -25,7 +25,8 @@ corp.test
     ├── OU=Groups                All security groups; type and scope shown by name (G_, DL_)
     ├── OU=Computers             Parent for workstation objects; redircmp default target
     │   ├── OU=Desktops          Fixed PCs; standard workstation GPOs
-    │   └── OU=Laptops           Mobile devices; BitLocker, Wi-Fi, VPN, power policies
+    │   ├── OU=Laptops           Mobile devices; BitLocker, Wi-Fi, VPN, power policies
+    │   └── OU=Kiosks            Single-purpose computers; automatic logon, restricted access and kiosk-specific GPOs
     ├── OU=Servers               Member servers; hardening and patching GPOs (no DCs here)
     └── OU=Service Accounts      Service accounts and gMSAs; no interactive logon, password policy exceptions
 ```
