@@ -36,7 +36,7 @@ Dedicated service account for automatic logon and website display.
 1. Create a new Windows Pro or Enterprise client.
 2. Rename it `KIOSK-01`.
 3. Join `KIOSK-01 ` to the active directory domain.
-4. On `DC01`, *Server Manager* → *Tools* → *Active Directory Users and Computers*.
+4. On `DC01`, open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 5. Move `KIOSK-01` to `Corp` → `Computers` → `Kiosk`.
 6. On `KIOSK-01`, sign-in as `svc_website`.
 
@@ -149,14 +149,13 @@ Computer Configuration
 ```
 
 7. Double-click *Deny log on locally*.
-8. Configure:
-9. Check *Define these policy settings* → **Add User or Group...** → **Browse...**.
-10. Add `GG_All-Employees`.
-11. Click **OK** → **OK** → **Apply** → **OK**.
-12. Return to Group Policy Management.
-13. Navigate to: `Forest: corp.tes`t → `Domains` → `corp.test` → `Corp` → `Computers`.
-14. Right-click `Computers` OU → **Link an Existing GPO...**.
-15. Select `Restrict Logon to Service Accounts` → **OK**.
+8. Check *Define these policy settings* → **Add User or Group...** → **Browse...**.
+9. Add `GG_All-Employees`.
+10. Click **OK** → **OK** → **Apply** → **OK**.
+11. Return to Group Policy Management.
+12. Navigate to: `Forest: corp.tes`t → `Domains` → `corp.test` → `Corp` → `Computers`.
+13. Right-click `Computers` OU → **Link an Existing GPO...**.
+14. Select `Restrict Logon to Service Accounts` → **OK**.
 
 ---
 ## 10 - Force the GPO on KIOSK-01
@@ -173,7 +172,7 @@ gpupdate /force
 gpresult /scope computer /r
 ```
 
-Expected output:
+Example output:
 
 ```
 RSOP data for  on KIOSK-01 : Logging Mode
