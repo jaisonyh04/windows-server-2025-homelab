@@ -13,18 +13,3 @@ Install the *Active Directory Domain Services (AD DS)* and *DNS Server* roles to
 7. DNS Server: Read the information → **Next**.
 8. Confirmation: Enable *Restart the destination server automatically if required* → **Yes** → **Install**.
 9. Wait for the installation to finish → **Close**.
-10. Open PowerShell:
-
-```powershell
-Get-WindowsFeature AD-Domain-Services,DNS
-```
-
-Expected output:
-
-```
-Display Name                                            Name                       Install State
-------------                                            ----                       -------------
-[X] Active Directory Domain Services                    AD-Domain-Services             Installed
-[X] DNS Server                                          DNS                            Installed
-```
-

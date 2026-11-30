@@ -1,150 +1,64 @@
-### Objective
+### Purpose
 
-Verify that `DC01` was successfully promoted to a Domain Controller and that essential Active Directory services are operational.
-
-Run the following commands in an elevated PowerShell session on `DC01`.
-
----
-## 1 - Report domain controller diagnostic errors
-
-```
-dcdiag /q
-```
-
-Expected result: No errors reported.
+Promoting a server to a domain controller is only half the job, a good administrator confirms the promotion actually succeeded before building on top of it. 
+In this lab, you'll verify that `DC01` is functioning as a domain controller for the `corp.test `domain by checking three places where a healthy DC should appear: the Domain Controllers OU in Active Directory Users and Computers, the server object under Default-First-Site-Name in Active Directory Sites and Services, and the DNS forward lookup zone for the domain, where the records that clients rely on to locate the DC are registered.
 
 ---
-## 2 - Perform detailed DNS diagnostics
+## 1 - Check the Domain Controllers OU
 
-```
-dcdiag /test:DNS /v
-```
+1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
+2. Expand `corp.test` → `Domain Controllers`.
+3. Right-click `DC01` → **Properties**.
+4. Review the settings and click **Cancel**.
+5. Close the window.
 
-Expected result: Relevant DNS tests pass.
-
----
-## 3 - Verify SYSVOL and NETLOGON shares
-
-```
-net share
-```
-
-Expected result: `SYSVOL` and `NETLOGON` are present.
+> [!NOTE]
+> **Domain Controllers OU**: 
+> Active Directory automatically creates this built-in organizational unit when a domain is created. 
+> It holds the computer accounts of the domain controllers in that domain.
 
 ---
-## 4 - Identify FSMO role holders
+## 2 - Check Active Directory Sites and Services
 
-```
-netdom query fsmo
-```
+1. Open *Server Manager* → *Tools* → *Active Directory Sites and Services*.
+2. Expand *Sites* → *Default-First-Site-Name* → *Servers*.
+3. Right-click `DC01` → **Properties**.
+4. Review the settings and click **Cancel**.
+5. Close the window.
 
-Expected result: All five roles are held by `DC01.corp.test`.
+> [!NOTE]
+> - **Active Directory Sites and Services**:
+> Is the Windows management console used to configure AD sites, IP subnets, and replication between domain controllers. 
+> - **Active Directory site**:
+> A site represents one or more well-connected IP subnets. 
+> Active Directory uses sites to help clients find a nearby domain controller and to manage replication between domain controllers.
+> - **Default-First-Site-Name**:
+> This is the initial site created when you set up a new Active Directory forest. 
+> In this lab, the DC01 server object appears under Sites → Default-First-Site-Name → Servers. 
+> This view shows which site DC01 belongs to.
 
----
-## 5 - Verify domain configuration
-
-```
-Get-ADDomain
-```
-
-Expected result: `DNSRoot: corp.test`, `NetBIOSName: CORP`, `DomainMode: Windows2025Domain`.
-
----
-## 6 - Verify forest configuration
-
-```
-Get-ADForest
-```
-
-Expected result: `RootDomain: corp.test`, `ForestMode: Windows2025Forest`.
 
 ---
-## 7 - Verify time synchronization
+## 3 - Check the DNS records
 
-```
-w32tm /query /status
-```
+1. Open *Server Manager* → *Tools* → *DNS*.
+2. Expand `DC01` → `Forward Lookup Zones` → `corp.test`.
+3. Confirm that `DC01` Host (A) record points to `10.10.10.10`.
+4. Under *Forward Lookup Zones* → `_msdcs.corp.test `→ `dc` → `_tcp`.
+5. Verify that the `_ldap` SRV record points to `dc01.corp.test`.
 
-Expected result: Valid time source and recent successful synchronization.
+> [!NOTE]
+> - **Forward Lookup Zones**:
+> These DNS zones answer queries that start with a name. In `corp.test`, the A record maps `dc01.corp.test` to `10.10.10.10`. 
+> Active Directory also registers **SRV** records, which clients query to find domain controllers that provide services such as LDAP and Kerberos.
+> 
 
----
-## 8 - Verify time source
 
-```
-w32tm /query /source
-```
-
-If the output is `Local CMOS Clock` or `Free-running System Clock`, Configure an external NTP source:
-
-```
-w32tm /config /manualpeerlist:"0.pool.ntp.org,0x8 1.pool.ntp.org,0x8 2.pool.ntp.org,0x8" /syncfromflags:manual /reliable:yes /update
-```
-
-### Final verification
-
-Run:
-
-```
-w32tm /query /configuration
-```
-
-Expected:
-
-```
-Type: NTP (Local)
-NtpServer: 0.pool.ntp.org,0x8 1.pool.ntp.org,0x8 2.pool.ntp.org,0x8 (Local)
-```
-
-Then:
-
-```
-w32tm /query /peers
-```
-
-Expected: Three configured NTP peers.
-
----
-## 9 - Verify critical Active Directory services
-
-```
-Get-Service NTDS,DNS,Netlogon,DFSR,KDC,W32Time
-```
-
-Expected result:
-
-```
-Status   Name               DisplayName
-------   ----               -----------
-Running  DFSR               DFS Replication
-Running  DNS                DNS Server
-Running  KDC                Kerberos Key Distribution Center
-Running  Netlogon           Netlogon
-Running  NTDS               Active Directory Domain Services
-Running  W32Time            Windows Time
-```
-
----
-## 10 - Verify Active Directory DNS SRV records
-
-```
-Resolve-DnsName -Name _ldap._tcp.dc._msdcs.corp.test -Type SRV
-```
-
-Expected: An SRV record pointing to `dc01.corp.test` on port 389.
-
----
-## 11 - Verify external DNS resolution
-
-```
-Resolve-DnsName microsoft.com -Server 10.10.10.10
-```
-
-Example output:
-
-```
-Name                                           Type   TTL   Section    IPAddress
-----                                           ----   ---   -------    ---------
-microsoft.com                                  AAAA   696   Answer     2603:1061:14:76::1
-microsoft.com                                  A      84    Answer     150.171.109.119
-```
-
+> [!NOTE]
+> Understanding Forward Lookup Zones with `nslookup`:
+> 
+> 1. `nslookup dc01.corp.test` — Start with a hostname. The configured DNS server returns `10.10.10.10` from the **Host (A) record** in the `corp.test` forward lookup zone.
+> 2. `nslookup 10.10.10.10` — Start with an IP address. The DNS server returns `dc01.corp.test` if the **PTR record** exists in the reverse lookup zone.
+> 3. `nslookup dc01.corp.test 10.10.10.10` — Repeat the forward lookup and explicitly ask `DC01`’s DNS service. The final `10.10.10.10` specifies which DNS server to query.
+> 
+> The first and third commands demonstrate **forward lookup** (`hostname → IP address`). The second demonstrates **reverse lookup** (`IP address → hostname`).
