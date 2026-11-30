@@ -1,6 +1,6 @@
 ### Purpose
 
-Create a private virtual network for the homelab, allowing communication between virtual machines and outbound Internet access through NAT.
+Create a private virtual network for the homelab.
 
 ---
 ## 1 - Create the Virtual Network
