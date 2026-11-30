@@ -20,10 +20,6 @@ Create the `corp.test` Active Directory domain by promoting `DC01` to a Domain C
 
 1. Forest functional level: `Windows Server 2025`.
 2. Domain functional level: `Windows Server 2025`.
-
-> [!NOTE]  
-> The Windows Server 2025 forest and domain functional levels enable the latest Active Directory capabilities but do not support domain controllers running earlier versions of Windows Server. This restriction does not affect domain-joined workstations or member servers.
-
 3. Domain Name System (DNS): `Enabled`.
 4. Global Catalog (GC): `Enabled`.
 5. Read Only Domain Controller (RODC): `Disabled`.
