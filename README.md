@@ -89,28 +89,28 @@ The lab documents domain deployment, user and group administration, workstation 
 ---
 ## 5. Homelab Infrastructure Layout
 
+```text
+Physical Machine
+┌────────────────────────────────────────────────────────────┐
+│ 🟦 Arch Linux Host                                         │
+│    KVM / QEMU / libvirt                                    │
+│                                                            │
+│ Virtual Network: corp.test (NAT, 10.10.10.0/24)             │
+│ Active Directory Domain: corp.test                         │
+│                                                            │
+│ 🟪 VM1 - DC01 (10.10.10.10)                                 │
+│          Windows Server 2025                              │
+│          Domain Controller · AD DS, DNS, SMB File Shares  │
+│                                                            │
+│ 🟩 VM2 - WIN11-01                                           │
+│          Windows 11 Pro                                    │
+│          Domain-joined IT Administrator Workstation       │
+│                                                            │
+│ 🟨 VM3 - KIOSK-01                                           │
+│          Kiosk Test Workstation                           │
+└────────────────────────────────────────────────────────────┘
 ```
-                                   Internet
-                                       │
-                                       │
-                               Arch Linux Host
-                             KVM / QEMU / libvirt
-                                       │
-                                corp.test (NAT)
-                                10.10.10.0/24
-                                       │
-                     ┌─────────────────┴─────────────────┐
-                     │                                   │
-                     │                                   │
-                DC01                             WIN11-01
-         Windows Server 2025                     Windows 11 Pro
-         Domain Controller                       IT Administrator Workstation \ Domain accounts
-                     │
-                     ├── DNS
-                     ├── Active Directory Domain Services
-                     ├── File Shares (SMB)
-                     
-```
+
 
 ---
 ## 6. Technical Documentation Workflow
