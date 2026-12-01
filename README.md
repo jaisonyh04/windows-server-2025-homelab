@@ -50,6 +50,12 @@ The lab documents domain deployment, user and group administration, workstation 
 - Preferred DNS server: `10.10.10.10`.
 <img width="1279" height="865" alt="image" src="https://github.com/user-attachments/assets/d01aa991-9a92-48f2-9f9b-7ac9a4082072" />
 
+#### KIOSK-01
+- Windows 10 Pro.
+- Kiosk Test Workstation.
+- Preferred DNS server: `10.10.10.10`.
+<img width="1277" height="864" alt="image" src="https://github.com/user-attachments/assets/2cb33f1d-ac41-4766-bccd-64547ac437ef" />
+
 ---
 
 ## 2. Tools and Technologies
