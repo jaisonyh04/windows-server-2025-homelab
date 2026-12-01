@@ -71,6 +71,8 @@ Approximate round trip times in milli-seconds:
 
 1. Press **Win** `+` **I** → Windows Update.
 2. `Check for updates`.
+3. Install all applicable updates and restart the Server if required.
+4. Check for updates again to verify that no applicable updates remain pending.
 
 ---
 ## 6. Verify Device Manager
