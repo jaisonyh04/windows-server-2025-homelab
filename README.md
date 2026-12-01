@@ -7,7 +7,7 @@ Deployment of a virtualized Windows Server 2025 Homelab with a domain controller
 The lab documents domain deployment, user and group administration, workstation management, and troubleshooting from initial diagnosis through resolution checks.
 
 ---
-## 1. Architecture
+## 1. Home Lab Infrastructure
 
 ### 1.1 Host Hardware
 - **Operating System**: Arch Linux.
@@ -87,7 +87,7 @@ The lab documents domain deployment, user and group administration, workstation 
 [ChatGPT](https://chatgpt.com/)
 
 ---
-## 5. Homelab Infrastructure Layout
+## 5. Homelab Architecture
 
 ```text
 Physical Machine
