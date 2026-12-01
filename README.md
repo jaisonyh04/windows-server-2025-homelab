@@ -52,13 +52,15 @@ The lab documents domain deployment, user and group administration, workstation 
 
 ---
 
-## 2. Windows Administration and Technologies Practiced
+## 2. Tools and Technologies
 
-- **Active Directory Domain Services and DNS**: Deployed the `corp.test` forest, joined `WIN11-01` to the domain, and documented domain controller checks for DNS, SYSVOL, NETLOGON, and FSMO roles.
-- **Identity and Access Management**: Created organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus SMB and NTFS permissions assigned through domain-local groups.
-- **Group Policy**: Documented six workstation policies covering drive mapping, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage. Also documented domain-wide and fine-grained password policies.
-- **Remote Server Administration Tools (RSAT)**: Set up RSAT on `WIN11-01` for remote administration.
-- **Windows Server Backup**: Documented Windows Server Backup configuration using a dedicated virtual disk.
+**Platforms and virtualization** — Arch Linux with KVM, QEMU, and libvirt hosts Windows Server 2025 (`DC01`) and Windows 11 Pro (`WIN11-01`) on a private NAT network.
+- **Active Directory Domain Services (AD DS) and DNS** — Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
+- **Active Directory administration** — Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
+- **Group Policy** — Documented workstation policies for mapped drives, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage.
+- **SMB and NTFS** — Managed file-share access through domain-local security groups using the AGDLP model.
+- **RSAT and Event Viewer** — Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
+- **Windows Server Backup** — Documented scheduled backups to a dedicated virtual disk and verified successful backup runs.
 
 ---
 ## 3. Troubleshooting
