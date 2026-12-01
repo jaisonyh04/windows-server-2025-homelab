@@ -67,6 +67,7 @@ The lab documents domain deployment, user and group administration, workstation 
 - **SMB and NTFS** — Managed file-share access through domain-local security groups using the AGDLP model.
 - **RSAT and Event Viewer** — Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
 - **Windows Server Backup** — Documented scheduled backups to a dedicated virtual disk and verified successful backup runs.
+- **Networking** — Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
 
 ---
 ## 3. Troubleshooting
