@@ -1,7 +1,6 @@
 ### Purpose
 
 Join the client to the `corp.test` domain.
-Configure `WIN11-01` as a dedicated administrative workstation.
 
 ---
 ## 1 - Configure DNS Server
@@ -16,7 +15,11 @@ Preferred DNS server: 10.10.10.10
 ```
 
 5. Click **OK** → **Close**.
-6. Run powershell as administrador:
+
+---
+## 2 - Verify Network Configuration
+ 
+ Run powershell as administrator:
 
 ```
 Get-NetIPConfiguration
@@ -36,88 +39,7 @@ DNSServer            : 10.10.10.10
 ```
 
 ---
-## 2 - Verify DNS Resolution
-
-Run powershell as administrador:
-
-```powershell
-Resolve-DnsName corp.test
-```
-
-Example output:
-
-```
-Name                                           Type   TTL   Section    IPAddress
-----                                           ----   ---   -------    ---------
-corp.test                                      A      600   Answer     10.10.10.10
-```
-
----
-## 3 - Validate DC discovery
-
-```
-nltest /dsgetdc:corp.test
-```
-
-Example output:
-
-```
-PS C:\Windows\system32> nltest /dsgetdc:corp.test
-           DC: \\DC01.corp.test
-      Address: \\10.10.10.10
-     Dom Guid: 961c26de-08c2-49b6-9309-9fcc274d979e
-     Dom Name: corp.test
-  Forest Name: corp.test
- Dc Site Name: Default-First-Site-Name
-Our Site Name: Default-First-Site-Name
-        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST 0x40000
-The command completed successfully
-```
-
----
-## 4 - Join the Domain
-
-1. Open: Settings → System → About → **Domain or workgroup**.
-2. Click **Change...**.
-3. Select: Domain.
-4. Enter: `corp.test`.
-5. Click **OK**.
-6. Username: `jaison-admin@corp.test`, Password: `<ADM_PASSWORD>`.
-7. Expected: Welcome to the corp.test domain.
-8. Restart.
----
-## 5 - Log On with a Domain Account
-
-1. Select: `Other User`
-2. Sign in using: Username: `jaison-admin@corp.test`, Password: `<ADM_PASSWORD>`.
-
----
-## 6 - Verify Domain Membership
-
-1. Open: Settings → System → About → **Domain or workgroup**.
-2. Run PowerShell as administrator:
-
-```
-systeminfo
-```
-
-or:
-
-```powershell
-Get-ComputerInfo |
-Select CsDomain, CsPartOfDomain
-```
-
-Expected output:
-
-```
-CsDomain    CsPartOfDomain
---------    --------------
-corp.test             True
-```
-
----
-## 7 - Verify Connectivity with the Domain
+## 3 - Verify Connectivity with the Domain
 
 1. Open PowerShell and run: 
 
@@ -142,8 +64,92 @@ Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 1ms, Average = 0ms
 ```
 
+
 ---
-## 8 - Verify the computer's trust relationship with Active Directory
+## 4 - Verify DNS Resolution
+
+Run powershell as administrador:
+
+```powershell
+Resolve-DnsName corp.test
+```
+
+Example output:
+
+```
+Name                                           Type   TTL   Section    IPAddress
+----                                           ----   ---   -------    ---------
+corp.test                                      A      600   Answer     10.10.10.10
+```
+
+---
+## 5 - Validate DC discovery
+
+```
+nltest /dsgetdc:corp.test
+```
+
+Example output:
+
+```
+PS C:\Windows\system32> nltest /dsgetdc:corp.test
+           DC: \\DC01.corp.test
+      Address: \\10.10.10.10
+     Dom Guid: 961c26de-08c2-49b6-9309-9fcc274d979e
+     Dom Name: corp.test
+  Forest Name: corp.test
+ Dc Site Name: Default-First-Site-Name
+Our Site Name: Default-First-Site-Name
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST 0x40000
+The command completed successfully
+```
+
+---
+## 6 - Join the Domain
+
+1. Open: Settings → System → About → **Domain or workgroup**.
+2. Click **Change...**.
+3. Select: Domain.
+4. Enter: `corp.test`.
+5. Click **OK**.
+6. Username: `jaison-admin@corp.test`, Password: `<ADM_PASSWORD>`.
+7. Expected: Welcome to the corp.test domain.
+8. Restart.
+
+
+---
+## 7 - Log On with a Domain Account
+
+1. Select: `Other User`
+2. Sign in using: Username: `jaison-admin@corp.test`, Password: `<ADM_PASSWORD>`.
+
+---
+## 8 - Verify Domain Membership
+
+1. Open: Settings → System → About → **Domain or workgroup**.
+2. Run PowerShell as administrator:
+
+```
+systeminfo
+```
+
+or:
+
+```powershell
+Get-ComputerInfo |
+Select CsDomain, CsPartOfDomain
+```
+
+Expected output:
+
+```
+CsDomain    CsPartOfDomain
+--------    --------------
+corp.test             True
+```
+
+---
+## 9 - Verify the computer's trust relationship with Active Directory
 
 Open PowerShell and run: 
 
@@ -158,7 +164,7 @@ True
 ```
 
 ---
-## 9 - Move WIN11-01 to the correct OU [IMPORTANT]
+## 10 - Move WIN11-01 to the correct OU [IMPORTANT]
 
 1. On `DC01`, open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to: `corp.test` → `Computers` (This is the default container).

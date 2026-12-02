@@ -78,17 +78,16 @@ Where:
 3. Select `DL_FS_IT_SysAdmins_RW` → **OK** → **OK**.
 4. Add each Global Group to its corresponding Domain Local Group.
 
-| Global Group    | Member of             |
-| --------------- | --------------------- |
-| GG_IT_SysAdmins | DL_FS_IT_SysAdmins_RW |
-| GG_IT_HelpDesk  | DL_FS_IT_HelpDesk_RW  |
-| GG_HR           | DL_FS_HR_RW           |
-| GG_Finance      | DL_FS_Finance_RW      |
-| GG_Operations   | DL_FS_Operations_RW   |
+| Global Group      | Member of               |
+| ----------------- | ----------------------- |
+| `GG_IT_SysAdmins` | `DL_FS_IT_SysAdmins_RW` |
+| `GG_IT_HelpDesk`  | `DL_FS_IT_HelpDesk_RW`  |
+| `GG_HR`           | `DL_FS_HR_RW`           |
+| `GG_Finance`      | `DL_FS_Finance_RW`      |
+| `GG_Operations`   | `DL_FS_Operations_RW`   |
 
 ---
-
-### **5 - Verify Group Membership**
+## 5 - Verify Group Membership
 
 1. Open Server Manager → Tools → Active Directory Users and Computers.
 2. Navigate to `corp.test` → `Corp` → `Groups`.
@@ -104,7 +103,7 @@ Where:
 >  
 >  **Accounts → Global Groups → Domain Local Groups → Permissions**
 
-## AGDLP example
+### AGDLP example
 
 ```
 User: Alice

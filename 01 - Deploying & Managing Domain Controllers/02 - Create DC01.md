@@ -24,19 +24,27 @@ Deploy and prepare `DC01` for its future role as the primary Domain Controller.
 > The `viostor` driver is used for VirtIO block storage, while `vioscsi` is used for VirtIO SCSI.
 
 ---
-## 1. Rename the Server
+## 1. Install VirtIO Guest Tools
+
+1. Open File Explorer → `This PC`.
+2. Open CD Drive: `virtio-win`.
+3. Run `virtio-win-guest-tools.exe`.
+
+---
+## 2. Rename the Server
 
 1. Press **Win `+` I** → **Home** → **Rename**.
 2. Type: `DC01`.
 3. Restart.
+
 ---
-## 2. Verify Time Zone
+## 3. Verify Time Zone
 
 1. Press **Win** `+` **I** → Time & language → Date & time.
 2. Check and set the time zone correctly.
 
 ---
-## 3. Verify external IP connectivity
+## 4. Verify External IP connectivity
 
 - Run powershell as administrator:
 
@@ -58,13 +66,6 @@ Ping statistics for 1.1.1.1:
 Approximate round trip times in milli-seconds:
     Minimum = 2ms, Maximum = 2ms, Average = 2ms
 ```
-
----
-## 4. Install VirtIO Guest Tools
-
-1. Open File Explorer → `This PC`.
-2. Open CD Drive: `virtio-win`.
-3. Run `virtio-win-guest-tools.exe`.
 
 ---
 ## 5. Update Windows

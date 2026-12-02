@@ -23,20 +23,27 @@ Deploy the primary Windows 11 client.
 > The `viostor` driver is used for VirtIO block storage, while `vioscsi` is used for VirtIO SCSI.
 
 ---
-## 1. Rename PC
+## 1. Install VirtIO Guest Tools
+
+1. Open File Explorer → `This PC`.
+2. Open CD Drive: `virtio-win`.
+3. Run `virtio-win-guest-tools.exe`.
+
+---
+## 2. Rename PC
 
 1. Press **Win `+` I** → Home → **Rename**.
 2. Type: `WIN11-01`.
 3. Restart.
 
 ---
-## 2. Time Zone
+## 3. Time Zone
 
 1. Press **Win** `+` **I** → Time & language → Date & time.
 2. Check and set the time zone correctly.
 
 ---
-## 3. Verify external IP connectivity
+## 4. Verify External IP connectivity
 
 - Run powershell as administrator:
 
@@ -44,12 +51,6 @@ Deploy the primary Windows 11 client.
 ping 1.1.1.1
 ```
 
----
-## 4. Install VirtIO Guest Tools
-
-1. Open File Explorer → `This PC`.
-2. Open CD Drive: `virtio-win`.
-3. Run `virtio-win-guest-tools.exe`.
 
 ---
 ## 5. Update Windows
