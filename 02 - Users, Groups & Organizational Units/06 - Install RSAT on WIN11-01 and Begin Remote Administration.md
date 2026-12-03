@@ -59,8 +59,8 @@ ProductVersion  : OS: 0.0.0 SP: 0.0 Stack: 3.0
 
 >A response confirms that `WIN11-01` can reach `DC01`’s WinRM endpoint.
 
-4. Press **Win** `+` **R** → `wf.msc` (*Windows Defender Firewall with Advanced Security*) → **Inbound rules**.
-5. Search and enable the following firewall group rules (Domain Profile):
+5. Press **Win** `+` **R** → `wf.msc` (*Windows Defender Firewall with Advanced Security*) → **Inbound rules**.
+6. Search and enable the following firewall group rules (Domain Profile):
   
   - Windows Remote Management (HTTP-In) 
   - Remote Event Log Management
