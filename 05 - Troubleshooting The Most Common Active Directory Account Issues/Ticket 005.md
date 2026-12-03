@@ -50,3 +50,6 @@ Where:
 | -------------- | ---------------------- | ------------------------------ |
 | Help Desk user | Can open the test file | ==🔴Access denied==            |
 | SysAdmin user  | Can open the test file | Can open the test license file |
+
+<img width="1277" height="764" alt="Screenshot_20261202_193240" src="https://github.com/user-attachments/assets/7b4e67bd-531c-4467-94c0-11e1c37e5b9d" />
+<img width="1276" height="764" alt="Screenshot_20261202_193536" src="https://github.com/user-attachments/assets/c16146bb-23d1-45f3-acbe-92f288dfc3bb" />
