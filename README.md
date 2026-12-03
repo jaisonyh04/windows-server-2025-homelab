@@ -77,6 +77,7 @@ The lab documents domain deployment, user and group administration, workstation 
 - **Group Policy application**: Used gpresult to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
 - **Windows Server Backup failure**: Documented recovery from a backup snap-in error, including schedule reconfiguration and a follow-up backup check.
 - **Low disk space on a Windows workstation**: Documented a Help Desk workflow for verifying free space, identifying large files and unused local profiles, and confirming with the user that affected applications work after cleanup.
+- **Application not responding (Ticket 007)**: Documented how to troubleshoot Zoom Workplace when it fails to open. The workflow uses Task Manager to end a stuck process, verifies that the app relaunches, and offers the browser client as a temporary workaround.
 
 ---
 ## 4. Learning Resources & Tools
