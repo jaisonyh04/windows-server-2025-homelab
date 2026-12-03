@@ -75,6 +75,7 @@ The lab documents domain deployment, user and group administration, workstation 
 - **Domain sign-in failures**: Documented four simulated Help Desk tickets covering account lockout, recurring lockout, disabled accounts, and expired accounts. Used Security Event ID 4740 to trace recurring lockouts and documented how to verify sign-in after remediation.
 - **Group Policy application**: Used gpresult to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
 - **Windows Server Backup failure**: Documented recovery from a backup snap-in error, including schedule reconfiguration and a follow-up backup check.
+- **Low disk space on a Windows workstation**: Documented a Help Desk workflow for verifying free space, identifying large files and unused local profiles, and confirming with the user that affected applications work after cleanup.
 
 ---
 ## 4. Learning Resources & Tools
