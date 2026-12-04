@@ -76,8 +76,6 @@ The lab documents domain deployment, user and group administration, workstation 
 - **Group Policy application**: Used `gpresult` to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
 - **Windows Server Backup failure**:  Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
 - **Share and NTFS Permissions**: Configured read-only access to the **Software** share for Help Desk and SysAdmins. Used NTFS permissions to restrict the **Licenses** subfolder to SysAdmins. Verified from `WIN11-01` that both teams could open files in **Software** and that Help Desk received **Access denied** when opening **Licenses**.
-- **Low disk space on a Windows workstation**: Documented how to troubleshoot low disk space on a Windows workstation. The procedure covers checking free space, removing temporary files and approved unused profiles, and confirming with the user that the affected applications work after cleanup.
-- **Application not responding**: Documented how to end a stuck Zoom process in Task Manager, verify that the app reopens, and use the browser client as a temporary workaround.
 
 ---
 ## 4. Learning Resources & Tools
