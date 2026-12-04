@@ -3,7 +3,7 @@
 Deploy and prepare `DC01` for its future role as the primary Domain Controller.
 
 ---
-## VM Configuration
+## 1 - Configure and Deploy the Virtual Machine
 
 | Hardware     | Configuration                                                |
 | ------------ | ------------------------------------------------------------ |
@@ -24,27 +24,27 @@ Deploy and prepare `DC01` for its future role as the primary Domain Controller.
 > The `viostor` driver is used for VirtIO block storage, while `vioscsi` is used for VirtIO SCSI.
 
 ---
-## 1. Install VirtIO Guest Tools
+## 2 - Install VirtIO Guest Tools
 
 1. Open File Explorer → `This PC`.
 2. Open CD Drive: `virtio-win`.
 3. Run `virtio-win-guest-tools.exe`.
 
 ---
-## 2. Rename the Server
+## 3 - Rename the Server
 
 1. Press **Win `+` I** → **Home** → **Rename**.
 2. Type: `DC01`.
 3. Restart.
 
 ---
-## 3. Verify Time Zone
+## 4 - Verify Time Zone
 
 1. Press **Win** `+` **I** → Time & language → Date & time.
 2. Check and set the time zone correctly.
 
 ---
-## 4. Verify External IP connectivity
+## 5 - Verify External IP connectivity
 
 - Run powershell as administrator:
 
@@ -68,7 +68,7 @@ Approximate round trip times in milli-seconds:
 ```
 
 ---
-## 5. Update Windows
+## 6 - Update Windows
 
 1. Press **Win** `+` **I** → Windows Update.
 2. `Check for updates`.
@@ -76,7 +76,7 @@ Approximate round trip times in milli-seconds:
 4. Check for updates again to verify that no applicable updates remain pending.
 
 ---
-## 6. Verify Device Manager
+## 7 - Verify Device Manager
 
 - Make sure there are no important devices marked with ⚠️ or `Unknown device`.
 
