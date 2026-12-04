@@ -72,9 +72,12 @@ The lab documents domain deployment, user and group administration, workstation 
 ---
 ## 3. Troubleshooting
 
-- **Domain sign-in failures**: Documented four simulated Help Desk tickets covering account lockout, recurring lockout, disabled accounts, and expired accounts. Used Security Event ID 4740 to trace recurring lockouts and documented how to verify sign-in after remediation.
-- **Group Policy application**: Used gpresult to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
-- **Windows Server Backup failure**: Documented recovery from a backup snap-in error, including schedule reconfiguration and a follow-up backup check.
+- **Domain sign-in failures**: Troubleshot four simulated Help Desk tickets covering account lockout, recurring lockout, disabled accounts, and expired accounts. Used Security Event ID 4740 to trace recurring lockouts and documented how to verify sign-in after remediation.
+- **Group Policy application**: Used `gpresult` to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
+- **Windows Server Backup failure**:  Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
+- **Share and NTFS Permissions**: Configured read-only access to the **Software** share for Help Desk and SysAdmins. Used NTFS permissions to restrict the **Licenses** subfolder to SysAdmins. Verified from `WIN11-01` that both teams could open files in **Software** and that Help Desk received **Access denied** when opening **Licenses**.
+- **Low disk space on a Windows workstation**: Documented how to troubleshoot low disk space on a Windows workstation. The procedure covers checking free space, removing temporary files and approved unused profiles, and confirming with the user that the affected applications work after cleanup.
+- **Application not responding**: Documented how to end a stuck Zoom process in Task Manager, verify that the app reopens, and use the browser client as a temporary workaround.
 
 ---
 ## 4. Learning Resources & Tools
@@ -104,19 +107,19 @@ Physical Machine
 │ 🟦 Arch Linux Host                                         │
 │    KVM / QEMU / libvirt                                    │
 │                                                            │
-│ Virtual Network: corp.test (NAT, 10.10.10.0/24)             │
+│ Virtual Network: corp.test (NAT, 10.10.10.0/24)            │
 │ Active Directory Domain: corp.test                         │
 │                                                            │
-│ 🟪 VM1 - DC01 (10.10.10.10)                                 │
-│          Windows Server 2025                              │
-│          Domain Controller · AD DS, DNS, SMB File Shares  │
+│ 🟪 VM1 - DC01 (10.10.10.10)                                │
+│          Windows Server 2025                               │
+│          Domain Controller · AD DS, DNS, SMB File Shares   │
 │                                                            │
-│ 🟩 VM2 - WIN11-01                                           │
+│ 🟩 VM2 - WIN11-01                                          │
 │          Windows 11 Pro                                    │
-│          Domain-joined IT Administrator Workstation       │
+│          Domain-joined IT Administrator Workstation        │
 │                                                            │
-│ 🟨 VM3 - KIOSK-01                                           │
-│          Kiosk Test Workstation                           │
+│ 🟨 VM3 - KIOSK-01                                          │
+│          Single-purpose computer / No human intervention   │
 └────────────────────────────────────────────────────────────┘
 ```
 
