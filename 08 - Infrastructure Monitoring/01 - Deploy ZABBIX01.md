@@ -1,5 +1,6 @@
 ### Purpose
 Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide centralized infrastructure monitoring for `DC01`.
+<img width="751" height="655" alt="Screenshot_20261203_184245" src="https://github.com/user-attachments/assets/0a901453-eb53-494c-881a-ecb2acd4c073" />
 
 ---
 ## 1 - Configure and Deploy the Virtual Machine
@@ -41,6 +42,10 @@ Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide c
 | Name servers   | `10.10.10.10`   |
 | Search domains | `corp.test`     |
 
+
+<img width="1227" height="759" alt="Screenshot_20261203_191941" src="https://github.com/user-attachments/assets/d200d6a1-e167-4f28-b4a8-64a2b3c4cdef" />
+
+
 3. Select **Save** → **Done**.
 
 > [!NOTE]
@@ -68,6 +73,7 @@ Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide c
 5. Review the storage configuration.
 6. Select **Done**.
 7. Confirm the destructive action by selecting **Continue**.
+<img width="1227" height="756" alt="Screenshot_20261203_192134" src="https://github.com/user-attachments/assets/22422deb-5da6-4d8f-95e3-925a6efc4663" />
 
 ---
 ## 8 - Profile Configuration
@@ -78,6 +84,7 @@ Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide c
 4. Password: `<ADM_PASSWORD>`.
 5. Confirm the password.
 6. Select **Done**.
+<img width="1229" height="758" alt="Screenshot_20261203_192949" src="https://github.com/user-attachments/assets/ba5beb3c-680a-4b97-9ba3-55e90511d19e" />
 
 ---
 ## 9 - Upgrade to Ubuntu Pro
@@ -107,6 +114,7 @@ Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide c
 2. Select **Reboot Now**.
 3. Remove the installation media if prompted.
 4. Log in using the `sysadmin` account.
+<img width="1275" height="766" alt="Screenshot_20261203_193644" src="https://github.com/user-attachments/assets/00a82796-d878-48ba-9004-8046c9aa1811" />
 
 ---
 ## 13 - Verify the Installation
