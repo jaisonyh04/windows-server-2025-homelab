@@ -66,6 +66,7 @@ The lab documents domain deployment, user and group administration, workstation 
 - Apache web server for the Zabbix frontend.
 - IP address: `10.10.10.20`.
 - Monitored host: `DC01` via Zabbix Agent.
+<img width="1276" height="862" alt="image" src="https://github.com/user-attachments/assets/03bff946-09d5-4d1f-80c5-5a7595c90c67" />
 
 ---
 
