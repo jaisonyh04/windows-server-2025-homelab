@@ -177,5 +177,5 @@ proxy_fcgi_module (shared)
 6. Navigate to **Monitoring → Latest data**.
 7. Select the `Zabbix server` host.
 8. Verify that monitoring metrics are being collected.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a3f8a7af-6a02-4e29-ac19-32ff45ce7bb2" />
 
----
