@@ -116,7 +116,7 @@ proxy_fcgi_module (shared)
 ## 5 - Settings
 
 1. Zabbix server name: `zabbix01`.
-2. Default time zone: `America/Costa_Rica`.
+2. Default time zone: `<REGION>/<COUNTRY>`.
 3. Default theme: **Dark**.
 4. Encrypt connections from Web interface: **Disabled**.
 5. Click **Next step**.
