@@ -108,4 +108,5 @@ Expected monitoring metrics include:
 8. Return to `DC01` and start the `Zabbix Agent` service.
 9. Verify that the availability indicator returns to green and the problem is resolved.
 
+<img width="1202" height="280" alt="Screenshot_20261204_205724" src="https://github.com/user-attachments/assets/cddeda6a-99e3-41e5-9de0-50c9001a60c4" />
 
