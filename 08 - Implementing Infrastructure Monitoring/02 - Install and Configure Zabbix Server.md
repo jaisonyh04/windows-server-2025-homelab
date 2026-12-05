@@ -203,7 +203,7 @@ active
 ### 7.2 - Verify listening ports
 
 ```
-sudo ss -lntp
+sudo ss -lnt
 ```
 
 Expected listening ports:

@@ -42,12 +42,14 @@ The lab documents domain deployment, user and group administration, workstation 
 - Subnet mask: `255.255.255.0`.
 - DefaultGateway: `10.10.10.1`.
 - Preferred DNS server: `10.10.10.10`.
+
 <img width="1279" height="864" alt="image" src="https://github.com/user-attachments/assets/76677e2e-def9-4fdb-aaae-067174473c8e" />
 
 #### WIN11-01
 - Windows 11 Pro.
 - Domain Client / IT Administrator Workstation.
 - Preferred DNS server: `10.10.10.10`.
+
 <img width="1279" height="865" alt="image" src="https://github.com/user-attachments/assets/d01aa991-9a92-48f2-9f9b-7ac9a4082072" />
 
 #### KIOSK-01
@@ -56,18 +58,28 @@ The lab documents domain deployment, user and group administration, workstation 
 - Preferred DNS server: `10.10.10.10`.
 <img width="1277" height="864" alt="image" src="https://github.com/user-attachments/assets/2cb33f1d-ac41-4766-bccd-64547ac437ef" />
 
+
+#### ZABBIX01
+- Ubuntu Server 26.04.1 LTS.
+- Zabbix Server for infrastructure monitoring.
+- PostgreSQL database.
+- Apache web server for the Zabbix frontend.
+- IP address: `10.10.10.20`.
+- Monitored host: `DC01` via Zabbix Agent.
+
 ---
 
 ## 2. Tools and Technologies
 
-- **Platforms and virtualization** — Arch Linux with KVM, QEMU, and libvirt hosts Windows Server 2025 (`DC01`) and Windows 11 Pro (`WIN11-01`) on a private NAT network.
-- **Active Directory Domain Services (AD DS) and DNS** — Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
-- **Active Directory administration** — Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
-- **Group Policy** — Documented workstation policies for mapped drives, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage.
-- **SMB and NTFS** — Managed file-share access through domain-local security groups using the AGDLP model.
-- **RSAT and Event Viewer** — Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
-- **Windows Server Backup** — Documented scheduled backups to a dedicated virtual disk and verified successful backup runs.
-- **Networking** — Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
+- **Platforms and virtualization**: Arch Linux with KVM, QEMU, and libvirt hosts Windows Server 2025 (`DC01`), Windows 11 Pro (`WIN11-01`), Windows 10 Pro (`KIOSK-01`), and Ubuntu Server (`ZABBIX01`) on the `corp.test` NAT network.
+- **Active Directory Domain Services (AD DS) and DNS**: Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
+- **Active Directory administration**: Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
+- **Group Policy**: Documented workstation policies for mapped drives, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage.
+- **SMB and NTFS**: Managed file-share access through domain-local security groups using the AGDLP model.
+- **RSAT and Event Viewer**: Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
+- **Windows Server Backup**: Documented scheduled backups to a dedicated virtual disk and verified successful backup runs.
+- **Networking**: Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
+- **Infrastructure monitoring**: Used Zabbix Server on Ubuntu Server (`ZABBIX01`) to monitor `DC01` through Zabbix Agent. PostgreSQL stores monitoring data, and Apache serves the Zabbix web interface.
 
 ---
 ## 3. Troubleshooting
@@ -99,26 +111,37 @@ The lab documents domain deployment, user and group administration, workstation 
 ---
 ## 5. Homelab Architecture
 
-```text
+```
 Physical Machine
-┌────────────────────────────────────────────────────────────┐
-│ 🟦 Arch Linux Host                                         │
-│    KVM / QEMU / libvirt                                    │
-│                                                            │
-│ Virtual Network: corp.test (NAT, 10.10.10.0/24)            │
-│ Active Directory Domain: corp.test                         │
-│                                                            │
-│ 🟪 VM1 - DC01 (10.10.10.10)                                │
-│          Windows Server 2025                               │
-│          Domain Controller · AD DS, DNS, SMB File Shares   │
-│                                                            │
-│ 🟩 VM2 - WIN11-01                                          │
-│          Windows 11 Pro                                    │
-│          Domain-joined IT Administrator Workstation        │
-│                                                            │
-│ 🟨 VM3 - KIOSK-01                                          │
-│          Single-purpose computer / No human intervention   │
-└────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│ OS: Arch Linux                                               │
+│ CPU: Intel Core i5-12400F (6 cores / 12 threads)             │
+│ GPU: NVIDIA GeForce RTX 3070 (8 GB VRAM)                     │
+│ RAM: 16 GB                                                   │
+│ Virtualization: KVM / QEMU / libvirt                         │
+│                                                              │
+│                                                              │
+│ Virtual Network: corp.test (NAT, 10.10.10.0/24)              │
+│ Active Directory Domain: corp.test                           │
+│                                                              │
+│ VM1 - DC01 (10.10.10.10)                                     │
+│       Windows Server 2025                                    │
+│       Domain Controller · AD DS, DNS, SMB File Shares        │
+│       Zabbix Agent                                           │
+│                                                              │
+│ VM2 - WIN11-01                                               │
+│       Windows 11 Pro                                         │
+│       Domain-joined IT Administrator Workstation             │
+│                                                              │
+│ VM3 - KIOSK-01                                               │
+│       Windows 10 Pro                                         │
+│       Kiosk Test Workstation                                 │
+│                                                              │
+│ VM4 - ZABBIX01 (10.10.10.20)                                 │
+│       Ubuntu Server 26.04.1 LTS                              │
+│       Zabbix Server · PostgreSQL · Apache                    │
+│       Monitors DC01 through Zabbix Agent                     │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 

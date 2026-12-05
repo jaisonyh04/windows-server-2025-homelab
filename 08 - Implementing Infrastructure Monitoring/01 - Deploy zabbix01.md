@@ -1,6 +1,6 @@
 ### Purpose
 Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide centralized infrastructure monitoring for `DC01`.
-<img width="1343" height="1171" alt="KVM Monitoring Network Diagram" src="https://github.com/user-attachments/assets/0fa77ad6-7298-44ee-8e55-abc9503b3163" />
+
 
 ---
 ## 1 - Configure and Deploy the Virtual Machine
