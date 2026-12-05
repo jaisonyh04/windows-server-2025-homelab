@@ -1,5 +1,5 @@
 ### Purpose
-Deploy an Ubuntu Server virtual machine on KVM/QEMU to host Zabbix and provide centralized infrastructure monitoring for `DC01`.
+Deploy Zabbix01 TO provide centralized infrastructure monitoring for `DC01`.
 
 
 ---
