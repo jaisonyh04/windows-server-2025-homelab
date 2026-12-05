@@ -1,5 +1,5 @@
 ### Purpose
-Deploy Zabbix01 TO provide centralized infrastructure monitoring for `DC01`.
+Deploy `Zabbix01` TO provide centralized infrastructure monitoring for `DC01`.
 
 
 ---
