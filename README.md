@@ -4,8 +4,6 @@
 
 Deployment of a virtualized Windows Server 2025 Homelab with a domain controller and a client on Arch Linux to practice Windows administration and IT support. 
 
-The lab documents domain deployment, user and group administration, workstation management, and troubleshooting from initial diagnosis through resolution checks.
-
 ---
 ## 1. Home Lab Infrastructure
 
