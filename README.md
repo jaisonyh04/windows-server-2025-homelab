@@ -2,6 +2,7 @@
 
 # Windows Server 2025 Homelab
 
+### Purpose
 Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practice Windows administration and IT support. 
 
 ---
