@@ -109,4 +109,5 @@ Expected monitoring metrics include:
 9. Verify that the availability indicator returns to green and the problem is resolved.
 
 <img width="1202" height="280" alt="Screenshot_20261204_205724" src="https://github.com/user-attachments/assets/cddeda6a-99e3-41e5-9de0-50c9001a60c4" />
+<img width="1265" height="134" alt="Screenshot_20261204_213052" src="https://github.com/user-attachments/assets/43251d9d-4b80-4299-ae62-704f52ef2d0b" />
 
