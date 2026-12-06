@@ -53,7 +53,20 @@ Deploy the primary Windows 11 client.
 ```powershell
 ping 1.1.1.1
 ```
+Example output:
 
+```powershell
+Pinging 1.1.1.1 with 32 bytes of data:
+Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
+Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
+Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
+Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
+
+Ping statistics for 1.1.1.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 2ms, Maximum = 2ms, Average = 2ms
+```
 
 ---
 ## 6 - Update Windows
