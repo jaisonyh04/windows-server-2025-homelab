@@ -1,5 +1,6 @@
 ### Purpose
 
+Prepare `DC01` for its future role as the primary Domain Controller.
 Assign a permanent IP address to `DC01`.
 
 > [!IMPORTANT]
