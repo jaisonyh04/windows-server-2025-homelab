@@ -1,6 +1,6 @@
 ### Purpose
 
-Deploy and prepare `DC01` for its future role as the primary Domain Controller.
+Turn a standalone Windows Server into a working domain.
 
 ---
 ## 1 - Configure and Deploy the Virtual Machine
