@@ -177,3 +177,6 @@ On Zabbix:
 > The configured `skip` parameter ignores historical events. 
 > The empty **Last value** is therefore expected until a new matching event is collected.
 
+<img width="1278" height="719" alt="Screenshot_20261206_150251" src="https://github.com/user-attachments/assets/431268f8-e83d-41be-b4d9-63e63c1e5945" />
+<img width="1734" height="567" alt="Screenshot_20261206_150152" src="https://github.com/user-attachments/assets/7ae3e811-4b85-4110-9ed5-80707cf12bcf" />
+<img width="1735" height="423" alt="Screenshot_20261206_150405" src="https://github.com/user-attachments/assets/b4be9e1d-57d6-4830-87ac-812f72e17b09" />
