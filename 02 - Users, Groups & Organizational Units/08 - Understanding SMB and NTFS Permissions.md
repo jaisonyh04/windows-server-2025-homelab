@@ -9,7 +9,9 @@ Understand how *SMB Share* and *NTFS permissions* work together to control acces
 |SMB Share Permissions|Control access to shared folders over the network.|Network access|
 |NTFS Permissions|Control access to files and folders at the filesystem level.|Local and network access|
 
-When accessing a shared folder over the network, both SMB and NTFS permissions apply. The effective access is determined by the most restrictive combination.
+> [!important]
+> When accessing a shared folder over the network, both **SMB** and **NTFS** permissions apply. 
+> **The effective access is determined by the most restrictive combination**.
 
 ### 1.1 Permission Levels
 

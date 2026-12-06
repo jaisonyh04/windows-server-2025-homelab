@@ -1,7 +1,6 @@
 ### Purpose
 
 Promoting a server to a domain controller is only half the job, a good administrator confirms the promotion actually succeeded before building on top of it. 
-In this lab, you'll verify that `DC01` is functioning as a domain controller for the `corp.test `domain by checking three places where a healthy DC should appear: the Domain Controllers OU in Active Directory Users and Computers, the server object under Default-First-Site-Name in Active Directory Sites and Services, and the DNS forward lookup zone for the domain, where the records that clients rely on to locate the DC are registered.
 
 ---
 ## 1 - Check the Domain Controllers OU
