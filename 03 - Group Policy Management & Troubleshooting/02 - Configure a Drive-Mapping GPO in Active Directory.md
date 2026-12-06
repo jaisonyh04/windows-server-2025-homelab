@@ -46,13 +46,13 @@ Map network drives for users when they log in.
 3. Open the mapped drive and verify that the user can access the shared folder.
 4. Open PowerShell and run:
 
-```
+```powershell
 gpresult /scope user /r
 ```
 
 Expected output:
 
-```
+```powershell
  Applied Group Policy Objects
     -----------------------------
         DriveMapping-HR

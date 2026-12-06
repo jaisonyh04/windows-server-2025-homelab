@@ -38,13 +38,13 @@ User Configuration
 3. Press `Win` + `I` (Settings) and verify that access is blocked.
 4. Open PowerShell and run:
 
-```
+```powershell
 gpresult /scope user /r
 ```
 
 Expected output:
 
-```
+```powershell
  Applied Group Policy Objects
     -----------------------------
         Restrict Control Panel

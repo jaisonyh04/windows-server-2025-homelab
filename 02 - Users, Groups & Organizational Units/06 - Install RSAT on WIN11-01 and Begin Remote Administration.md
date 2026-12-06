@@ -44,13 +44,13 @@ To use Remote Server Administration Tools, you need the following prerequisites:
 3. If it is `Disabled`, select the setting and enable it.
 4. From PowerShell on `WIN11-01`, run the following command: 
 
-```
+```powershell
 Test-WSMan dc01.corp.test
 ```
 
 Example output:
 
-```
+```powershell
 wsmid           : http://schemas.dmtf.org/wbem/wsman/identity/1/wsmanidentity.xsd
 ProtocolVersion : http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd
 ProductVendor   : Microsoft Corporation

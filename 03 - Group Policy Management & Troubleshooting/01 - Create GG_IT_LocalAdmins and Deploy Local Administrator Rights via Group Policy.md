@@ -40,14 +40,14 @@ Centrally manage local administrator rights on domain-joined workstations using 
 1. On `WIN11-01` sign in as: `CORP\jsmith`.
 2. Run Command Prompt and type:
 
-```
+```powershell
 gpupdate /force
 whoami /groups
 ```
 
 Expected output:
 
-```
+```powershell
 Computer Policy update has completed successfully.
 User Policy update has completed successfully.
 BUILTIN\Administrators

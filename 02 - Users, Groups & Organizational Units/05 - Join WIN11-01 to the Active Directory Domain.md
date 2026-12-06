@@ -21,13 +21,13 @@ Preferred DNS server: 10.10.10.10
  
  Run powershell as administrator:
 
-```
+```powershell
 Get-NetIPConfiguration
 ```
 
 Example output:
 
-```
+```powershell
 InterfaceAlias       : Ethernet
 InterfaceIndex       : 5
 InterfaceDescription : Intel(R) 82574L Gigabit Network Connection
@@ -43,13 +43,13 @@ DNSServer            : 10.10.10.10
 
 1. Open PowerShell and run: 
 
-```
+```powershell
 ping DC01
 ```
 
 Example Output:
 
-```
+```powershell
 PS C:\WINDOWS\system32> ping DC01
 
 Pinging dc01.corp.test [10.10.10.10] with 32 bytes of data:
@@ -76,7 +76,7 @@ Resolve-DnsName corp.test
 
 Example output:
 
-```
+```powershell
 Name                                           Type   TTL   Section    IPAddress
 ----                                           ----   ---   -------    ---------
 corp.test                                      A      600   Answer     10.10.10.10
@@ -85,13 +85,13 @@ corp.test                                      A      600   Answer     10.10.10.
 ---
 ## 5 - Validate DC discovery
 
-```
+```powershell
 nltest /dsgetdc:corp.test
 ```
 
 Example output:
 
-```
+```powershell
 PS C:\Windows\system32> nltest /dsgetdc:corp.test
            DC: \\DC01.corp.test
       Address: \\10.10.10.10
@@ -129,7 +129,7 @@ The command completed successfully
 1. Open: Settings → System → About → **Domain or workgroup**.
 2. Run PowerShell as administrator:
 
-```
+```powershell
 systeminfo
 ```
 
@@ -142,7 +142,7 @@ Select CsDomain, CsPartOfDomain
 
 Expected output:
 
-```
+```powershell
 CsDomain    CsPartOfDomain
 --------    --------------
 corp.test             True
@@ -153,13 +153,13 @@ corp.test             True
 
 Open PowerShell and run: 
 
-```
+```powershell
 Test-ComputerSecureChannel -Verbose
 ```
 
 Expected result:
 
-```
+```powershell
 True
 ```
 

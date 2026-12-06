@@ -31,13 +31,13 @@ Preferred DNS server: 10.10.10.10
 
 Run powershell as administrator:
 
-```
+```powershell
 Get-NetIPConfiguration
 ```
 
 Example output:
 
-```
+```powershell
 InterfaceAlias       : Ethernet
 InterfaceIndex       : 4
 InterfaceDescription : Intel(R) 82574L Gigabit Network Connection
@@ -51,13 +51,13 @@ DNSServer            : 10.10.10.10
 ---
 ## 3 - Verify Network Connectivity
 
-```
+```powershell
 Test-NetConnection 10.10.10.1
 ```
 
 Example output:
 
-```
+```powershell
 ComputerName           : 10.10.10.1                                                                                    
 RemoteAddress          : 10.10.10.1                                
 InterfaceAlias         : Ethernet

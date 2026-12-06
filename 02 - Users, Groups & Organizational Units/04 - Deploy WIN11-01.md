@@ -35,6 +35,9 @@ Deploy the primary Windows 11 client.
 1. Press **Win `+` I** → Home → **Rename**.
 2. Type: `WIN11-01`.
 3. Restart.
+4. After restart, Press `Win + R` → `cmd`.
+5. Enter: `hostname`.
+6. Expected result: `WIN11-01`.
 
 ---
 ## 4 - Time Zone
@@ -47,7 +50,7 @@ Deploy the primary Windows 11 client.
 
 - Run powershell as administrator:
 
-```
+```powershell
 ping 1.1.1.1
 ```
 

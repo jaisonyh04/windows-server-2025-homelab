@@ -70,13 +70,13 @@ On `DC01`, open PowerShell as Administrator.
 
 1. Verify Active Directory health:
 
-```
+```powershell
 dcdiag /s:DC01
 ```
 
 2. Verify DNS functionality and record registration:
 
-```
+```powershell
 dcdiag /s:DC01 /test:DNS /DnsRecordRegistration
 ```
 

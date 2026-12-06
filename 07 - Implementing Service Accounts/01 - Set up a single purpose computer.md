@@ -162,19 +162,19 @@ Computer Configuration
 
 1. On `KIOSK-01`, open an elevated PowerShell session: 
 
-```
+```powershell
 gpupdate /force
 ```
 
 2. Verify that the GPO has been applied:
 
-```
+```powershell
 gpresult /scope computer /r
 ```
 
 Example output:
 
-```
+```powershell
 RSOP data for  on KIOSK-01 : Logging Mode
 ------------------------------------------
 

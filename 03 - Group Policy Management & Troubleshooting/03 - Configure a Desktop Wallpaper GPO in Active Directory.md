@@ -62,13 +62,13 @@ Apply a default desktop wallpaper to domain users.
 3. Verify that the **Background** settings are disabled (Settings → Personalization → Background).
 4. Open PowerShell and run:
 
-```
+```powershell
 gpresult /scope user /r
 ```
 
 Expected output:
 
-```
+```powershell
  Applied Group Policy Objects
     -----------------------------
         Desktop Wallpaper

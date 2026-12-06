@@ -89,7 +89,7 @@ Verification (PowerShell):
 
 On `WIN11-01`:
 
-```
+```powershell
 Get-SmbShare -Special $true
 ```
 
@@ -97,7 +97,7 @@ Lists the special SMB shares on the local computer.
 
 On `DC01`:
 
-```
+```powershell
 Test-NetConnection WIN11-01 -Port 445
 ```
 

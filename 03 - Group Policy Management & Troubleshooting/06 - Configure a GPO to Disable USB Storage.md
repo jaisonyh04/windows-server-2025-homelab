@@ -24,13 +24,13 @@ Prevent users from using USB storage devices.
 4. Open **Device Manager** and verify that the USB storage device is detected but cannot be used.
 5. Open PowerShell and run:
 
-```
+```powershell
 gpresult /scope computer /r
 ```
 
 Expected output:
 
-```
+```powershell
  Applied Group Policy Objects
     -----------------------------
         Disable USB Storage

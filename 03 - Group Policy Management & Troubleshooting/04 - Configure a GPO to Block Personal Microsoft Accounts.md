@@ -26,13 +26,13 @@ Prevent users from adding or signing in with personal Microsoft accounts on doma
 3. Attempt to add a personal Microsoft account and verify that Windows prevents it.
 4. Open PowerShell and run:
 
-```
+```powershell
 gpresult /scope computer /r
 ```
 
 Expected output:
 
-```
+```powershell
  Applied Group Policy Objects
     -----------------------------
         Block Personal Microsoft accounts

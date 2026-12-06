@@ -36,6 +36,9 @@ Deploy and prepare `DC01` for its future role as the primary Domain Controller.
 1. Press **Win `+` I** → **Home** → **Rename**.
 2. Type: `DC01`.
 3. Restart.
+4. After restart, Press `Win + R` → `cmd`.
+5. Enter: `hostname`.
+6. Expected result: `DC01`.
 
 ---
 ## 4 - Verify Time Zone
@@ -48,13 +51,13 @@ Deploy and prepare `DC01` for its future role as the primary Domain Controller.
 
 - Run powershell as administrator:
 
-```
+```powershell
 ping 1.1.1.1
 ```
 
 Example output:
 
-```
+```powershell
 Pinging 1.1.1.1 with 32 bytes of data:
 Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
 Reply from 1.1.1.1: bytes=32 time=2ms TTL=56

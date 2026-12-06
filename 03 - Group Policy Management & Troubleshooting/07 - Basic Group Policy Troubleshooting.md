@@ -7,7 +7,7 @@ Identify and resolve common Group Policy processing issues on domain-joined comp
 
 On the affected computer, run:
 
-```
+```powershell
 gpresult /scope user /r
 gpresult /scope computer /r
 ```
@@ -22,7 +22,7 @@ Verify that:
 
 To generate a detailed report:
 
-```
+```powershell
 gpresult /h "$env:TEMP\GPReport.html" /f
 ```
 
@@ -59,7 +59,7 @@ Event Viewer
 
 After correcting any configuration issues, run:
 
-```
+```powershell
 gpupdate /force
 ```
 
