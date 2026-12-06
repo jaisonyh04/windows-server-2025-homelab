@@ -5,15 +5,15 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 ---
 ## 1 - Configure and Deploy the Virtual Machine
 
-| Setting          | Value                     |
-| ---------------- | ------------------------- |
-| Name             | `zabbix01`                |
-| Operating system | Ubuntu Server 26.04.1 LTS |
-| Memory           | 2048 MiB                  |
-| CPUs             | 2                         |
-| Storage          | 60 GiB                    |
-| Disk format      | QCOW2                     |
-| Network          | `corp.test` (NAT)         |
+| Setting              | Value                     |
+| -------------------- | ------------------------- |
+| **Name**             | `zabbix01`                |
+| **Operating system** | Ubuntu Server 26.04.1 LTS |
+| **Memory**           | 2048 MiB                  |
+| **CPUs**             | 2                         |
+| **Storage**          | 60 GiB                    |
+| **Disk format**      | QCOW2                     |
+| **Network**          | `corp.test` (NAT)         |
 
 ---
 ## 2 - Language and Keyboard Configuration
@@ -133,6 +133,7 @@ resolvectl status enp1s0
 ```bash
 ping -c 4 10.10.10.10
 resolvectl query dc01.corp.test
+resolvectl query --type=SRV _ldap._tcp.dc._msdcs.corp.test
 resolvectl query ubuntu.com
 ```
 

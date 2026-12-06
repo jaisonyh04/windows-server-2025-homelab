@@ -53,11 +53,12 @@ Register `DC01` in Zabbix Server and configure infrastructure monitoring using t
 ## 4 - Verify Collected Metrics
 
 1. Navigate to **Monitoring** → **Latest data**.
-2. Under **Hosts**, click **Select**.
-3. In **Host groups** select `Virtual Machines`.
-4. Select `DC01`.
-5. Click **Apply**.
-6. Verify that monitoring items display recent timestamps and values.
+2. Click **Reset** to reset the filters.
+3. Under **Hosts**, click **Select**.
+4. In **Host groups** select `Virtual Machines`.
+5. Select `DC01`.
+6. Click **Apply**.
+7. Verify that monitoring items display recent timestamps and values.
 
 Expected monitoring metrics include:
 
@@ -77,14 +78,15 @@ Expected monitoring metrics include:
 ## 5 - Verify Graphs
 
 1. Navigate to **Monitoring** → **Latest data**.
-2. Under **Hosts**, click **Select**.
-3. In **Host groups** select `Virtual Machines`.
-4. Select `DC01`.
-5. Click **Apply**.
-6. Locate **CPU utilization**.
-7. Click **Graph**.
-8. Repeat for *memory* and *filesystem* utilization.
-9. Verify that historical monitoring data is being recorded.
+2. Click **Reset** to reset the filters.
+3. Under **Hosts**, click **Select**.
+4. In **Host groups** select `Virtual Machines`.
+5. Select `DC01`.
+6. Click **Apply**.
+7. Locate **CPU utilization**.
+8. Click **Graph**.
+9. Repeat for *memory* and *filesystem* utilization.
+10. Verify that historical monitoring data is being recorded.
 
 ---
 ## 6 - Verify the Global Dashboard

@@ -62,3 +62,36 @@ In this lab, you'll verify that `DC01` is functioning as a domain controller for
 > 3. `nslookup dc01.corp.test 10.10.10.10` — Repeat the forward lookup and explicitly ask `DC01`’s DNS service. The final `10.10.10.10` specifies which DNS server to query.
 > 
 > The first and third commands demonstrate **forward lookup** (`hostname → IP address`). The second demonstrates **reverse lookup** (`IP address → hostname`).
+
+---
+## 4 - Verify Domain Controller Health
+
+On `DC01`, open PowerShell as Administrator.
+
+1. Verify Active Directory health:
+
+```
+dcdiag /s:DC01
+```
+
+2. Verify DNS functionality and record registration:
+
+```
+dcdiag /s:DC01 /test:DNS /DnsRecordRegistration
+```
+
+3. Review the diagnostic results.
+4. Verify that all executed tests pass successfully.
+5. Investigate any failed tests before continuing.
+### **Command explanation**
+
+|Parameter|Purpose|
+|---|---|
+|`/s:DC01`|Specifies the target Domain Controller.|
+|`/test:DNS`|Executes the DNS diagnostic test.|
+|`/DnsRecordRegistration`|Verifies required DNS record registration.|
+|`/q`|Displays only errors (quiet mode).|
+
+> [!NOTE]
+> [DCDiag](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag): Microsoft provides `dcdiag` specifically for diagnosing Domain Controller functionality and DNS configuration.
+
