@@ -53,7 +53,7 @@ Register `DC01` in Zabbix Server and configure infrastructure monitoring using t
 ## 4 - Verify Collected Metrics
 
 1. Navigate to **Monitoring** → **Latest data**.
-2. Click **Reset** to reset the filters.
+2. Click **Reset** to reset previous filters.
 3. Under **Hosts**, click **Select**.
 4. In **Host groups** select `Virtual Machines`.
 5. Select `DC01`.
@@ -78,7 +78,7 @@ Expected monitoring metrics include:
 ## 5 - Verify Graphs
 
 1. Navigate to **Monitoring** → **Latest data**.
-2. Click **Reset** to reset the filters.
+2. Click **Reset** to reset previous filters.
 3. Under **Hosts**, click **Select**.
 4. In **Host groups** select `Virtual Machines`.
 5. Select `DC01`.

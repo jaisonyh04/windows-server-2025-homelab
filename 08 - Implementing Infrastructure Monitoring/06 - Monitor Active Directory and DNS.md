@@ -37,7 +37,7 @@ Running  NTDS               Active Directory Domain Services
 ## 3 - Verify Active Directory Service Monitoring
 
 1. Navigate to **Monitoring** → **Latest data**.
-2. Click **Reset** to reset the filters.
+2. Click **Reset** to reset previous filters.
 3. Under **Hosts**, select `DC01`.
 4. Under **Name**, enter `State of service`.
 5. Click **Apply**.

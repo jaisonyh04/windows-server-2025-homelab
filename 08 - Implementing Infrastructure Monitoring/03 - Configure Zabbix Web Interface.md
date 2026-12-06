@@ -149,7 +149,7 @@ proxy_fcgi_module (shared)
 
 ## 9 - Change the Default Administrator Password
 
-1. Navigate to **User settings → Profile**.
+1. Navigate to **User settings** → **Profile**.
 2. Select **Change password**.
 3. Enter the current password if requested.
 4. New password: `<ZABBIX_ADMIN_PASSWORD>`.
@@ -163,7 +163,7 @@ proxy_fcgi_module (shared)
 ## 10 - Verify the Installation
 
 1. Sign out and sign in using the new administrator password.
-2. Navigate to **Reports → System information**.
+2. Navigate to **Reports** → **System information**.
 3. Verify the following:
 
 |Parameter|Expected result|
@@ -172,9 +172,9 @@ proxy_fcgi_module (shared)
 |Zabbix server version|8.0.x|
 |Zabbix frontend version|8.0.x|
 
-4. Navigate to **Monitoring → Hosts**.
+4. Navigate to **Monitoring** → **Hosts**.
 5. Verify that the default `Zabbix server` host is present.
-6. Navigate to **Monitoring → Latest data**.
+6. Navigate to **Monitoring** → **Latest data**.
 7. Select the `Zabbix server` host.
 8. Verify that monitoring metrics are being collected.
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a3f8a7af-6a02-4e29-ac19-32ff45ce7bb2" />
