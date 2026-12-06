@@ -134,6 +134,7 @@ Create another trigger:
 
 > [!NOTE]
 > These expressions generate a problem when three consecutive DNS checks return `0`, reducing alerts caused by temporary connectivity failures.
+<img width="1461" height="114" alt="Screenshot_20261205_195643" src="https://github.com/user-attachments/assets/26261009-b793-4d87-88a4-a9bdb3eececa" />
 
 ---
 ## 7 - Verify DNS Monitoring
@@ -151,3 +152,4 @@ Create another trigger:
 > [!NOTE]
 > The A record should resolve to `10.10.10.10`, and the SRV record should identify `dc01.corp.test` as an LDAP server.
 
+<img width="1736" height="564" alt="image" src="https://github.com/user-attachments/assets/09425326-5084-4fa6-89f5-3da8b18cf025" />
