@@ -114,6 +114,8 @@ Set-LapsADComputerSelfPermission -Identity 'OU=Computers,OU=Corp,DC=corp,DC=test
 > When you don't configure a given setting, the default value is applied. Make sure you understand the default values of settings. 
 > For example, if you enable password encryption but don't configure the `ADPasswordEncryptionPrincipal` setting, the password is encrypted so that only `Domain Admins` can decrypt it. You can configure `ADPasswordEncryptionPrincipal` with a different setting if you want users besides Domain Admins to be able to decrypt it.
 
+<img width="1277" height="766" alt="Screenshot_20261206_191819" src="https://github.com/user-attachments/assets/f0dc5fb5-92fe-453f-afbe-7037a525b542" />
+
 ---
 ## 5 - Apply the Policy and Verify Backup
 
@@ -135,6 +137,7 @@ Invoke-LapsPolicyProcessing
 3. Open *Event Viewer* (`Win` **+** `R` → `eventvwr.msc`).
 4. Navigate to: *Applications and Services Logs* → *Microsoft* → *Windows* → *LAPS* → *Operational*.
 5. A recent event `10018` confirms that Windows LAPS backed up the password to AD.
+<img width="1277" height="765" alt="Screenshot_20261206_192208" src="https://github.com/user-attachments/assets/3de9fd4d-0d11-4a5b-b867-b14654cadb10" />
 
 ---
 ## 6 - Retrieve the Password
