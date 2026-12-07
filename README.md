@@ -1,4 +1,5 @@
-<img width="1278" height="863" alt="image" src="https://github.com/user-attachments/assets/b55169e4-9083-4547-a17e-a959bb64e6a7" />
+<img width="1254" height="1254" alt="Windows Server 2025 Homelab Network" src="https://github.com/user-attachments/assets/9ea4aa8a-e4e7-41d8-a595-effe6878dbc1" />
+
 
 # Windows Server 2025 Homelab
 
