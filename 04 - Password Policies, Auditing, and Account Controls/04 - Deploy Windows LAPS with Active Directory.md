@@ -23,6 +23,8 @@ Other members of the local **Administrators** group keep their own passwords.
 - The account used for the schema update is a member of **Schema Admins**. By default, the forest-root `CORP\Administrator` account is a member.
 - The domain functional level is **Windows Server 2016 or higher** to support encrypted password backup.
 
+### Information source
+
 - [Get started with Windows LAPS and Windows Server Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory)
 
 ---
