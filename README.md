@@ -23,7 +23,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - Private subnet: `10.10.10.0/24`.
 - DHCP range: `10.10.10.100 – 10.10.10.200`.
 - Gateway: `10.10.10.1`.
-<img width="799" height="628" alt="image" src="https://github.com/user-attachments/assets/f1df4edc-e473-46b5-8a39-06143ac245da" />
+<img width="803" height="629" alt="Screenshot_20261211_022044" src="https://github.com/user-attachments/assets/4ca8b3d3-c930-4792-9749-9b82a2c24e86" />
 
 ### 1.4 Domain
 - Forest: `corp.test`.
