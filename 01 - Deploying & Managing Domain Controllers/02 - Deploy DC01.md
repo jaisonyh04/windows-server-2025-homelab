@@ -9,19 +9,21 @@ Turn a standalone Windows Server into a working domain.
 | ------------ | ------------------------------------------------------------ |
 | **Chipset**  | Q35                                                          |
 | **Firmware** | UEFI / OVMF_CODE.secboot                                     |
-| **CPU**      | 4 vCPU/host-passthrough                                      |
+| **vCPU**     | 4 vCPU/host-passthrough                                      |
 | **RAM**      | 6144 MiB                                                     |
 | **Disk**     | VirtIO, 128 GiB                                              |
 | **Storage**  | Add Hardware/Storage/CDROM device/SATA/virtio-win.iso        |
-| **Network**  | Virtual network `vnet-corp`                                  |
-| **Video**    | Virtio                                                       |
+| **Network**  | VirtIO / Virtual network `vnet-corp`                         |
+| **Video**    | QXL                                                          |
 | **Display**  | SPICE                                                        |
 | **TPM**      | No                                                           |
 | **OS**       | Windows Server 2025 Standard Evaluation (Desktop Experience) |
 
-> [!NOTE]
-> During Windows Server installation, if the virtual disk is not detected, select **Load driver**, browse the VirtIO driver ISO, and load the appropriate storage driver for the configured virtual storage controller.
-> The `viostor` driver is used for VirtIO block storage, while `vioscsi` is used for VirtIO SCSI.
+> [!important]
+> During Windows Server 2025 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
+> - **VirtIO Block:** `viostor\2k25\amd64`
+> - **VirtIO SCSI:** `vioscsi\2k25\amd64`
+> - **VirtIO Network:** `NetKVM\2k25\amd64`
 
 ---
 ## 2 - Install VirtIO Guest Tools

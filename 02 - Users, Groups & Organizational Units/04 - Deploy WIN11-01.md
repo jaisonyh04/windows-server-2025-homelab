@@ -11,16 +11,18 @@ Deploy the primary Windows 11 client.
 | **Firmware** | UEFI / OVMF_CODE.secboot                              |
 | **CPU**      | 4 vCPU / host-passthrough                             |
 | **RAM**      | 4096 MiB                                              |
-| **Disk**     | VirtIO, 120 GiB                                       |
+| **Disk**     | VirtIO, 128 GiB                                       |
 | **Storage**  | Add Hardware/Storage/CDROM device/SATA/virtio-win.iso |
-| **Network**  | Virtual network `vnet-corp`                           |
-| **Video**    | Virtio                                                |
+| **Network**  | VirtIO / Virtual network `vnet-corp`                  |
+| **Video**    | QXL                                                   |
 | **Display**  | SPICE                                                 |
 | **TPM**      | Emulated / 2.0 / CRB                                  |
 | **OS**       | Windows 11 Pro                                        |
-> [!NOTE]
-> During Windows installation, if the virtual disk is not detected, select **Load driver**, browse the VirtIO driver ISO, and load the appropriate storage driver for the configured virtual storage controller.
-> The `viostor` driver is used for VirtIO block storage, while `vioscsi` is used for VirtIO SCSI.
+> [!important]
+> During Windows installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
+> - **VirtIO Block:** `viostor\2k25\amd64`
+> - **VirtIO SCSI:** `vioscsi\2k25\amd64`
+> - **VirtIO Network:** `NetKVM\2k25\amd64`
 
 ---
 ## 2 - Install VirtIO Guest Tools
