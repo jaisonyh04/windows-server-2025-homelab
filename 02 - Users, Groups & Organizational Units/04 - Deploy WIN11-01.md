@@ -13,7 +13,7 @@ Deploy the primary Windows 11 client.
 | **RAM**      | 4096 MiB                                              |
 | **Disk**     | VirtIO, 120 GiB                                       |
 | **Storage**  | Add Hardware/Storage/CDROM device/SATA/virtio-win.iso |
-| **Network**  | Virtual network `corp.test`                           |
+| **Network**  | Virtual network `vnet-corp`                           |
 | **Video**    | Virtio                                                |
 | **Display**  | SPICE                                                 |
 | **TPM**      | Emulated / 2.0 / CRB                                  |

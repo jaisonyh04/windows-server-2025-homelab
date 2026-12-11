@@ -13,7 +13,7 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 | **CPUs**             | 2                         |
 | **Storage**          | 60 GiB                    |
 | **Disk format**      | QCOW2                     |
-| **Network**          | `corp.test` (NAT)         |
+| **Network**          | `vnet-corp` (NAT)         |
 
 ---
 ## 2 - Language and Keyboard Configuration

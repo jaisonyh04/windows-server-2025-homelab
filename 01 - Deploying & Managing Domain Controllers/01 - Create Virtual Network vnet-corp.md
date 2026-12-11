@@ -10,7 +10,7 @@ Create a private virtual network for the homelab.
 3. Configure:
 
 ```
-Name: corp.test
+Name: vnet-corp
 Mode: NAT
 Forward to: Any physical device
 

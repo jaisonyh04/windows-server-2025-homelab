@@ -19,7 +19,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - KVM / QEMU / libvirt.
 
 ### 1.3 Virtual Network
-- `corp.test` NAT networking.
+- Virtual network name: `vnet-corp`.
 - Private subnet: `10.10.10.0/24`.
 - DHCP range: `10.10.10.100 – 10.10.10.200`.
 - Gateway: `10.10.10.1`.
@@ -72,7 +72,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 
 ## 2. Tools and Technologies
 
-- **Platforms and virtualization**: Arch Linux with KVM, QEMU, and libvirt hosts Windows Server 2025 (`DC01`), Windows 11 Pro (`WIN11-01`), Windows 10 Pro (`KIOSK-01`), and Ubuntu Server (`ZABBIX01`) on the `corp.test` NAT network.
+- **Platforms and virtualization**: Arch Linux with KVM, QEMU, and libvirt hosts Windows Server 2025 (`DC01`), Windows 11 Pro (`WIN11-01`), Windows 10 Pro (`KIOSK-01`), and Ubuntu Server (`ZABBIX01`) on the `vnet-corp` NAT network.
 - **Active Directory Domain Services (AD DS) and DNS**: Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
 - **Active Directory administration**: Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
 - **Group Policy**: Documented workstation policies for mapped drives, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage.
@@ -122,7 +122,7 @@ Physical Machine
 │ Virtualization: KVM / QEMU / libvirt                         │
 │                                                              │
 │                                                              │
-│ Virtual Network: corp.test (NAT, 10.10.10.0/24)              │
+│ Virtual Network: vnet-corp (NAT, 10.10.10.0/24)              │
 │ Active Directory Domain: corp.test                           │
 │                                                              │
 │ VM1 - DC01 (10.10.10.10)                                     │
