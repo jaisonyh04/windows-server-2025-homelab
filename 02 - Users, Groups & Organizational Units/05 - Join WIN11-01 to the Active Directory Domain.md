@@ -5,7 +5,7 @@ Join the client to the `corp.test` domain.
 ---
 ## 1 - Configure DNS Server
 
-1. Open: *Settings* → *Network & internet* → *Advanced network settings*.
+1. Open: *Settings* (**Win** `+` **I**) → *Network & internet* → *Advanced network settings*.
 2. Click **Ethernet** → **More adapter options** → **Edit**.
 3. Select **Internet Protocol Version 4 (TCP/IPv4)** → **Properties**.
 4. Select **Use the following DNS server addresses** and enter:
