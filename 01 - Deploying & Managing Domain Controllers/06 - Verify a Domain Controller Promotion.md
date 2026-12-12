@@ -52,6 +52,31 @@ Promoting a server to a domain controller is only half the job, a good administr
 > Active Directory also registers **SRV** records, which clients query to find domain controllers that provide services such as LDAP and Kerberos.
 > 
 
+### Create the Reverse Lookup Zone
+1. Open *Server Manager* → *Tools* → *DNS*.
+2. Expand `DC01`.
+3. Right-click *Reverse Lookup Zones* → *New Zone...* → **Next**.
+4. Configure the following settings.
+
+| Setting                                 | Value                                                           |
+| --------------------------------------- | --------------------------------------------------------------- |
+| Zone type                               | Primary zone                                                    |
+| Active Directory Zone Replication Scope | To all DNS servers running on domain controllers in this domain |
+| Reverse lookup Zone Name                | IPv4 Reverse Lookup Zone                                        |
+| Network ID                              | `10.10.10`                                                      |
+| Dynamic update                          | Allow only secure dynamic updates                               |
+5. Click **Finish**.
+
+### Create the PTR record
+1. Expand Reverse Lookup Zones.
+2. Right-click `10.10.10.in-addr.arpa` → **New Pointer (PTR)...**.
+3. Configure:
+
+|Setting|Value|
+|---|---|
+|Host IP Address|`10.10.10.10`|
+|Host name|`dc01.corp.test`|
+4. Click **OK**.
 
 > [!NOTE]
 > Understanding Forward Lookup Zones with `nslookup`:

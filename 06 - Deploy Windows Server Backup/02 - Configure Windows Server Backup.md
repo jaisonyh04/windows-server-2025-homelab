@@ -18,7 +18,7 @@ Install and configure Windows Server Backup on `DC01` to create scheduled backup
 3. In the *Actions* panel click **Backup Schedule...**.
 4. This will start the *Backup Schedule Wizard* Click **Next**.
 5. Select Backup Configuration: **Full Server** → **Next**.
-6. Specify Backup Time: `Once a day 22:00` → **Next**.
+6. Specify Backup Time: `Once a day 21:00` → **Next**.
 7. Specify Destination Type: `Back up to a hard disk that is dedicated for backups` → **Next**.
 8. Select Destination Disk: Click **Show All Available Disk...**, select Volume `F:\` → **OK**.
 9. Confirmation: Click **Finish**.
