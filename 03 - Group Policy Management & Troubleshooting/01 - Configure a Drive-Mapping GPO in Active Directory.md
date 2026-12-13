@@ -42,9 +42,13 @@ Map network drives for users when they log in.
 ## Verification
 
 1. On `WIN11-01`, sign in as `CORP\mjohnson`.
-2. Open File Explorer and Verify that the mapped drive appears under **This PC**.
-3. Open the mapped drive and verify that the user can access the shared folder.
-4. Open PowerShell and run:
+2. Open PowerShell and run:
+
+```powershell
+gpupdate /force
+```
+
+3. Verify:
 
 ```powershell
 gpresult /scope user /r
@@ -57,6 +61,10 @@ Expected output:
     -----------------------------
         DriveMapping-HR
 ```
+
+4. Open File Explorer and Verify that the mapped drive appears under **This PC**.
+5. Open the mapped drive and verify that the user can access the shared folder.
+
 
 <img width="1276" height="764" alt="image" src="https://github.com/user-attachments/assets/80d31444-f61a-473f-8df6-16f798345aa2" />
 
