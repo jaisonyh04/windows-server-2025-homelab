@@ -1,4 +1,4 @@
-## Scenario
+### Scenario
 User cannot log in to the domain, and receives *Your account has been disabled* message.
 
 ---

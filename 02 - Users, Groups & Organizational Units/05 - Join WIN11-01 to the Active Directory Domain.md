@@ -107,14 +107,20 @@ The command completed successfully
 ---
 ## 6 - Join the Domain
 
-1. Open: Settings → System → About → **Domain or workgroup**.
+1. Open: *Settings* → *System* → *About* → **Domain or workgroup**.
 2. Click **Change...**.
-3. Select: Domain.
+3. Under *Member of*, Select *Domain*.
 4. Enter: `corp.test`.
 5. Click **OK**.
-6. Username: `jaison-admin@corp.test`, Password: `<ADM_PASSWORD>`.
-7. Expected: Welcome to the corp.test domain.
-8. Restart.
+6. Provide administrative credentials: 
+
+```
+Username: jaison-admin@corp.test
+Password: <ADM_PASSWORD>
+```
+
+8. Expected: `Welcome to the corp.test domain`.
+9. Restart.
 
 
 ---
@@ -126,32 +132,22 @@ The command completed successfully
 ---
 ## 8 - Verify Domain Membership
 
-1. Open: Settings → System → About → **Domain or workgroup**.
-2. Run PowerShell as administrator:
+1. Open PowerShell as administrator and run:
 
 ```powershell
 systeminfo
 ```
 
-or:
-
-```powershell
-Get-ComputerInfo |
-Select CsDomain, CsPartOfDomain
-```
-
 Expected output:
 
 ```powershell
-CsDomain    CsPartOfDomain
---------    --------------
-corp.test             True
+Domain: corp.test
 ```
 
 ---
 ## 9 - Verify the computer's trust relationship with Active Directory
 
-Open PowerShell and run: 
+Open PowerShell as administrator and run: 
 
 ```powershell
 Test-ComputerSecureChannel -Verbose
@@ -160,7 +156,9 @@ Test-ComputerSecureChannel -Verbose
 Expected result:
 
 ```powershell
+VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "WIN11-01".
 True
+VERBOSE: The secure channel between the local computer and the domain corp.test is in good condition.
 ```
 
 ---

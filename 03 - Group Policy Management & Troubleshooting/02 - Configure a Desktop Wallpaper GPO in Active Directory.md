@@ -57,10 +57,14 @@ Apply a default desktop wallpaper to domain users.
 ---
 ## 5 - Verification
 
-1. Log in using a domain account.
-2. Verify that the corporate desktop wallpaper is applied.
-3. Verify that the **Background** settings are disabled (Settings → Personalization → Background).
-4. Open PowerShell and run:
+1. On `WIN11-01`, log in using a domain account.
+2. Open PowerShell and run:
+
+```
+gpupdate /force
+```
+
+3. Verify:
 
 ```powershell
 gpresult /scope user /r
@@ -73,6 +77,11 @@ Expected output:
     -----------------------------
         Desktop Wallpaper
 ```
+
+4. Verify that the corporate desktop wallpaper is applied.
+5. Verify that the **Background** settings are disabled (Settings → Personalization → Background).
+
+
 <img width="1275" height="763" alt="image" src="https://github.com/user-attachments/assets/c45a3214-bed2-4ee1-9928-14c5a3fdbffd" />
 <img width="1275" height="763" alt="image" src="https://github.com/user-attachments/assets/a55fa784-453c-41ee-af31-b4377f505887" />
 

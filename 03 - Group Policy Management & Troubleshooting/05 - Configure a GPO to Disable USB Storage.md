@@ -18,11 +18,14 @@ Prevent users from using USB storage devices.
 ---
 ## 2 - Verification
 
-1. Log in using a domain account.
-2. Connect a USB storage device.
-3. Verify that the device is not accessible in **File Explorer**.
-4. Open **Device Manager** and verify that the USB storage device is detected but cannot be used.
-5. Open PowerShell and run:
+1. On `WIN11-01`, log in using a domain account.
+2. Open PowerShell and run:
+
+```powershell
+gpupdate /force
+```
+
+3. Verify:
 
 ```powershell
 gpresult /scope computer /r
@@ -35,6 +38,11 @@ Expected output:
     -----------------------------
         Disable USB Storage
 ```
+
+4. Connect a USB storage device.
+5. Verify that the device is not accessible in **File Explorer**.
+6. Open **Device Manager** and verify that the USB storage device is detected but cannot be used.
+
 
 ---
 ## 3 - Understanding the policy

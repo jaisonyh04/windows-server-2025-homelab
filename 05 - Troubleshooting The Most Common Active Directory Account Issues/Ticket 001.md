@@ -1,4 +1,4 @@
-## Scenario
+### Scenario
 A user is unable to log in and receives a message that their account is locket out.
 
 ---

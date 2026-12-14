@@ -33,10 +33,14 @@ User Configuration
 ---
 ## Verification
 
-1. Log in as a domain user located in the `HR`, `Finance`, or `Operations` OU.
-2. Press `Win` + `R`, type `control`, and verify that access is blocked.
-3. Press `Win` + `I` (Settings) and verify that access is blocked.
-4. Open PowerShell and run:
+1. On `WIN11-01`, log in as a domain user located in the `HR`, `Finance`, or `Operations` OU.
+2. Open PowerShell and run:
+
+```powershell
+gpupdate /force
+```
+
+3. Verify:
 
 ```powershell
 gpresult /scope user /r
@@ -50,6 +54,8 @@ Expected output:
         Restrict Control Panel
 ```
 
-5. Sign out and sign in as `CORP\jsmith`.
-6. Verify that Control Panel and Windows Settings remain accessible.
+4. Press `Win` + `R`, type `control`, and verify that access is blocked.
+5. Press `Win` + `I` (Settings) and verify that access is blocked.
+6. Sign out and sign in as `CORP\jsmith`.
+7. Verify that Control Panel and Windows Settings remain accessible.
 
