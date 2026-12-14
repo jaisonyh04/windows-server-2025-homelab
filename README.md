@@ -85,7 +85,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 ---
 ## 3. Troubleshooting
 
-- **Domain sign-in failures**: Troubleshot four simulated Help Desk tickets covering account lockout, recurring lockout, disabled accounts, and expired accounts. Used Security Event ID 4740 to trace recurring lockouts and documented how to verify sign-in after remediation.
+- **Domain sign-in failures**: Troubleshot five simulated Help Desk tickets covering account lockout, recurring account lockout, disabled accounts, expired accounts, and broken workstation domain trust relationships. Used Security Event ID 4740 to trace recurring lockouts and documented how to verify sign-in after remediation.
 - **Group Policy application**: Used `gpresult` to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
 - **Windows Server Backup failure**:  Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
 - **Share and NTFS Permissions**: Configured read-only access to the **Software** share for Help Desk and SysAdmins. Used NTFS permissions to restrict the **Licenses** subfolder to SysAdmins. Verified from `WIN11-01` that both teams could open files in **Software** and that Help Desk received **Access denied** when opening **Licenses**.
