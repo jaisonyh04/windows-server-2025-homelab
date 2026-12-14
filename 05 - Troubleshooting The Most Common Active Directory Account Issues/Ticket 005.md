@@ -4,9 +4,9 @@ A user reports being unable to sign in to `WIN11-01` using their domain credenti
 Windows displays the following error:
 
 > The security database on the server does not have a computer account for this workstation trust relationship.
+<img width="1277" height="767" alt="Screenshot_20261213_234546" src="https://github.com/user-attachments/assets/73584cee-3440-4916-bb20-09c657abc024" />
 
 Investigate the cause, restore the workstation's domain trust relationship, and verify that domain authentication works correctly.
-<img width="1277" height="767" alt="Screenshot_20261213_234546" src="https://github.com/user-attachments/assets/73584cee-3440-4916-bb20-09c657abc024" />
 
 ---
 ## 1. Simulate the Trust Relationship Failure
