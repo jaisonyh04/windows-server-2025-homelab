@@ -45,7 +45,7 @@ wbadmin get versions
 
 1. Boot from the Windows Server 2025 installation ISO.
 2. Configure the language and keyboard preferences.
-3. Select **Repair your computer** → **Next**.
+3. Select **Repair my PC** → **Next**.
 4. Choose Keyboard layout.
 5. Select *Troubleshoot* → *System Image Recovery*.
 <img width="1278" height="763" alt="Screenshot_20261214_203718" src="https://github.com/user-attachments/assets/4b045585-6865-461b-a2c6-a4969bd812bc" />
