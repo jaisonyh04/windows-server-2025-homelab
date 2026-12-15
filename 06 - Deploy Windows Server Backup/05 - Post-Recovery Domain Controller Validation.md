@@ -34,18 +34,12 @@ Restart-Service DFSR -PassThru
 13. In the **Actions** panel, click **Filter Current Log...**.
 14. In the **Event IDs** field, enter `4602`.
 15. Click **OK**.
-16. Select the most recent event and review the **General** tab.
+16. Select the most recent event and click the **General** tab.
 17. Expected result:
 
-|Property|Expected value|
-|---|---|
-|Event ID|`4602`|
-|Source|`DFSR`|
-|Level|Information|
-|Logged|After the authoritative synchronization|
-
-> [!NOTE]
-> The event description should confirm that the DFS Replication service successfully initialized SYSVOL and designated the server as the primary member.
+```
+The DFS Replication service successfully initialized the SYSVOL replicated folder at local path C:\WINDOWS\SYSVOL\domain. This member is the designated primary member for this replicated folder. No user action is required. To check for the presence of the SYSVOL share, open a command prompt window and then type "net share". 
+```
 
 ---
 ## 2. Verify network configuration
