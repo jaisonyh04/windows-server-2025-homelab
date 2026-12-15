@@ -11,8 +11,8 @@ Add and configure a dedicated virtual disk for backup storage on `DC01`.
 5. Click `Add Hardware`.
 6. Select *Storage*.
 7. Create a new QCOW2 disk.
-8. Size: 120 GB.
-9. Bus Type: VirtIO.
+8. Size: `120 GB`.
+9. Bus Type: `VirtIO`.
 10. Click **Finish** and start the VM.
 
 <img width="1278" height="863" alt="image" src="https://github.com/user-attachments/assets/c343ac18-0caf-4d97-947a-caf798bc0473" />
@@ -22,17 +22,5 @@ Add and configure a dedicated virtual disk for backup storage on `DC01`.
 ## 2 - Configure the Virtual Disk in Windows Server
 
 1. Open *Server Manager* → *File and Storage Services* → *Volumes* → *Disks*.
-2. Right-click `Red Hat VirtIO` → **Bring Online** → **Initialize** → **New Volume...**.
-3. This will start the *New Volume Wizard*.
-4. Before you begin: Click **Next**
-5. Server and Disk: Click **Next**
-6. Size: Click **Next**
-7. Drive Letter: `F` → **Next**
-8. File Systems Settings:
- - File System: `NTFS`
- - Allocation Unit Size: `Default`
- - Volume Label: `Backup`
- - **Next**
-9. Confirmation: **Create** → **Close**.
-10. Verify that the new **Backup (F:)** volume appears under **Volumes** and in **File Explorer**.
+2. Right-click `Red Hat VirtIO` → **Bring Online**.
 

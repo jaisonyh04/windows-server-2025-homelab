@@ -20,8 +20,9 @@ Install and configure Windows Server Backup on `DC01` to create scheduled backup
 5. Select Backup Configuration: **Full Server** → **Next**.
 6. Specify Backup Time: `Once a day 21:00` → **Next**.
 7. Specify Destination Type: `Back up to a hard disk that is dedicated for backups` → **Next**.
-8. Select Destination Disk: Click **Show All Available Disk...**, select Volume `F:\` → **OK**.
-9. Confirmation: Click **Finish**.
+8. Select Destination Disk: Click **Show All Available Disk...**. 
+9. Select  `Red Hat VirtIO SCSI Disk Device` → **OK** → Next → Yes.
+10. Confirmation: Click **Finish**.
 
 > [!NOTE]
 > When you configure Windows Server Backup, if you choose *Back up to a hard disk that is dedicated for backups*, Windows will reserve that disk exclusively for backups and may remove its drive letter automatically. This is expected behavior.
