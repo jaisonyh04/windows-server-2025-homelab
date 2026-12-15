@@ -38,6 +38,7 @@ wbadmin get versions
 7. Enable the `SATA CD-ROM 1` device and move it above the `virtIO Disk 1`.
 8. Click **Apply**.
 9. Power on `DC01`.
+<img width="1282" height="868" alt="Screenshot_20261214_203325" src="https://github.com/user-attachments/assets/646cea26-96ba-42f0-b9ca-e593b906148a" />
 
 ---
 ## 3. Access Windows Recovery Environment
@@ -47,6 +48,8 @@ wbadmin get versions
 3. Select **Repair your computer** → **Next**.
 4. Choose Keyboard layout.
 5. Select *Troubleshoot* → *System Image Recovery*.
+<img width="1278" height="763" alt="Screenshot_20261214_203718" src="https://github.com/user-attachments/assets/4b045585-6865-461b-a2c6-a4969bd812bc" />
+<img width="1274" height="767" alt="Screenshot_20261214_203850" src="https://github.com/user-attachments/assets/1d42bd52-d62f-41e3-a1f3-701c67491e76" />
 
 ---
 ## 4. Select the Full Server Backup
@@ -74,4 +77,5 @@ wbadmin get versions
 > [!NOTE]
 > Windows Server should now boot into the state captured by the selected backup.
 
+<img width="1276" height="767" alt="Screenshot_20261214_205943" src="https://github.com/user-attachments/assets/36b96fc1-b329-4b2b-9475-0482ee526728" />
 
