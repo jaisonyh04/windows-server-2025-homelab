@@ -1,5 +1,6 @@
 ### Purpose
 Perform a **Bare Metal Recovery (BMR)** using Windows Recovery Environment (WinRE) to restore the server, including its operating system, Active Directory Domain Services, DNS, applications and backed-up data.
+The backup resides on a separate virtual disk attached to the original `DC01`.
 
 ### Lab Environment
 
