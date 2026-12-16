@@ -9,28 +9,28 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 ---
 ## 1. Home Lab Infrastructure
 
-### 1.1 Host Hardware
+### Host Hardware
 - **Operating System**: Arch Linux.
 - **CPU**: 12th Gen Intel(R) Core(TM) i5-12400F (12) @ 2.50 GHz.
 - **GPU**: NVIDIA GeForce RTX 3070.
 - **Memory**: 16 G of RAM.
 
-### 1.2 Hypervisor and Virtualization
+### Hypervisor and Virtualization
 - KVM / QEMU / libvirt.
 
-### 1.3 Virtual Network
+### Virtual Network
 - Virtual network name: `vnet-corp`.
 - Private subnet: `10.10.10.0/24`.
 - DHCP range: `10.10.10.100 – 10.10.10.200`.
 - Gateway: `10.10.10.1`.
 <img width="803" height="629" alt="Screenshot_20261211_022044" src="https://github.com/user-attachments/assets/4ca8b3d3-c930-4792-9749-9b82a2c24e86" />
 
-### 1.4 Domain
+### Domain
 - Forest: `corp.test`.
 - Domain: `corp.test`.
 - NetBIOS: `CORP` .
 
-### 1.5 Virtual Machines
+### Virtual Machines
 
 #### DC01
 - Windows Server 2025 Standard Evaluation (Desktop Experience).
@@ -72,14 +72,14 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 
 ## 2. Tools and Technologies
 
-- **Platforms and virtualization**: Arch Linux with KVM, QEMU, and libvirt hosts Windows Server 2025 (`DC01`), Windows 11 Pro (`WIN11-01`), Windows 10 Pro (`KIOSK-01`), and Ubuntu Server (`ZABBIX01`) on the `vnet-corp` NAT network.
+- **Platforms and virtualization**: Arch Linux  with KVM / QEMU / libvirt.
 - **Active Directory Domain Services (AD DS) and DNS**: Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
 - **Active Directory administration**: Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
 - **Group Policy**: Documented workstation policies for mapped drives, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage.
 - **SMB and NTFS**: Managed file-share access through domain-local security groups using the AGDLP model.
 - **RSAT and Event Viewer**: Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
 - **Windows Server Backup**: Documented scheduled backups to a dedicated virtual disk and verified successful backup runs.
-- **Networking**: Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
+- **Basic Networking**: Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
 - **Infrastructure monitoring**: Used Zabbix Server on Ubuntu Server (`ZABBIX01`) to monitor `DC01` through Zabbix Agent. PostgreSQL stores monitoring data, and Apache serves the Zabbix web interface.
 
 ---
