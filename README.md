@@ -72,7 +72,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 
 ## 2. Tools and Technologies
 
-- **Platforms and virtualization**: Arch Linux  with KVM / QEMU / libvirt.
+- **Virtualization**: Arch Linux  with KVM / QEMU / libvirt.
 - **Active Directory Domain Services (AD DS) and DNS**: Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
 - **Active Directory administration**: Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
 - **Group Policy**: Documented workstation policies for mapped drives, local administrator membership, desktop wallpaper, personal Microsoft accounts, Control Panel access, and USB storage.
