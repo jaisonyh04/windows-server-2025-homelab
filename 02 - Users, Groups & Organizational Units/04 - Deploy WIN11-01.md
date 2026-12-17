@@ -5,19 +5,19 @@ Deploy the primary Windows 11 client.
 ---
 ## 1 - Configure and Deploy the Virtual Machine
 
-| Hardware     | Configuration                                         |
-| ------------ | ----------------------------------------------------- |
-| **Chipset**  | Q35                                                   |
-| **Firmware** | UEFI / OVMF_CODE.secboot                              |
-| **CPU**      | 4 vCPU / host-passthrough                             |
-| **RAM**      | 4096 MiB                                              |
-| **Disk**     | VirtIO, 128 GiB                                       |
-| **Storage**  | Add Hardware/Storage/CDROM device/SATA/virtio-win.iso |
-| **Network**  | VirtIO / Virtual network `vnet-corp`                  |
-| **Video**    | QXL                                                   |
-| **Display**  | SPICE                                                 |
-| **TPM**      | Emulated / 2.0 / CRB                                  |
-| **OS**       | Windows 11 Pro                                        |
+| Hardware     | Configuration                                           |
+| ------------ | ------------------------------------------------------- |
+| **Chipset**  | Q35                                                     |
+| **Firmware** | UEFI / OVMF_CODE.secboot                                |
+| **CPU**      | 4 vCPU / host-passthrough                               |
+| **RAM**      | 4096 MB                                                 |
+| **Disk**     | VirtIO, 128 GB                                          |
+| **Storage**  | Add Hardware/Storage/CDROM device/SATA/`virtio-win.iso` |
+| **Network**  | VirtIO / Virtual network `vnet-corp`                    |
+| **Video**    | QXL                                                     |
+| **Display**  | SPICE                                                   |
+| **TPM**      | Emulated / 2.0 / CRB                                    |
+| **OS**       | Windows 11 Pro                                          |
 > [!important]
 > During Windows installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
 > - **VirtIO Block:** `viostor\2k25\amd64`
@@ -55,6 +55,7 @@ Deploy the primary Windows 11 client.
 ```powershell
 ping 1.1.1.1
 ```
+
 Example output:
 
 ```powershell

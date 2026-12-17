@@ -10,8 +10,8 @@ Turn a standalone Windows Server into a working domain.
 | **Chipset**  | Q35                                                          |
 | **Firmware** | UEFI / OVMF_CODE.secboot                                     |
 | **vCPU**     | 4 vCPU/host-passthrough                                      |
-| **RAM**      | 6144 MiB                                                     |
-| **Disk**     | VirtIO, 128 GiB                                              |
+| **RAM**      | 4096 MB                                                      |
+| **Disk**     | VirtIO, 128 GB                                               |
 | **Storage**  | Add Hardware/Storage/CDROM device/SATA/virtio-win.iso        |
 | **Network**  | VirtIO / Virtual network `vnet-corp`                         |
 | **Video**    | QXL                                                          |

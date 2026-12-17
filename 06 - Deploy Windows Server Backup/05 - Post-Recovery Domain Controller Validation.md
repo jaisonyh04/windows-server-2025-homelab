@@ -72,13 +72,13 @@ DNSServer            : ::1
 
 On `DC01`, open PowerShell and run:
 
-```
+```powershell
 Get-Service NTDS,DNS,Netlogon,KDC,DFSR,ADWS
 ```
 
 Expected output:
 
-```
+```powershell
 Status   Name               DisplayName
 ------   ----               -----------
 Running  ADWS               Active Directory Web Services
@@ -129,7 +129,46 @@ dcdiag /s:DC01 /test:DNS /DnsRecordRegistration
 Test-ComputerSecureChannel -Verbose
 ```
 
-4. Verify Group Policy processing:
+Expected output:
+
+```powershell
+VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "WIN11-01".
+True
+VERBOSE: The secure channel between the local computer and the domain corp.test is in good condition.
+```
+
+4. Verify DNS resolution
+
+```powershell
+Resolve-DnsName DC01.corp.test
+```
+
+Expected output:
+
+```powershell
+Name                                           Type   TTL   Section    IPAddress
+----                                           ----   ---   -------    ---------
+DC01.corp.test                                 A      3600  Answer     10.10.10.10
+```
+
+5. Verify SMB connectivity
+
+```powershell
+Test-NetConnection DC01.corp.test -Port 445
+```
+
+Example output:
+
+```powershell
+ComputerName     : DC01.corp.test
+RemoteAddress    : 10.10.10.10
+RemotePort       : 445
+InterfaceAlias   : Ethernet
+SourceAddress    : 10.10.10.148
+TcpTestSucceeded : True
+```
+
+6. Verify Group Policy processing:
 
 ```powershell
 gpupdate /force
