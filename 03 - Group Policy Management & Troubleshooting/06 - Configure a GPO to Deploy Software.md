@@ -12,6 +12,7 @@ C:\Software Deployment
 
 2. Download the `64-bit Windows x64 MSI installer` from [7-Zip](https://www.7-zip.org/download.html).
 3. Copy the installer to `C:\Software Deployment`.
+<img width="1277" height="766" alt="Screenshot_20261216_194850" src="https://github.com/user-attachments/assets/c6cdb9d4-f08d-45cb-87ef-2485dd501e27" />
 
 
 ---
@@ -116,6 +117,7 @@ Applied Group Policy Objects
 
 3. Navigate to **Settings** → **Apps** → **Installed apps**.
 4. Verify that 7-Zip is installed.
+<img width="1267" height="765" alt="Screenshot_20261216_194526" src="https://github.com/user-attachments/assets/8f3809d3-546e-48e8-aab0-974fee6e09fc" />
 
 ---
 ## 7 - Troubleshooting
