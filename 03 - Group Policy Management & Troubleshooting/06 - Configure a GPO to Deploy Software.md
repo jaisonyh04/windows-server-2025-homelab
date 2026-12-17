@@ -17,9 +17,9 @@ C:\Software Deployment
 ---
 ## 2 - Configure SMB share permissions
 
-1. Right-click the `SoftwareDeployment` folder → **Properties** → **Sharing** → **Advanced Sharing...**.
+1. Right-click the `Software Deployment` folder → **Properties** → **Sharing** → **Advanced Sharing...**.
 2. Select **Share this folder**.
-3. Set the share name to `SoftwareDeployment`.
+3. Set the share name to `Software Deployment`.
 4. Click **Permissions**.
 5. Remove `Everyone`.
 6. Add the following security groups and configure their permissions:
@@ -70,7 +70,7 @@ The installation package should be accessible through the following UNC path:
 8. Enter the following UNC path:
 
 ```text
-\\DC01.corp.test\SoftwareDeployment\7z2606-x64.msi
+\\DC01.corp.test\Software Deployment\7z2606-x64.msi
 ```
 
 9. Click **Open**.
