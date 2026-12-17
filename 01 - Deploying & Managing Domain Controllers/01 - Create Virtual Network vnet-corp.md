@@ -27,6 +27,8 @@ DHCP range:
 ```
 
 4. Click **Finish**.
+
+
 <img width="803" height="629" alt="Screenshot_20261211_022044" src="https://github.com/user-attachments/assets/b03b9163-ab37-425f-bdcd-a7c101d1c57e" />
 
  
