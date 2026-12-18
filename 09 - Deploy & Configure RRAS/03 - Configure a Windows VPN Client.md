@@ -258,6 +258,44 @@ PPP adapter CORP VPN:
 <img width="1277" height="765" alt="Screenshot_20261217_192205" src="https://github.com/user-attachments/assets/9c30f7ad-551c-42df-8f79-102a668065de" />
 
 ---
+## Current network topology
+
+```
+                    REMOTE-01
+                 Windows 11 Pro
+             Ethernet: 192.168.122.236
+              PPP VPN: 10.10.10.211
+                         │
+                         │
+                  default (NAT)
+                 192.168.122.0/24
+                         │
+                         │
+                SSTP VPN Tunnel
+                  TLS / TCP 443
+                         │
+                         │
+                       DC01
+               Windows Server 2025
+              External: 192.168.122.10
+              Internal: 10.10.10.10
+                         │
+                         ├── AD DS
+                         ├── DNS
+                         ├── SMB File Shares
+                         └── RRAS
+                         │
+                         │
+                  vnet-corp (NAT)
+                  10.10.10.0/24
+                         │
+                         │
+                     WIN11-01
+                  Windows 11 Pro
+             IT Administrator Workstation
+```
+
+---
 ## References
 
 - [Connect to a VPN in Windows - Microsoft Support](https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f497-f6b7-7633-115722c1009c?utm_source=chatgpt.com)
