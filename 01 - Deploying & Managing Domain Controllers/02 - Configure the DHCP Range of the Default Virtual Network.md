@@ -70,3 +70,4 @@ Expected output:
  default     active   yes         yes
  vnet-corp   active   yes         yes
 ```
+<img width="751" height="260" alt="image" src="https://github.com/user-attachments/assets/ce733d9c-a662-4242-bd00-7e09c23666f1" />
