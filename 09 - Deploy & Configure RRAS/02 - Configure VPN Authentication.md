@@ -73,17 +73,21 @@ $cert = New-SelfSignedCertificate `
 ---
 ## 5. Export the VPN Certificate
 
-On `DC01`, open PowerShell as Administrator:
+1. On `DC01`, create the following folder:
 
-```powershell
-New-Item -Path C:\Certificates -ItemType Directory -Force
+```plain text
+C:\Certificates
 ```
 
+2. Open PowerShell as Administrator and export the VPN certificate:
+
 ```powershell
-Export-Certificate `
-    -Cert $cert `
-    -FilePath "C:\Certificates\vpn.corp.test.cer"
+Get-ChildItem Cert:\LocalMachine\My |
+    Where-Object { $_.Subject -eq "CN=vpn.corp.test" } |
+    Export-Certificate -FilePath "C:\Certificates\vpn.corp.test.cer"
 ```
+
+3. Verify that `vpn.corp.test.cer` exists in `C:\Certificates`.
 
 > [!NOTE]
 > The exported certificate will be imported into the Trusted Root Certification Authorities store on `WIN11-02`.
