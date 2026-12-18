@@ -120,7 +120,6 @@ Since `DC01` now has two network interfaces, prevent its external IP address fro
 6. Set *Maximum ports* to `5`.
 7. Click **OK** → **Yes** to restart `DC01` when prompted.
 8. Sign in to `DC01` after the restart.
-9. Open **Server Manager** → **Tools** → **Routing and Remote Access**.
 
 ---
 ## 8. Verify the Configuration
