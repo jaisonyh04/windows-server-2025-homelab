@@ -25,6 +25,7 @@ $cert = New-SelfSignedCertificate `
 1. Press **Win** `+` **R** → `certlm.msc`.
 2. Navigate to Personal → Certificates.
 3. Verify that the certificate for `vpn.corp.test` exists.
+<img width="1277" height="765" alt="Screenshot_20261217_160517" src="https://github.com/user-attachments/assets/b6430126-9ca5-44ad-a1cb-c10b2ecb8f4c" />
 
 ---
 ## 2. Assign the Certificate to RRAS
