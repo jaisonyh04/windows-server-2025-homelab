@@ -165,6 +165,7 @@ TcpTestSucceeded : True
 |Password|Domain user password|
 4. Click **OK**.
 5. Verify that the VPN connection displays **Connected**.
+<img width="1277" height="766" alt="Screenshot_20261217_191222" src="https://github.com/user-attachments/assets/4fd0b780-2780-47b3-bbf0-cab280c5353f" />
 
 ---
 ## 8. Verification
