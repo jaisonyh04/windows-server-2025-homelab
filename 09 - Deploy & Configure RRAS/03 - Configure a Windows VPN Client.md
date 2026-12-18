@@ -19,7 +19,7 @@ Deploy and configure `WIN11-02` to simulate a domain-joined corporate laptop acc
 - Have an authorized Active Directory user account for VPN authentication.
 
 ---
-## 1. Configure and Deploy the Virtual Machine REMOTE-01
+## 1. Configure and Deploy the Virtual Machine WIN11-02
 
 | Hardware     | Configuration                                           |
 | ------------ | ------------------------------------------------------- |
@@ -37,7 +37,7 @@ Deploy and configure `WIN11-02` to simulate a domain-joined corporate laptop acc
 - Complete the Windows 11 installation, install the VirtIO guest drivers, and configure a local administrative account.
 
 ---
-## 2. Join REMOTE-01 to the Active Directory Domain
+## 2. Join WIN11-02 to the Active Directory Domain
 
 1. Configure the preferred DNS server as `10.10.10.10`.
 2. Follow the domain join procedure documented in [[05 - Join WIN11-01 to the Active Directory Domain]], using `CORP\jsmith` to authenticate the domain join.
@@ -47,8 +47,7 @@ Deploy and configure `WIN11-02` to simulate a domain-joined corporate laptop acc
 6. Navigate to `corp.test` → `Computers`.
 7. Right-click `WIN11-02` → **Move...**.
 8. Select `corp.test` → `Corp` → `Computers` → `Laptops`.
-9. On `WIN11-02`, sign in as `CORP\jsmith`.
-10. Open PowerShell and run:
+9. On `WIN11-02`, Open PowerShell and run:
 
 ```
 gpupdate /force
@@ -65,6 +64,7 @@ gpupdate /force
 1. On `DC01`, copy `vpn.corp.test.cer` to the `SysAdmins` shared folder.
 2. On `WIN11-02`, while signed in as `CORP\jsmith`, open **File Explorer** → **This PC** → **P:**.
 3. Copy `vpn.corp.test.cer` to `C:\`.
+4. Copying to `C:\` may require administrative approval.
 
 > [!NOTE]
 > The VPN certificate must be available locally before moving `WIN11-02` to the external virtual network.
@@ -89,8 +89,9 @@ gpupdate /force
 ## 5. Configure VPN Endpoint Name Resolution
 
 1. Open **Notepad** as Administrator.
-2. Select **File** → **Open**.
-3. Navigate to:
+2. Specify local administrative credentials when prompted (`.\jaison`).
+3. Select **File** → **Open**.
+4. Navigate to:
 
 ```
 C:\Windows\System32\drivers\etc

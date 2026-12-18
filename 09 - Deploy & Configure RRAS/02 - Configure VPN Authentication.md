@@ -62,7 +62,7 @@ $cert = New-SelfSignedCertificate `
 
 1. Open *Server Manager* → *Tools* → Active Directory Users and Computers.
 2. Navigate to `Corp` → `Users`.
-3. Select an existing standard domain user for VPN testing.
+3. Select `jsmith` as the standard domain user for VPN testing.
 4. Right-click the user → **Properties** → **Dial-in**.
 5. Under *Network Access Permission*, select **Allow access**.
 6. Click **Apply** → **OK**.
@@ -86,7 +86,7 @@ Export-Certificate `
 ```
 
 > [!NOTE]
-> The exported certificate will be imported into the Trusted Root Certification Authorities store on `REMOTE-01`.
+> The exported certificate will be imported into the Trusted Root Certification Authorities store on `WIN11-02`.
 
 ---
 ## 6. Verify Windows Firewall Configuration
