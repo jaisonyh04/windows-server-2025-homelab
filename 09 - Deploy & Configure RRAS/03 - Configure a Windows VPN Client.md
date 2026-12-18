@@ -60,7 +60,7 @@ gpupdate /force
 ---
 ## 3. Simulate a Remote Corporate Laptop
 
-1. Sign out and sign in using the local administrative account.
+1. Sign out and sign in using `.\jaison` (the local administrative account).
 2. Configure the Ethernet adapter to obtain its IP address and DNS server addresses automatically.
 3. Shut down `REMOTE-01`.
 4. Open *Virtual Machine Manager* → `REMOTE-01` → *Show virtual hardware details*.
@@ -76,10 +76,9 @@ gpupdate /force
 ---
 ## 4. Configure VPN Endpoint Name Resolution
 
-1. On `REMOTE-01`, sign in as `CORP\jsmith`.
-2. Open **Notepad** as Administrator.
-3. Select **File** → **Open**.
-4. Navigate to:
+1. Open **Notepad** as Administrator.
+2. Select **File** → **Open**.
+3. Navigate to:
 
 ```
 C:\Windows\System32\drivers\etc
