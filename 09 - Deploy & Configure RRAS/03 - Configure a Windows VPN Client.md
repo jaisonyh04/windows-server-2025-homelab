@@ -255,6 +255,7 @@ PPP adapter CORP VPN:
 1. Open *Server Manager* → *Tools* → **Routing and Remote Access**.
 2. Expand `DC01` → **Remote Access Clients**.
 3. Verify that the authenticated domain user appears in the list of connected clients.
+<img width="1277" height="765" alt="Screenshot_20261217_192205" src="https://github.com/user-attachments/assets/9c30f7ad-551c-42df-8f79-102a668065de" />
 
 ---
 ## References
