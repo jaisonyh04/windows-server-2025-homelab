@@ -1,17 +1,6 @@
 ### Purpose
 Install and configure Routing and Remote Access Service (RRAS) on `DC01` to provide secure remote access to the corporate network without modifying the existing `vnet-corp` virtual network configuration.
 
-### Key Concepts
-#### What Is a VPN?
-A Virtual Private Network (VPN) establishes a secure connection over an untrusted network, allowing users to access private network resources remotely.
-
-#### Types of VPNs
-- **Remote Access VPN:** Connects individual users to a private network.
-- **Site-to-Site VPN:** Connects two separate networks through a secure tunnel.
-
-#### What Is RRAS?
-Routing and Remote Access Service (RRAS) is a Windows Server service that provides network routing and remote access capabilities, including VPN connectivity.
-
 ---
 ## 1. Add a Second Virtual Network Interface
 On the Arch Linux host:
@@ -161,3 +150,14 @@ Status   Name               DisplayName
 Running  RemoteAccess       Routing and Remote Access
 ```
 
+---
+### Key Concepts
+#### What Is a VPN?
+A Virtual Private Network (VPN) establishes a secure connection over an untrusted network, allowing users to access private network resources remotely.
+
+#### Types of VPNs
+- **Remote Access VPN:** Connects individual users to a private network.
+- **Site-to-Site VPN:** Connects two separate networks through a secure tunnel.
+
+#### What Is RRAS?
+Routing and Remote Access Service (RRAS) is a Windows Server service that provides network routing and remote access capabilities, including VPN connectivity.

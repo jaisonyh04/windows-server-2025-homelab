@@ -16,7 +16,7 @@ Deploy the primary Windows 11 client.
 | **Network**  | VirtIO / Virtual network `vnet-corp`                    |
 | **Video**    | QXL                                                     |
 | **Display**  | SPICE                                                   |
-| **TPM**      | Emulated / 2.0 / CRB                                    |
+| **TPM**      | Emulated / CRB / 2.0                                    |
 | **OS**       | Windows 11 Pro                                          |
 > [!important]
 > During Windows installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
