@@ -52,7 +52,7 @@ Deploy and configure a Windows 11 VPN client to establish a secure SSTP connecti
 gpupdate /force
 ```
 
-10. Open **File Explorer** → **This PC** and verify that the departmental network drive `P:` is available.
+9. Open **File Explorer** → **This PC** and verify that the departmental network drive `P:` is available.
 
 > [!NOTE]
 > The initial domain sign-in allows Windows to cache the user's domain logon information, enabling subsequent sign-ins when the domain controller is unavailable.
@@ -76,9 +76,10 @@ gpupdate /force
 ---
 ## 4. Configure VPN Endpoint Name Resolution
 
-1. Open **Notepad** as Administrator.
-2. Select **File** → **Open**.
-3. Navigate to:
+1. On `REMOTE-01`, sign in as `CORP\jsmith`.
+2. Open **Notepad** as Administrator.
+3. Select **File** → **Open**.
+4. Navigate to:
 
 ```
 C:\Windows\System32\drivers\etc
@@ -173,18 +174,15 @@ TcpTestSucceeded : True
 
 1. Open **Settings** → **Network & internet** → **VPN**.
 2. Select **CORP VPN** → **Connect**.
-3. Enter the credentials of the authorized domain user configured in [[02 - Configure VPN Authentication]].
+3. Verify that the VPN connection displays **Connected**.
 
-| Setting   | Value             |
-| --------- | ----------------- |
-| User name | `CORP\jsmith`     |
-| Password  | `<USER_PASSWORD>` |
-4. Click **OK**.
-5. Verify that the VPN connection displays **Connected**.
-<img width="1277" height="766" alt="Screenshot_20261217_191222" src="https://github.com/user-attachments/assets/4fd0b780-2780-47b3-bbf0-cab280c5353f" />
+> [!NOTE]
+> The VPN client automatically uses the signed-in user's
+> Windows domain credentials. If prompted, enter the
+> authorized domain user's credentials.
 
 ---
-## 8. Verification
+## 9. Verification
 
 ### Verify the VPN Connection
 
@@ -204,7 +202,7 @@ TunnelType            : Sstp
 AuthenticationMethod  : {MsChapv2}
 EncryptionLevel       : Required
 L2tpIPsecAuth         :
-UseWinlogonCredential : False
+UseWinlogonCredential : True
 EapConfigXmlStream    :
 ConnectionStatus      : Connected
 RememberCredential    : False
