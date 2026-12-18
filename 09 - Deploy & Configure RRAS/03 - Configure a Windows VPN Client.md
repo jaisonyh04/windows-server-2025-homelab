@@ -3,19 +3,14 @@ Deploy and configure a Windows 11 VPN client to establish a secure SSTP connecti
 
 ### Lab Environment
 
-|Component|Configuration|
-|---|---|
-|VPN client|`REMOTE-01`|
-|Operating system|Windows 11 Pro|
-|Virtual network|`default` (NAT)|
-|Network address|`192.168.122.0/24`|
-|Domain membership|Workgroup|
-|VPN server|`DC01`|
-|VPN endpoint|`vpn.corp.test`|
-|VPN server external IP|`192.168.122.10`|
-|VPN protocol|SSTP|
-|Authentication|MS-CHAP v2|
-|VPN address pool|`10.10.10.210–10.10.10.230`|
+| Component                              | Configuration            |
+| -------------------------------------- | ------------------------ |
+| VPN client                             | `REMOTE-01`              |
+| Virtual network (initial provisioning) | `vnet-corp` (NAT)        |
+| Virtual network (remote access)        | `default` (NAT)          |
+| Domain membership                      | `corp.test`              |
+| Computer OU                            | `Corp/Computers/Laptops` |
+| Domain user                            | `CORP\jsmith`            |
 
 ### Prerequisites
 - Complete [[01 - Install and Configure RRAS]].
@@ -34,30 +29,52 @@ Deploy and configure a Windows 11 VPN client to establish a secure SSTP connecti
 | **RAM**      | 4096 MB                                                 |
 | **Disk**     | VirtIO, 64 GB                                           |
 | **Storage**  | Add Hardware/Storage/CDROM device/SATA/`virtio-win.iso` |
-| **Network**  | VirtIO / Virtual network `default`: NAT                 |
+| **Network**  | VirtIO / Virtual network `vnet-corp`: NAT               |
 | **Video**    | QXL                                                     |
 | **Display**  | SPICE                                                   |
 | **TPM**      | Emulated / CRB / 2.0                                    |
 | **OS**       | Windows 11 Pro                                          |
 - Complete the Windows 11 installation, install the VirtIO guest drivers, and configure a local administrative account.
-- Do not join `REMOTE-01` to the `corp.test` domain.
 
 ---
-## 2. Verify the network configuration
+## 2. Join REMOTE-01 to the Active Directory Domain
 
-1. On `REMOTE-01`, open powershell as administrator and run:
+1. Configure the preferred DNS server as `10.10.10.10`.
+2. Follow the domain join procedure documented in [[05 - Join WIN11-01 to the Active Directory Domain]].
+3. On `DC01`, open **Server Manager** → **Tools** → **Active Directory Users and Computers**.
+4. Navigate to `corp.test` → `Computers`.
+5. Right-click `REMOTE-01` → **Move...**.
+6. Select `corp.test` → `Corp` → `Computers` → `Laptops`.
+7. On `REMOTE-01`, sign in as `CORP\jsmith`.
+8. Open PowerShell and run:
 
-```powershell
-ipconfig /all
+```
+gpupdate /force
 ```
 
+10. Open **File Explorer** → **This PC** and verify that the departmental network drive `P:` is available.
+
 > [!NOTE]
-> The workstation should receive an IPv4 address within `192.168.122.0/24` and use `192.168.122.1` as its default gateway.
+> The initial domain sign-in allows Windows to cache the user's domain logon information, enabling subsequent sign-ins when the domain controller is unavailable.
 
 ---
-## 3. Configure VPN Endpoint Name Resolution
+## 3. Simulate a Remote Corporate Laptop
 
-Since `REMOTE-01` is outside the corporate network, configure local hostname resolution using the Windows hosts file.
+1. Sign out and sign in using the local administrative account.
+2. Configure the Ethernet adapter to obtain its IP address and DNS server addresses automatically.
+3. Shut down `REMOTE-01`.
+4. Open *Virtual Machine Manager* → `REMOTE-01` → *Show virtual hardware details*.
+5. Select the *network interface*.
+6. Change the network source to `Virtual network 'default': NAT`.
+7. Click **Apply**.
+8. Start `REMOTE-01`.
+9. Sign in as `CORP\jsmith` using the cached domain credentials.
+
+> [!NOTE]
+> `REMOTE-01` remains joined to `corp.test` but is now connected to an external network, simulating an employee working remotely.
+
+---
+## 4. Configure VPN Endpoint Name Resolution
 
 1. Open **Notepad** as Administrator.
 2. Select **File** → **Open**.
@@ -93,7 +110,7 @@ TcpTestSucceeded : True
 ```
 
 ---
-## 4. Import the VPN Certificate
+## 5. Import the VPN Certificate
 
 > [!NOTE]
 > The preconfigured Samba share on the Arch Linux host is accessible from both `DC01` and `REMOTE-01` and is used
@@ -113,7 +130,7 @@ TcpTestSucceeded : True
 > This allows REMOTE-01 to trust the self-signed certificate presented by the SSTP VPN server.
 
 ---
-## 5. Configure the VPN Connection
+## 6. Configure the VPN Connection
 
 1. Open **Settings** → **Network & internet** → **VPN**.
 2. Click **Add VPN**.
@@ -132,37 +149,36 @@ TcpTestSucceeded : True
 4. Click **Save**.
 
 ---
-## 6. Configure VPN Authentication Settings
+## 7. Configure VPN Authentication Settings
 
 1. Press **Win** `+` **R** → `ncpa.cpl`.
 2. Right-click **CORP VPN** → **Properties** → **Security**.
 3. Configure the following settings:
 
-|Setting|Value|
-|---|---|
-|Type of VPN|Secure Socket Tunneling Protocol (SSTP)|
-|Data encryption|Require encryption (disconnect if server declines)|
-|Authentication|Allow these protocols|
-|Microsoft CHAP Version 2 (MS-CHAP v2)|Enabled|
-|Other authentication protocols|Disabled|
-
-4. Ensure that **Automatically use my Windows logon name and password (and domain, if any)** is `disabled`.
-5. Click **OK**.
+| Setting                                                                   | Value                                              |
+| ------------------------------------------------------------------------- | -------------------------------------------------- |
+| Type of VPN                                                               | Secure Socket Tunneling Protocol (SSTP)            |
+| Data encryption                                                           | Require encryption (disconnect if server declines) |
+| Authentication                                                            | Allow these protocols                              |
+| Microsoft CHAP Version 2 (MS-CHAP v2)                                     | Enabled                                            |
+| Other authentication protocols                                            | Disabled                                           |
+| Automatically use my Windows logon name and password (and domain, if any) | Enabled                                            |
+4. Click **OK**.
 
 > [!NOTE]
 > These settings match the authentication protocol configured on `DC01` in [[02 - Configure VPN Authentication]]. Windows supports native SSTP connections with MS-CHAP v2 authentication.
 
 ---
-## 7. Establish the VPN Connection
+## 8. Establish the VPN Connection
 
 1. Open **Settings** → **Network & internet** → **VPN**.
 2. Select **CORP VPN** → **Connect**.
 3. Enter the credentials of the authorized domain user configured in [[02 - Configure VPN Authentication]].
 
-|Setting|Value|
-|---|---|
-|User name|`CORP\username`|
-|Password|Domain user password|
+| Setting   | Value             |
+| --------- | ----------------- |
+| User name | `CORP\jsmith`     |
+| Password  | `<USER_PASSWORD>` |
 4. Click **OK**.
 5. Verify that the VPN connection displays **Connected**.
 <img width="1277" height="766" alt="Screenshot_20261217_191222" src="https://github.com/user-attachments/assets/4fd0b780-2780-47b3-bbf0-cab280c5353f" />

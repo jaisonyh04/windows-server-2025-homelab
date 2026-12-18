@@ -47,42 +47,15 @@ Verify that:
 - `DC01` is successfully discovered as a domain controller.
 
 ---
-## 4. Authenticate and Access Corporate File Shares
+## 4. Verify Remote Access to Domain Resources
 
-On `REMOTE-01`:
+On `REMOTE-01`, while signed in as `CORP\jsmith` and connected to `CORP VPN`:
 
-1. Close all File Explorer windows.
-2. Open PowerShell **without administrative privileges**.
-3. Check for existing SMB connections:
-
-```
-net use
-```
-
-4. If existing connections to `DC01.corp.test` are listed, disconnect them using their respective UNC paths:
-
-```
-net use "\\DC01.corp.test\SysAdmins" /delete
-```
-
-5. Authenticate using the authorized domain user's credentials:
-
-```
-net use \\DC01.corp.test\SysAdmins /user:CORP\jsmith *
-```
-
-6. Enter the domain user's password.
-7. Open **File Explorer** and navigate to:
-
-```
-\\DC01.corp.test\SysAdmins
-```
-
-8. Verify read/write access.
-9. Attempt to access an unauthorized shared folder, such as `HR`, and verify that access is denied.
-
+1. Open **File Explorer** → **This PC**.
+2. Open the departmental mapped network drive `P:`.
+3. Verify read/write access to the `SysAdmins` shared folder.
+4. Navigate to `\\DC01.corp.test\HR`.
+5. Verify that access is denied.
 
 > [!NOTE]
-> VPN connectivity does not override existing SMB and NTFS permissions.
-> VPN authentication and SMB authentication are separate processes. Use a non-elevated PowerShell session to ensure that SMB authentication occurs in the same security context as File Explorer.
-
+> Domain-joined computers can use the signed-in user's domain credentials to authenticate to corporate resources without requiring separate SMB credentials.
