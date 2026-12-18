@@ -1,11 +1,11 @@
 ### Purpose
-Deploy and configure a Windows 11 VPN client to establish a secure SSTP connection to `DC01` using Active Directory credentials from outside the corporate network.
+Deploy and configure `WIN11-02` to simulate a domain-joined corporate laptop accessing internal domain resources remotely through an SSTP VPN connection to `DC01`.
 
 ### Lab Environment
 
 | Component                              | Configuration            |
 | -------------------------------------- | ------------------------ |
-| VPN client                             | `REMOTE-01`              |
+| VPN client                             | `WIN11-02`               |
 | Virtual network (initial provisioning) | `vnet-corp` (NAT)        |
 | Virtual network (remote access)        | `default` (NAT)          |
 | Domain membership                      | `corp.test`              |
@@ -40,41 +40,53 @@ Deploy and configure a Windows 11 VPN client to establish a secure SSTP connecti
 ## 2. Join REMOTE-01 to the Active Directory Domain
 
 1. Configure the preferred DNS server as `10.10.10.10`.
-2. Follow the domain join procedure documented in [[05 - Join WIN11-01 to the Active Directory Domain]].
-3. On `DC01`, open **Server Manager** → **Tools** → **Active Directory Users and Computers**.
-4. Navigate to `corp.test` → `Computers`.
-5. Right-click `REMOTE-01` → **Move...**.
-6. Select `corp.test` → `Corp` → `Computers` → `Laptops`.
-7. On `REMOTE-01`, sign in as `CORP\jsmith`.
-8. Open PowerShell and run:
+2. Follow the domain join procedure documented in [[05 - Join WIN11-01 to the Active Directory Domain]], using `CORP\jsmith` to authenticate the domain join.
+3. Restart `WIN11-02`.
+4. Sign in as `CORP\jsmith`.
+5. On `DC01`, open **Server Manager** → **Tools** → **Active Directory Users and Computers**.
+6. Navigate to `corp.test` → `Computers`.
+7. Right-click `WIN11-02` → **Move...**.
+8. Select `corp.test` → `Corp` → `Computers` → `Laptops`.
+9. On `WIN11-02`, sign in as `CORP\jsmith`.
+10. Open PowerShell and run:
 
 ```
 gpupdate /force
 ```
 
-9. Open **File Explorer** → **This PC** and verify that the departmental network drive `P:` is available.
+9. Open **File Explorer** → **This PC** and verify that the `SysAdmins` shared folder is available.
 
 > [!NOTE]
 > The initial domain sign-in allows Windows to cache the user's domain logon information, enabling subsequent sign-ins when the domain controller is unavailable.
 
 ---
-## 3. Simulate a Remote Corporate Laptop
+## 3. Transfer the VPN Certificate
+
+1. On `DC01`, copy `vpn.corp.test.cer` to the `SysAdmins` shared folder.
+2. On `WIN11-02`, while signed in as `CORP\jsmith`, open **File Explorer** → **This PC** → **P:**.
+3. Copy `vpn.corp.test.cer` to `C:\`.
+
+> [!NOTE]
+> The VPN certificate must be available locally before moving `WIN11-02` to the external virtual network.
+
+---
+## 4. Simulate a Remote Corporate Laptop
 
 1. Sign out and sign in using `.\jaison` (the local administrative account).
 2. Configure the Ethernet adapter to obtain its IP address and DNS server addresses automatically.
-3. Shut down `REMOTE-01`.
-4. Open *Virtual Machine Manager* → `REMOTE-01` → *Show virtual hardware details*.
-5. Select the *network interface*.
+3. Shut down `WIN11-02`.
+4. Open *Virtual Machine Manager* → `WIN11-02` → *Show virtual hardware details*.
+5. Select the *Virtual Network Interface*.
 6. Change the network source to `Virtual network 'default': NAT`.
 7. Click **Apply**.
-8. Start `REMOTE-01`.
+8. Start `WIN11-02`.
 9. Sign in as `CORP\jsmith` using the cached domain credentials.
 
 > [!NOTE]
-> `REMOTE-01` remains joined to `corp.test` but is now connected to an external network, simulating an employee working remotely.
+> `WIN11-02` remains joined to `corp.test` but is now connected to an external network, simulating an employee working remotely.
 
 ---
-## 4. Configure VPN Endpoint Name Resolution
+## 5. Configure VPN Endpoint Name Resolution
 
 1. Open **Notepad** as Administrator.
 2. Select **File** → **Open**.
@@ -110,27 +122,25 @@ TcpTestSucceeded : True
 ```
 
 ---
-## 5. Import the VPN Certificate
+## 6. Import the VPN Certificate
+
+1. Open **Start** → `certlm.msc` → **Run as administrator**.
+2. Provide the local administrator's credentials when prompted (`.\jaison`).
+3. Expand Trusted Root Certification Authorities.
+4. Right-click *Certificates* → **All Tasks** → **Import...**.
+5. Click **Next**.
+6. Browse to `C:\`.
+7. Select `vpn.corp.test.cer` → **Next**.
+8. Select *Place all certificates in the following store*.
+9. Verify that **Trusted Root Certification Authorities** is selected.
+10. Click **Next** → **Finish**.
+11. Verify that the imported certificate matches the certificate created on `DC01`, including its thumbprint.
 
 > [!NOTE]
-> The preconfigured Samba share on the Arch Linux host is accessible from both `DC01` and `REMOTE-01` and is used
-> to transfer the `vpn.corp.test.cer` certificate between the VMs.
-
-1. Press **Win** `+` **R** → `certlm.msc`.
-2. Expand Trusted Root Certification Authorities.
-3. Right-click *Certificates* → **All Tasks** → **Import...**.
-4. Click **Next**.
-5. Browse to `vpn.corp.test.cer`.
-6. Select *Place all certificates in the following store*.
-7. Verify that **Trusted Root Certification Authorities** is selected.
-8. Click **Next** → **Finish**.
-9. Verify that the imported certificate matches the certificate created on `DC01`, including its thumbprint.
-
-> [!NOTE]
-> This allows REMOTE-01 to trust the self-signed certificate presented by the SSTP VPN server.
+> This allows `WIN11-02` to trust the self-signed certificate presented by the SSTP VPN server.
 
 ---
-## 6. Configure the VPN Connection
+## 7. Configure the VPN Connection
 
 1. Open **Settings** → **Network & internet** → **VPN**.
 2. Click **Add VPN**.
@@ -149,7 +159,7 @@ TcpTestSucceeded : True
 4. Click **Save**.
 
 ---
-## 7. Configure VPN Authentication Settings
+## 8. Configure VPN Authentication Settings
 
 1. Press **Win** `+` **R** → `ncpa.cpl`.
 2. Right-click **CORP VPN** → **Properties** → **Security**.
@@ -169,7 +179,7 @@ TcpTestSucceeded : True
 > These settings match the authentication protocol configured on `DC01` in [[02 - Configure VPN Authentication]]. Windows supports native SSTP connections with MS-CHAP v2 authentication.
 
 ---
-## 8. Establish the VPN Connection
+## 9. Establish the VPN Connection
 
 1. Open **Settings** → **Network & internet** → **VPN**.
 2. Select **CORP VPN** → **Connect**.
@@ -181,11 +191,11 @@ TcpTestSucceeded : True
 > authorized domain user's credentials.
 
 ---
-## 9. Verification
+## 10. Verification
 
 ### Verify the VPN Connection
 
-On `REMOTE-01`, open PowerShell:
+On `WIN11-02`, open PowerShell:
 
 ```powershell
 Get-VpnConnection -Name "CORP VPN"
@@ -194,9 +204,10 @@ Get-VpnConnection -Name "CORP VPN"
 Example output:
 
 ```powershell
+Name                  : CORP VPN
 ServerAddress         : vpn.corp.test
 AllUserConnection     : False
-Guid                  : {9CC947AF-A13A-44B9-8FCE-1846B49EA451}
+Guid                  : {458824F7-46EF-495D-A97E-27130E0B0552}
 TunnelType            : Sstp
 AuthenticationMethod  : {MsChapv2}
 EncryptionLevel       : Required
@@ -221,28 +232,29 @@ Example output:
 ```powershell
 Windows IP Configuration
 
-   Host Name . . . . . . . . . . . . : REMOTE-01
-   Primary Dns Suffix  . . . . . . . :
+   Host Name . . . . . . . . . . . . : WIN11-02
+   Primary Dns Suffix  . . . . . . . : corp.test
    Node Type . . . . . . . . . . . . : Hybrid
    IP Routing Enabled. . . . . . . . : No
    WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : corp.test
 
 Ethernet adapter Ethernet:
 
    Connection-specific DNS Suffix  . :
    Description . . . . . . . . . . . : Red Hat VirtIO Ethernet Adapter
-   Physical Address. . . . . . . . . : 52-54-00-CE-B2-29
+   Physical Address. . . . . . . . . : 52-54-00-7B-CE-B9
    DHCP Enabled. . . . . . . . . . . : Yes
    Autoconfiguration Enabled . . . . : Yes
-   Link-local IPv6 Address . . . . . : fe80::767a:f52c:ff2:cc2e%9(Preferred)
-   IPv4 Address. . . . . . . . . . . : 192.168.122.236(Preferred)
+   Link-local IPv6 Address . . . . . : fe80::a0d7:9f37:fcb2:cdc5%4(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.122.92(Preferred)
    Subnet Mask . . . . . . . . . . . : 255.255.255.0
-   Lease Obtained. . . . . . . . . . : Thursday, December 17, 2026 6:06:28 PM
-   Lease Expires . . . . . . . . . . : Thursday, December 17, 2026 8:04:14 PM
+   Lease Obtained. . . . . . . . . . : Thursday, December 17, 2026 10:03:09 PM
+   Lease Expires . . . . . . . . . . : Thursday, December 17, 2026 11:33:08 PM
    Default Gateway . . . . . . . . . : 192.168.122.1
    DHCP Server . . . . . . . . . . . : 192.168.122.1
    DHCPv6 IAID . . . . . . . . . . . : 106058752
-   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-B6-4D-2A-52-54-00-CE-B2-29
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-B6-7C-A6-52-54-00-7B-CE-B9
    DNS Servers . . . . . . . . . . . : 192.168.122.1
    NetBIOS over Tcpip. . . . . . . . : Enabled
 
@@ -253,7 +265,7 @@ PPP adapter CORP VPN:
    Physical Address. . . . . . . . . :
    DHCP Enabled. . . . . . . . . . . : No
    Autoconfiguration Enabled . . . . : Yes
-   IPv4 Address. . . . . . . . . . . : 10.10.10.211(Preferred)
+   IPv4 Address. . . . . . . . . . . : 10.10.10.213(Preferred)
    Subnet Mask . . . . . . . . . . . : 255.255.255.255
    Default Gateway . . . . . . . . . : 0.0.0.0
    DNS Servers . . . . . . . . . . . : 10.10.10.10
@@ -274,10 +286,13 @@ PPP adapter CORP VPN:
 ## Current network topology
 
 ```
-                    REMOTE-01
+                    WIN11-02
                  Windows 11 Pro
-             Ethernet: 192.168.122.236
-              PPP VPN: 10.10.10.211
+              Remote Corporate Laptop
+              Domain: corp.test
+              User: CORP\jsmith
+             Ethernet: 192.168.122.92
+              PPP VPN: 10.10.10.213
                          │
                          │
                   default (NAT)
@@ -306,6 +321,7 @@ PPP adapter CORP VPN:
                      WIN11-01
                   Windows 11 Pro
              IT Administrator Workstation
+              Domain: corp.test
 ```
 
 ---

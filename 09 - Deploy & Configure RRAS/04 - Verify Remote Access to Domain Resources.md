@@ -1,10 +1,10 @@
 ### Purpose
-Verify that `REMOTE-01` can access internal domain resources through the SSTP VPN connection.
+Verify that `WIN11-02` can access internal domain resources through the SSTP VPN connection.
 
 ---
 ## 1. Verify Connectivity Without the VPN
 
-On `REMOTE-01`, disconnect `CORP VPN` and run:
+On `WIN11-02`, disconnect `CORP VPN` and run:
 
 ```
 Test-NetConnection 10.10.10.10 -Port 445
@@ -49,7 +49,7 @@ Verify that:
 ---
 ## 4. Verify Remote Access to Domain Resources
 
-On `REMOTE-01`, while signed in as `CORP\jsmith` and connected to `CORP VPN`:
+On `WIN11-02`, while signed in as `CORP\jsmith` and connected to `CORP VPN`:
 
 1. Open **File Explorer** → **This PC**.
 2. Open the departmental mapped network drive `P:`.
