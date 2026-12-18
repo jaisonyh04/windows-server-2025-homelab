@@ -52,40 +52,6 @@ Promoting a server to a domain controller is only half the job, a good administr
 > Active Directory also registers **SRV** records, which clients query to find domain controllers that provide services such as LDAP and Kerberos.
 > 
 
-### Create the Reverse Lookup Zone
-1. Open *Server Manager* → *Tools* → *DNS*.
-2. Expand `DC01`.
-3. Right-click *Reverse Lookup Zones* → *New Zone...* → **Next**.
-4. Configure the following settings.
-
-| Setting                                 | Value                                                           |
-| --------------------------------------- | --------------------------------------------------------------- |
-| Zone type                               | Primary zone                                                    |
-| Active Directory Zone Replication Scope | To all DNS servers running on domain controllers in this domain |
-| Reverse lookup Zone Name                | IPv4 Reverse Lookup Zone                                        |
-| Network ID                              | `10.10.10`                                                      |
-| Dynamic update                          | Allow only secure dynamic updates                               |
-5. Click **Finish**.
-
-### Create the PTR record
-1. Expand Reverse Lookup Zones.
-2. Right-click `10.10.10.in-addr.arpa` → **New Pointer (PTR)...**.
-3. Configure:
-
-|Setting|Value|
-|---|---|
-|Host IP Address|`10.10.10.10`|
-|Host name|`dc01.corp.test`|
-4. Click **OK**.
-
-> [!NOTE]
-> Understanding Forward Lookup Zones with `nslookup`:
-> 
-> 1. `nslookup dc01.corp.test` — Start with a hostname. The configured DNS server returns `10.10.10.10` from the **Host (A) record** in the `corp.test` forward lookup zone.
-> 2. `nslookup 10.10.10.10` — Start with an IP address. The DNS server returns `dc01.corp.test` if the **PTR record** exists in the reverse lookup zone.
-> 3. `nslookup dc01.corp.test 10.10.10.10` — Repeat the forward lookup and explicitly ask `DC01`’s DNS service. The final `10.10.10.10` specifies which DNS server to query.
-> 
-> The first and third commands demonstrate **forward lookup** (`hostname → IP address`). The second demonstrates **reverse lookup** (`IP address → hostname`).
 
 ---
 ## 4 - Verify Domain Controller Health
@@ -107,14 +73,15 @@ dcdiag /s:DC01 /test:DNS /DnsRecordRegistration
 3. Review the diagnostic results.
 4. Verify that all executed tests pass successfully.
 5. Investigate any failed tests before continuing.
-### **Command explanation**
 
-|Parameter|Purpose|
-|---|---|
-|`/s:DC01`|Specifies the target Domain Controller.|
-|`/test:DNS`|Executes the DNS diagnostic test.|
-|`/DnsRecordRegistration`|Verifies required DNS record registration.|
-|`/q`|Displays only errors (quiet mode).|
+### Command explanation
+
+| Parameter                | Purpose                                    |
+| ------------------------ | ------------------------------------------ |
+| `/s:DC01`                | Specifies the target Domain Controller.    |
+| `/test:DNS`              | Executes the DNS diagnostic test.          |
+| `/DnsRecordRegistration` | Verifies required DNS record registration. |
+| `/q`                     | Displays only errors (quiet mode).         |
 
 > [!NOTE]
 > [DCDiag](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag): Microsoft provides `dcdiag` specifically for diagnosing Domain Controller functionality and DNS configuration.
