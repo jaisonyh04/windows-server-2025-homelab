@@ -1,22 +1,11 @@
 ### Purpose
 Deploy and configure `WIN11-02` to simulate a domain-joined corporate laptop accessing internal domain resources remotely through an SSTP VPN connection to `DC01`.
 
-### Lab Environment
-
-| Component                              | Configuration            |
-| -------------------------------------- | ------------------------ |
-| VPN client                             | `WIN11-02`               |
-| Virtual network (initial provisioning) | `vnet-corp` (NAT)        |
-| Virtual network (remote access)        | `default` (NAT)          |
-| Domain membership                      | `corp.test`              |
-| Computer OU                            | `Corp/Computers/Laptops` |
-| Domain user                            | `CORP\jsmith`            |
-
 ### Prerequisites
 - Complete [[01 - Install and Configure RRAS]].
 - Complete [[02 - Configure VPN Authentication]].
-- Have access to the exported `vpn.corp.test.cer` certificate.
-- Have an authorized Active Directory user account for VPN authentication.
+- Have access to `C:\Certificates\vpn.corp.test.cer` on `DC01`.
+- Ensure that `CORP\jsmith` is authorized for VPN access.
 
 ---
 ## 1. Configure and Deploy the Virtual Machine WIN11-02
