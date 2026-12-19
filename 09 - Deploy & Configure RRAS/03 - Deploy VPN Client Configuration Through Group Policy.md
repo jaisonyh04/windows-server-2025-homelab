@@ -31,7 +31,7 @@ Automate the deployment of the SSTP VPN client configuration to domain-joined co
 2. Use `CORP\jsmith` to authenticate the domain join.
 3. Restart `WIN11-02`.
 4. Sign in as `CORP\jsmith`.
-5. On `DC01`, open *Server Manager* → *Tools* → *Active Directory Users and Computers.
+5. On `DC01`, open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 6. Navigate to `corp.test` → `Computers`.
 7. Right-click `WIN11-02` → **Move...**.
 8. Select `corp.test` → `Corp` → `Computers` → `Laptops`.
