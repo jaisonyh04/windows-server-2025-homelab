@@ -6,13 +6,23 @@ Verify that `WIN11-02` can access internal domain resources through the SSTP VPN
 
 On `WIN11-02`, disconnect `CORP VPN` and run:
 
-```
+```powershell
 Test-NetConnection 10.10.10.10 -Port 445
 ```
 
 Expected result:
 
+```powershell
+TcpTestSucceeded : False
 ```
+
+```powershell
+Test-NetConnection 192.168.122.10 -Port 445
+```
+
+Expected result:
+
+```powershell
 TcpTestSucceeded : False
 ```
 

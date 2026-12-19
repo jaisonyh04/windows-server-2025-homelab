@@ -122,7 +122,45 @@ Since `DC01` now has two network interfaces, prevent its external IP address fro
 8. Sign in to `DC01` after the restart.
 
 ---
-## 8. Verify the Configuration
+## 8. Restrict SMB Access on the External Interface
+
+1. On `DC01`, open **Server Manager** → **Tools** → **Windows Defender Firewall with Advanced Security**.
+2. Right-click **Inbound Rules** → **New Rule...**.
+3. Select **Custom** → **Next**.
+4. Select **All programs** → **Next**.
+5. Configure the following protocol and port settings:
+
+|Setting|Value|
+|---|---|
+|Protocol type|TCP|
+|Local port|Specific Ports|
+|Local port number|`445`|
+|Remote port|All Ports|
+6. Click **Next**.
+7. Under **Scope**, configure:
+
+| Setting                                             | Value              |
+| --------------------------------------------------- | ------------------ |
+| Which local IP addresses does this rule apply to ?  | These IP addresses |
+| IP address                                          | `192.168.122.10`   |
+| Which remote IP addresses does this rule apply to ? | Any IP address     |
+8. Click **Next**.
+9. Select **Block the connection** → **Next**.
+10. Select all network profiles: **Domain**, **Private**, and **Public**.
+11. Click **Next**.
+12. Configure the rule name:
+
+```
+Block SMB on External Interface
+```
+
+13. Click **Finish**.
+
+> [!NOTE]  
+> This rule prevents direct SMB access through DC01's external IP address while preserving SMB access through the internal IP address and VPN connection.
+
+---
+## 9. Verify the Configuration
 
 Open PowerShell as Administrator:
 
