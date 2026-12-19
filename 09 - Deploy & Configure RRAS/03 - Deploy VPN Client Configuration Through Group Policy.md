@@ -247,6 +247,7 @@ TcpTestSucceeded : True
 1. Open **Settings** → **Network & internet** → **VPN**.
 2. Select **CORP VPN** → **Connect**.
 3. Verify that the VPN connection displays **Connected**.
+<img width="1276" height="766" alt="Screenshot_20261218_222639" src="https://github.com/user-attachments/assets/2e843766-3d07-4770-81de-418704cbbb59" />
 
 > [!NOTE]
 > The VPN client automatically uses the signed-in user's
