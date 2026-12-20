@@ -6,6 +6,7 @@ Prevent users from adding or signing in with personal Microsoft accounts on doma
 > This policy does not completely block Microsoft account authentication through applications or web browsers.
 
 ---
+## 1. Configure the GPO
 
 1. Open *Server Manager* → *Tools* → *Group Policy Management*.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test` → `Corp`.
@@ -19,7 +20,7 @@ Prevent users from adding or signing in with personal Microsoft accounts on doma
 10. **Apply** → **OK**.
 
 ---
-## Verification
+## 2. Verification
 
 1. On `WIN11-01`, log in using a domain account.
 2. Open PowerShell and run:

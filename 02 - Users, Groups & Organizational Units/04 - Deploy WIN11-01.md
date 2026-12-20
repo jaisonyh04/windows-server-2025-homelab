@@ -20,9 +20,8 @@ Deploy the primary Windows 11 client.
 | **OS**       | Windows 11 Pro                                          |
 > [!important]
 > During Windows installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
-> - **VirtIO Block:** `viostor\2k25\amd64`
-> - **VirtIO SCSI:** `vioscsi\2k25\amd64`
-> - **VirtIO Network:** `NetKVM\2k25\amd64`
+> - **VirtIO Block:** `viostor\w11\amd64`
+> - **VirtIO Network:** `NetKVM\w11\amd64`
 
 ---
 ## 2 - Install VirtIO Guest Tools

@@ -3,6 +3,7 @@
 Restrict access to Control Panel and Windows Settings for users in the HR, Finance, and Operations departments, preventing unauthorized changes through these interfaces.
 
 ---
+## 1. Configure the GPO
 
 1. Open Server Manager → Tools → Group Policy Management.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test`.
@@ -31,7 +32,7 @@ User Configuration
 17. Select `Restrict Control Panel` → **OK**.
 
 ---
-## Verification
+## 2. Verification
 
 1. On `WIN11-01`, log in as a domain user located in the `HR`, `Finance`, or `Operations` OU.
 2. Open PowerShell and run:

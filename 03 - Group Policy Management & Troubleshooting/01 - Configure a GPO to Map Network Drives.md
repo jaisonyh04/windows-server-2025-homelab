@@ -3,6 +3,7 @@
 Map network drives for users when they log in.
 
 ---
+## 1. Configure the GPO
 
 1. Open *Server Manager* → *Tools* → *Group Policy Management*.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test` → `Corp` → `Users`.
@@ -39,7 +40,7 @@ Map network drives for users when they log in.
 | **DL_FS_Operations_RW**   | `DriveMapping-Operations` | `P`   | `\\DC01\Operations` |
 
 ---
-## Verification
+## 2. Verification
 
 1. On `WIN11-01`, sign in as `CORP\mjohnson`.
 2. Open PowerShell and run:

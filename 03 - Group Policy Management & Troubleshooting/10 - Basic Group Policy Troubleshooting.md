@@ -12,26 +12,19 @@ gpresult /scope user /r
 gpresult /scope computer /r
 ```
 
-Run the user-scope command as the affected user and the computer-scope command with administrative privileges.
-
 Verify that:
 
 - The expected GPO appears under **Applied Group Policy Objects**.
 - The GPO has not been filtered out.
 - The policy applies to the intended user or computer.
 
-To generate a detailed report:
-
-```powershell
-gpresult /h "$env:TEMP\GPReport.html" /f
-```
+> [!NOTE]
+> Run the user-scope command as the affected user and the computer-scope command with administrative privileges.
 
 ---
 ## 2 - Verify the GPO configuration
 
-Open Group Policy Management and verify that:
-
-1. The user or computer object is located in the correct OU.
+1. Open Group Policy Management and verify that, the user or computer object is located in the correct OU.
 2. The GPO is linked to the correct OU.
 3. **Link Enabled** is enabled.
 4. The relevant User or Computer Configuration settings are enabled.

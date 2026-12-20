@@ -22,7 +22,6 @@ Turn a standalone Windows Server into a working domain.
 > [!important]
 > During Windows Server 2025 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
 > - **VirtIO Block:** `viostor\2k25\amd64`
-> - **VirtIO SCSI:** `vioscsi\2k25\amd64`
 > - **VirtIO Network:** `NetKVM\2k25\amd64`
 
 ---
