@@ -1,5 +1,5 @@
 ### Purpose
-Deploy a dedicated Windows Server 2025 domain member server to host Routing and Remote Access Service (RRAS), Active Directory Certificate Services (AD CS), and Network Policy Server (NPS) for the Always On VPN infrastructure.
+Deploy a dedicated Windows Server 2025 domain member server to function as a Tailscale subnet router, providing secure remote access to the `corp.test` corporate network.
 
 ---
 ## 1 - Configure and Deploy the Virtual Machine
@@ -22,7 +22,7 @@ On the Arch Linux host, open **Virtual Machine Manager** and create a new virtua
 | **OS**       | Windows Server 2025 Standard Evaluation (Desktop Experience) |
 
 > [!IMPORTANT]
-> During installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
+> During Windows Server 2025 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
 > - **VirtIO Block:** `viostor\2k25\amd64`
 > - **VirtIO Network:** `NetKVM\2k25\amd64`
 
@@ -44,72 +44,24 @@ On the Arch Linux host, open **Virtual Machine Manager** and create a new virtua
 5. Click **OK** and restart the server.
 
 ---
-## 4 - Add a Second Virtual Network Interface
-
-On the Arch Linux host:
-
-1. Shut down `VPN01`.
-2. Open **Virtual Machine Manager**.
-3. Right-click `VPN01` → **Open** → **Show virtual hardware details**.
-4. Select **Add Hardware** → **Network**.
-5. Configure the following settings:
-
-| Setting | Value |
-| --- | --- |
-| Network source | Virtual network `default`: NAT |
-| Device model | virtio |
-
-6. Click **Finish**.
-7. Start `VPN01`.
-
----
-## 5 - Configure Network Interfaces
+## 4 - Configure the Static IP Address
 
 1. Press **Win** + **R** and enter `ncpa.cpl`.
-2. Identify both network adapters using their MAC addresses or current IP configurations.
-3. Rename the adapters:
-
-| Virtual Network | Adapter Name |
-| --- | --- |
-| `vnet-corp` | Internal |
-| `default` | External |
-
-### Configure the Internal Interface
-
-1. Right-click **Internal** → **Properties**.
-2. Select **Internet Protocol Version 4 (TCP/IPv4)** → **Properties**.
-3. Configure the following settings:
+2. Right-click **Ethernet** → **Properties**.
+3. Select **Internet Protocol Version 4 (TCP/IPv4)** → **Properties**.
+4. Select **Use the following IP address** and configure:
 
 | Setting | Value |
 | --- | --- |
 | IP address | `10.10.10.30` |
 | Subnet mask | `255.255.255.0` |
-| Default gateway | Blank |
+| Default gateway | `10.10.10.1` |
 | Preferred DNS server | `10.10.10.10` |
 | Alternate DNS server | Blank |
-
-4. Click **OK** → **Close**.
-
-### Configure the External Interface
-
-1. Right-click **External** → **Properties**.
-2. Select **Internet Protocol Version 4 (TCP/IPv4)** → **Properties**.
-3. Configure the following settings:
-
-| Setting | Value |
-| --- | --- |
-| IP address | `192.168.122.10` |
-| Subnet mask | `255.255.255.0` |
-| Default gateway | `192.168.122.1` |
-| Preferred DNS server | Blank |
-| Alternate DNS server | Blank |
-
-4. Click **Advanced...** → **DNS**.
-5. Disable **Register this connection's addresses in DNS**.
-6. Click **OK** → **OK** → **Close**.
+5. Click **OK** → **Close**.
 
 ---
-## 6 - Verify Time Zone and Update Windows
+## 5 - Verify Time Zone and Update Windows
 
 1. Open **Settings** → **Time & language** → **Date & time**.
 2. Verify the date, time and time zone.
@@ -118,7 +70,7 @@ On the Arch Linux host:
 5. Install all applicable updates and restart if required.
 
 ---
-## 7 - Join VPN01 to the Active Directory Domain
+## 6 - Join VPN01 to the Active Directory Domain
 
 ### Verify Domain Connectivity
 
@@ -128,6 +80,8 @@ Open PowerShell as Administrator:
 Resolve-DnsName dc01.corp.test
 nltest /dsgetdc:corp.test
 ```
+
+Verify that `DC01` resolves to `10.10.10.10` and that the domain controller is successfully discovered.
 
 ### Join the Domain
 
@@ -149,9 +103,9 @@ Password: <ADM_PASSWORD>
 10. Sign in using `CORP\jaison-admin`.
 
 ---
-## 8 - Move VPN01 to the Correct OU
+## 7 - Move VPN01 to the Correct OU
 
-1. On `DC01`, open **Active Directory Users and Computers**.
+1. On `DC01` or `WIN11-01`, open **Active Directory Users and Computers**.
 2. Navigate to **corp.test** → **Computers**.
 3. Right-click **VPN01** → **Move...**.
 4. Select **corp.test** → **Corp** → **Servers**.
@@ -159,11 +113,11 @@ Password: <ADM_PASSWORD>
 6. Open the properties of `VPN01` and configure the description:
 
 ```text
-Always On VPN Server - RRAS, AD CS and NPS
+Tailscale VPN Subnet Router
 ```
 
 ---
-## 9 - Verification
+## 8 - Verification
 
 ### Verify Network Configuration
 
@@ -175,18 +129,25 @@ Get-NetIPConfiguration
 
 Expected configuration:
 
-| Setting | Internal | External |
-| --- | --- | --- |
-| IPv4 address | `10.10.10.30` | `192.168.122.10` |
-| Default gateway | None | `192.168.122.1` |
-| DNS server | `10.10.10.10` | None |
+| Setting | Value |
+| --- | --- |
+| IPv4 address | `10.10.10.30` |
+| Default gateway | `10.10.10.1` |
+| DNS server | `10.10.10.10` |
 
 ### Verify Network Connectivity
+
 ```powershell
+## Verify connectivity to the default gateway
+Test-NetConnection 10.10.10.1
+
+## Verify connectivity to the domain controller
 Test-NetConnection dc01.corp.test -Port 389
-Test-NetConnection 192.168.122.1
-Test-NetConnection www.microsoft.com -Port 443
+
+## Verify connectivity to the Tailscale website
+Test-NetConnection tailscale.com -Port 443
 ```
+
 
 ### Verify DNS Registration
 
@@ -194,18 +155,11 @@ Test-NetConnection www.microsoft.com -Port 443
 Resolve-DnsName vpn01.corp.test -Type A
 ```
 
-Expected output:
+Expected IPv4 address:
 
-```powershell
-Name                                           Type   TTL   Section    IPAddress
-----                                           ----   ---   -------    ---------
-VPN01.corp.test                                A      1200  Question   192.168.122.10
-VPN01.corp.test                                A      1200  Question   10.10.10.30
+```text
+10.10.10.30
 ```
-
-> [!NOTE]
-> - Verify that the external IP address is not returned.
-> - If an unwanted DNS record exists, remove only the incorrect A record from the `corp.test` forward lookup zone on `DC01`.
 
 ### Verify Domain Membership
 
@@ -215,14 +169,44 @@ Test-ComputerSecureChannel -Verbose
 
 Expected result:
 
-```powershell
-VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "VPN01".
+```text
 True
-VERBOSE: The secure channel between the local computer and the domain corp.test is in good condition.
 ```
 
 ### Verify Device Manager
 
 1. Open **Device Manager**.
-2. Verify that both network adapters are detected.
+2. Verify that the VirtIO network adapter is detected.
 3. Ensure there are no unknown devices or missing drivers.
+
+---
+## Key Concepts
+
+### What Is Tailscale?
+
+Tailscale is a mesh VPN solution built on WireGuard that provides encrypted connectivity between authorized devices across different networks.
+
+### What Is a Tailnet?
+
+A tailnet is a private network of devices and identities managed through Tailscale. Access is controlled through centralized network access policies.
+
+### What Is a Subnet Router?
+
+A subnet router provides access to devices on a private network without requiring the Tailscale client to be installed on every device.
+
+VPN01 will advertise the `10.10.10.0/24` corporate subnet, allowing authorized remote devices to access internal resources such as Active Directory, DNS and SMB file shares.
+
+### What Is NAT Traversal?
+
+NAT traversal allows devices behind NAT routers to establish connections without requiring traditional inbound port forwarding. Tailscale attempts to establish direct encrypted connections and uses relay servers when direct connectivity is unavailable.
+
+### What Is WireGuard?
+
+WireGuard is a modern VPN protocol designed to provide secure and efficient encrypted network communication.
+
+---
+## References
+
+- [Tailscale - Install Tailscale on Windows](https://tailscale.com/docs/install/windows)
+- [Tailscale - Subnet Routers](https://tailscale.com/docs/features/subnet-routers)
+- [Tailscale - Configure a Subnet Router](https://tailscale.com/docs/features/subnet-routers/how-to/setup?tab=windows)
