@@ -11,7 +11,7 @@ On the Arch Linux host, open **Virtual Machine Manager** and create a new virtua
 | **Name**     | VPN01                                                        |
 | **Chipset**  | Q35                                                          |
 | **Firmware** | UEFI / OVMF_CODE.secboot                                     |
-| **vCPU**     | 2 vCPU / host-passthrough                                    |
+| **vCPU**     | 4 vCPU / host-passthrough                                    |
 | **RAM**      | 4096 MB                                                      |
 | **Disk**     | VirtIO, 68 GB                                                |
 | **Storage**  | SATA CDROM / virtio-win.iso                                  |
