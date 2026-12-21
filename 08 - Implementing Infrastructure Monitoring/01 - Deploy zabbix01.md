@@ -7,13 +7,13 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 
 | Setting              | Value                     |
 | -------------------- | ------------------------- |
-| **Name**             | `zabbix01`                |
+| **Name**             | `ZABBIX01`                |
 | **Operating system** | Ubuntu Server 26.04.1 LTS |
 | **Memory**           | 2048 MiB                  |
 | **CPUs**             | 2                         |
-| **Storage**          | 60 GiB                    |
+| **Storage**          | 68 GiB                    |
 | **Disk format**      | QCOW2                     |
-| **Network**          | `vnet-corp` (NAT)         |
+| **Network**          | VirtIO `vnet-corp` (NAT)  |
 
 ---
 ## 2 - Language and Keyboard Configuration
@@ -67,7 +67,7 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 ## 7 - Storage Configuration
 
 1. Select **Use an entire disk**.
-2. Select the 60 GiB virtual disk.
+2. Select the 68 GiB virtual disk.
 3. Keep **Set up this disk as an LVM group** enabled.
 4. Select **Done**.
 5. Review the storage configuration.
@@ -119,7 +119,7 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 ---
 ## 13 - Verify the Installation
 
-### 13.1 - Verify System and Network Configuration
+### Verify System and Network Configuration
 
 ```bash
 hostnamectl
@@ -128,7 +128,7 @@ ip route
 resolvectl status enp1s0
 ```
 
-### 13.2 - Verify Connectivity and DNS Resolution
+### Verify Connectivity and DNS Resolution
 
 ```bash
 ping -c 4 10.10.10.10
@@ -137,7 +137,7 @@ resolvectl query --type=SRV _ldap._tcp.dc._msdcs.corp.test
 resolvectl query ubuntu.com
 ```
 
-### 13.3 - Update the System
+### Update the System
 
 ```bash
 sudo apt update
