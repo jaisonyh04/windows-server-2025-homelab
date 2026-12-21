@@ -11,7 +11,7 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 | **Operating system** | Ubuntu Server 26.04.1 LTS |
 | **Memory**           | 2048 MiB                  |
 | **CPUs**             | 2                         |
-| **Storage**          | 68 GiB                    |
+| **Storage**          | 60 GiB                    |
 | **Disk format**      | QCOW2                     |
 | **Network**          | VirtIO `vnet-corp` (NAT)  |
 
@@ -67,7 +67,7 @@ Deploy `Zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 ## 7 - Storage Configuration
 
 1. Select **Use an entire disk**.
-2. Select the 68 GiB virtual disk.
+2. Select the 60 GiB virtual disk.
 3. Keep **Set up this disk as an LVM group** enabled.
 4. Select **Done**.
 5. Review the storage configuration.

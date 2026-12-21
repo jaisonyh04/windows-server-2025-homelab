@@ -1,300 +1,181 @@
-
 ### Purpose
-
-Deploy Tailscale using Docker Compose on the Arch Linux host.
-
----
-## 1 - Verify the Prerequisites
-
-On the Arch Linux host, verify that Docker Engine is running:
-
-```bash
-systemctl is-active docker.service
-```
-
-Verify that the TUN device is available:
-
-```bash
-ls -l /dev/net/tun
-```
-
-If the TUN device is unavailable, load the corresponding kernel module:
-
-```bash
-sudo modprobe tun
-```
-
-Verify container connectivity to DC01:
-
-```bash
-sudo docker run --rm alpine ping -c 4 10.10.10.10
-```
-
-Verify container Internet connectivity:
-
-```bash
-sudo docker run --rm alpine wget -qO /dev/null https://example.com && echo "Internet OK"
-```
+Install and configure Tailscale on `VPN01` to establish secure connectivity with the corporate tailnet and prepare the server for subnet routing.
 
 ---
-## 2 - Create the Docker Compose Configuration
+## 1 - Configure the Tailscale Repository
 
-Create the Tailscale project directory:
-
-```bash
-sudo mkdir -p /opt/containers/tailscale
-cd /opt/containers/tailscale
-```
-
-Create the Docker Compose configuration file:
+1. Install the required packages:
 
 ```bash
-sudo nano compose.yaml
+sudo apt update
+sudo apt install curl ca-certificates
 ```
 
-Add the following configuration:
+2. Create the keyring directory:
 
-```yaml
-services:
-  tailscale:
-    image: tailscale/tailscale:latest
-    container_name: tailscale
-    hostname: vpn01
-
-    environment:
-      TS_HOSTNAME: vpn01
-      TS_STATE_DIR: /var/lib/tailscale
-      TS_USERSPACE: "false"
-      TS_AUTH_ONCE: "true"
-      TS_ACCEPT_DNS: "false"
-
-    volumes:
-      - tailscale-state:/var/lib/tailscale
-
-    devices:
-      - /dev/net/tun:/dev/net/tun
-
-    cap_add:
-      - NET_ADMIN
-
-    sysctls:
-      net.ipv4.ip_forward: "1"
-
-    restart: unless-stopped
-
-volumes:
-  tailscale-state:
+```bash
+sudo mkdir -p --mode=0755 /usr/share/keyrings
 ```
 
-Save and close the file.
+3. Download the official Tailscale repository signing key:
 
-### Configuration Parameters
+```bash
+curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/resolute.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
+```
 
-| Parameter | Description |
-| --- | --- |
-| `image` | Official Tailscale container image. |
-| `container_name` | Assigns a fixed container name. |
-| `hostname` | Defines the container hostname. |
-| `TS_HOSTNAME` | Defines the device name within the tailnet. |
-| `TS_STATE_DIR` | Specifies the Tailscale state directory. |
-| `TS_USERSPACE` | Enables kernel-mode networking when set to false. |
-| `TS_AUTH_ONCE` | Reuses the existing authentication state. |
-| `TS_ACCEPT_DNS` | Prevents the container from adopting tailnet DNS settings. |
-| `volumes` | Preserves Tailscale authentication state. |
-| `devices` | Provides access to the host TUN device. |
-| `NET_ADMIN` | Grants network administration capabilities. |
-| `sysctls` | Enables IPv4 forwarding within the container. |
-| `restart` | Restarts the container automatically unless explicitly stopped. |
+4. Add the official Tailscale stable repository:
+
+```bash
+curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/resolute.tailscale-keyring.list | sudo tee /etc/apt/sources.list.d/tailscale.list
+```
+
+5. Update the APT package index:
+
+```bash
+sudo apt update
+```
+
+6. Verify the available Tailscale package:
+
+```bash
+apt-cache policy tailscale
+```
 
 > [!NOTE]
-> Docker Compose automatically creates a dedicated bridge network for the project. Subnet advertisement will be configured in the next procedure.
+> The candidate package should originate from `pkgs.tailscale.com/stable/ubuntu`.
+>
+> The repository signing key allows APT to verify the authenticity and integrity of repository metadata and downloaded packages.
 
 ---
-## 3 - Deploy the Tailscale Container
+## 2 - Install Tailscale
 
-Validate the Docker Compose configuration:
+Install Tailscale:
 
 ```bash
-sudo docker compose config
+sudo apt install tailscale
 ```
 
-Download the official Tailscale image:
+Verify the installed version:
 
 ```bash
-sudo docker compose pull
-```
-
-Create and start the container:
-
-```bash
-sudo docker compose up -d
-```
-
-Verify the container status:
-
-```bash
-sudo docker compose ps
+tailscale version
 ```
 
 ---
-## 4 - Authenticate the Tailscale Container
+## 3 - Start and Enable the Tailscale Service
 
-Display the container logs:
+Start the Tailscale service and enable automatic startup:
 
 ```bash
-sudo docker compose logs tailscale
+sudo systemctl enable --now tailscaled.service
 ```
 
-Locate the authentication URL.
+Verify the service status:
 
-1. Open the authentication URL in a web browser.
-2. Sign in using the Tailscale account designated for the corporate homelab.
-3. Complete the authentication process.
-4. Approve the device if device approval is enabled.
-
-Open the [Tailscale Admin Console](https://login.tailscale.com/admin).
-
-1. Navigate to **Machines**.
-2. Locate `vpn01`.
-3. Verify that the device is connected.
-4. Record the assigned Tailscale IPv4 address.
-
-> [!IMPORTANT]
-> Do not publish authentication URLs, authentication keys or persistent Tailscale state files in the GitHub repository.
+```bash
+systemctl status tailscaled.service
+```
 
 ---
-## 5 - Verification
+## 4 - Authenticate VPN01
 
-### Verify Container Status
-
-```bash
-sudo docker compose ps
-```
-
-Expected status:
-
-```text
-Up
-```
-
-### Verify Tailscale Connectivity
+Connect VPN01 to the tailnet:
 
 ```bash
-sudo docker compose exec tailscale tailscale status
-sudo docker compose exec tailscale tailscale ip -4
+sudo tailscale up --accept-dns=false
 ```
 
-Verify that the container is authenticated and has an assigned Tailscale IP address.
+1. Copy the authentication URL displayed in the terminal.
+2. Open the URL in a web browser.
+3. Sign in using the Tailscale account designated for the corporate homelab.
+4. Complete the authentication process.
+5. Approve the device if device approval is enabled.
 
-### Verify the Installed Version
+> [!NOTE]
+> The `--accept-dns=false` option prevents Tailscale from applying tailnet DNS settings to VPN01.
+>
+> VPN01 will continue using `DC01` (`10.10.10.10`) for DNS resolution.
 
-```bash
-sudo docker compose exec tailscale tailscale version
-```
+---
+## 5 - Verify VPN01 in the Tailscale Admin Console
 
-Record the installed Tailscale version.
+1. Open the [Tailscale Admin Console](https://login.tailscale.com/admin).
+2. Navigate to **Machines**.
+3. Locate `vpn01`.
+4. Verify that the device is connected.
+5. Record the assigned Tailscale IPv4 address.
 
-### Verify the Tailscale Network Interface
+| Setting           | Expected value         |
+| ----------------- | ---------------------- |
+| Machine name      | `vpn01`                |
+| Operating system  | Linux                  |
+| Connection status | Connected              |
+| Tailscale IPv4    | Assigned automatically |
 
-```bash
-sudo docker compose exec tailscale ip addr show tailscale0
-```
-
-Verify that the `tailscale0` virtual network interface exists.
-
-### Verify the Docker Network
-
-```bash
-sudo docker network ls
-sudo docker network inspect tailscale_default
-```
-
-Verify that the Tailscale container is attached to the dedicated Docker bridge network and that its subnet does not overlap with existing networks.
-
+---
+## 6 - Verification
 ### Verify Corporate Network Connectivity
 
 ```bash
-sudo docker compose exec tailscale ping -c 4 10.10.10.10
+ping -c 4 10.10.10.10
+resolvectl query dc01.corp.test
+resolvectl status enp1s0
 ```
 
-Verify that the Tailscale container can communicate with DC01.
+> [!NOTE]
+> Verify that VPN01 can communicate with DC01 and continues using the corporate DNS server.
 
-### Verify Persistent Storage
+### Verify Configuration Persistence
+
+Restart `VPN01`:
 
 ```bash
-sudo docker volume ls
-sudo docker volume inspect tailscale_tailscale-state
+sudo reboot
 ```
 
-Verify that the persistent volume exists.
+Log in using the `sysadmin` account.
 
-### Verify Container Persistence
-
-Recreate the container:
+Verify the Tailscale service and connection:
 
 ```bash
-sudo docker compose up -d --force-recreate
-```
-
-Verify the Tailscale connection:
-
-```bash
-sudo docker compose exec tailscale tailscale status
-sudo docker compose exec tailscale tailscale ip -4
+systemctl is-active tailscaled.service
+tailscale status
+tailscale ip -4
 ```
 
 Confirm that:
 
-- The container reconnects automatically.
-- No additional authentication is required.
+- The Tailscale service starts automatically.
+- VPN01 reconnects without requiring additional authentication.
 - The assigned Tailscale IP address remains unchanged.
-- No duplicate device is created in the Tailscale Admin Console.
-
-> [!WARNING]
-> Do not execute `docker compose down -v` unless intentionally deleting the persistent Tailscale state.
+- VPN01 appears connected in the Tailscale Admin Console.
 
 ---
 ## Key Concepts
 
 ### What Is Tailscale?
-
 Tailscale is a mesh VPN solution built on WireGuard that provides encrypted connectivity between authorized devices across different networks.
 
 ### What Is a Tailnet?
-
 A tailnet is a private network of devices and identities managed through Tailscale and governed by centralized access policies.
 
 ### What Is WireGuard?
-
 WireGuard is a VPN protocol designed to provide secure and efficient encrypted network communication.
 
 ### What Is a TUN Device?
-
 A TUN device is a virtual Layer 3 network interface that allows VPN software to exchange IP packets with the operating system.
-
 Tailscale uses `/dev/net/tun` to create the `tailscale0` network interface.
 
-### What Is Kernel-Mode Networking?
+### What Is a Tailscale IP Address?
+Tailscale normally assigns each device an IPv4 address from the `100.64.0.0/10` shared address range and an IPv6 address.
+These addresses identify devices within the tailnet independently of their local network addresses.
 
-Kernel-mode networking allows Tailscale to use the Linux kernel networking stack for VPN packet processing and routing.
+### What Is NAT Traversal?
+NAT traversal allows devices behind NAT routers to establish connections without manually configuring inbound port forwarding.
+Tailscale attempts to establish direct encrypted connections whenever possible.
 
-### What Are Linux Capabilities?
+### What Is DERP?
+Designated Encrypted Relay for Packets (DERP) is Tailscale's relay infrastructure. It relays encrypted traffic when a direct connection between devices cannot be established.
 
-Linux capabilities grant specific administrative permissions without requiring unrestricted privileged access.
-
-The `NET_ADMIN` capability allows Tailscale to configure network interfaces and routing rules.
-
-### What Is Persistent Container Storage?
-
-Persistent storage allows application data to survive container removal and recreation.
-
-Tailscale uses a Docker volume to preserve its authentication state and device identity.
-
----
-## References
-
-- [Tailscale - Docker](https://tailscale.com/docs/features/containers/docker)
-- [Tailscale - Docker Configuration Parameters](https://tailscale.com/docs/features/containers/docker/docker-params)
-- [Tailscale - Official Docker Image](https://hub.docker.com/r/tailscale/tailscale)
-- [Docker - Compose Documentation](https://docs.docker.com/compose/)
-- [Docker - Volumes](https://docs.docker.com/engine/storage/volumes/)
+### What Is the Tailscale Admin Console?
+The Tailscale Admin Console is a centralized web-based management interface used to administer devices, users, access policies, subnet routes and DNS settings.

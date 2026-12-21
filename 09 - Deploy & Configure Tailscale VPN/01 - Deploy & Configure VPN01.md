@@ -1,5 +1,5 @@
 ### Purpose
-Deploy `vpn01` as a dedicated Ubuntu Server virtual machine to provide secure remote access to the `corp.test` corporate network through Tailscale.
+Deploy `VPN01` as a dedicated Ubuntu Server virtual machine to provide secure remote access to the `corp.test` corporate network through Tailscale.
 
 ---
 ## 1 - Configure and Deploy the Virtual Machine
@@ -10,7 +10,7 @@ Deploy `vpn01` as a dedicated Ubuntu Server virtual machine to provide secure re
 | **Operating system** | Ubuntu Server 26.04.1 LTS |
 | **Memory**           | 2048 MiB                  |
 | **CPUs**             | 2                         |
-| **Storage**          | 68 GiB                    |
+| **Storage**          | 60 GiB                    |
 | **Disk bus**         | VirtIO                    |
 | **Network**          | VirtIO `vnet-corp` (NAT)  |
 
@@ -63,7 +63,7 @@ Deploy `vpn01` as a dedicated Ubuntu Server virtual machine to provide secure re
 ## 7 - Storage Configuration
 
 1. Select **Use an entire disk**.
-2. Select the new 68 GiB virtual disk.
+2. Select the new 60 GiB virtual disk.
 3. Keep **Set up this disk as an LVM group** enabled.
 4. Select **Done**.
 5. Review the storage configuration.
