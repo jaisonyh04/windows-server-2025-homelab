@@ -124,7 +124,20 @@ Alternate DNS server: Leave empty
 > - Disable DNS registration on the External adapter to prevent its IP address from being registered in the corporate DNS zone.
 
 ---
-## 9. Join VPN01 to the Active Directory Domain
+## 9. Verify Connectivity with the Domain
+
+### DNS resolution
+```
+Resolve-DnsName corp.test
+```
+
+### Validate DC discovery
+```
+nltest /dsgetdc:corp.test
+```
+
+---
+## 10. Join VPN01 to the Active Directory Domain
 
 1. Open **Server Manager** → **Local Server**.
 2. Click `WORKGROUP`.
@@ -144,7 +157,7 @@ Password: <ADM_PASSWORD>
 10. Sign in using `jaison-admin@corp.test`.
 
 ---
-## 10. Move VPN01 to the Servers OU
+## 11. Move VPN01 to the Servers OU
 
 1. On `WIN11-01`, open **Active Directory Users and Computers**.
 2. Navigate to **corp.test** → **Computers**.
@@ -153,7 +166,7 @@ Password: <ADM_PASSWORD>
 5. Select **OK**.
 
 ---
-## 11. Verification
+## 12. Verification
 
 ### Verify Network Configuration
 
