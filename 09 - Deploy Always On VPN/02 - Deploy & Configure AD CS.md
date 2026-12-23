@@ -5,9 +5,7 @@ Configure certificate templates and automatic certificate enrollment through Gro
 ---
 ## 1. Install Active Directory Certificate Services
 
-On `VPN01`:
-
-1. Open **Server Manager** → **Manage** → **Add Roles and Features**.
+1. On `VPN01`, open **Server Manager** → **Manage** → **Add Roles and Features**.
 2. Select **Role-based or feature-based installation**.
 3. Select `VPN01`.
 4. Under **Server Roles**, select **Active Directory Certificate Services**.
@@ -44,9 +42,7 @@ On `VPN01`:
 ---
 ## 3. Create Active Directory Security Groups
 
-On `DC01`:
-
-1. Open **Active Directory Users and Computers**.
+1. On `DC01`, open **Active Directory Users and Computers**.
 2. Navigate to **corp.test** → **Corp** → **Groups**.
 3. Right-click `Groups` → **New** → **Group**.
 4. Create the following groups:
@@ -452,9 +448,7 @@ Click **Add**.
 ---
 ## 10. Enroll the NPS Server Certificate
 
-On `VPN01`:
-
-1. Press `Win + R` → `certlm.msc`.
+1. On `VPN01`, press `Win + R` → `certlm.msc`.
 2. Right-click **Personal** → **All Tasks** → **Request New Certificate...**.
 3. Click **Next**.
 4. Select **Active Directory Enrollment Policy** → **Next**.
@@ -470,9 +464,7 @@ vpn01.corp.test
 ---
 ## 11. Configure a GPO for Certificate Autoenrollment
 
-On `DC01`:
-
-1. Open **Group Policy Management**.
+1. On `DC01`, Open **Group Policy Management**.
 2. Navigate to **Forest: corp.test** → **Domains** → **corp.test** → **Corp** → **Users**.
 3. Right-click `Users` → **Create a GPO in this domain, and Link it here...**.
 4. Type:
@@ -526,7 +518,7 @@ Expected permissions:
 
 ### Verify the Certification Authority
 
-On `VPN01`, run:
+On `VPN01`, open PowerShell and run:
 
 ```powershell
 Get-Service CertSvc
