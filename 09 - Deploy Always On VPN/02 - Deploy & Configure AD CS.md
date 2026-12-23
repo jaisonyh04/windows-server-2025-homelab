@@ -44,7 +44,7 @@ On `VPN01`:
 ---
 ## 3. Create Active Directory Security Groups
 
-On `WIN11-01`:
+On `DC01`:
 
 1. Open **Active Directory Users and Computers**.
 2. Navigate to **corp.test** → **Corp** → **Groups**.
@@ -317,14 +317,15 @@ Configure the following tabs before saving the template.
 
 ### Request Handling
 
-- Verify that private key export is disabled.
+- Verify that *Allow private key to be exported* is disabled.
 
 ### Extensions
 
 1. Select **Application Policies** → **Edit...**.
-2. Click **Add...**.
-3. Select **IP security IKE intermediate**.
-4. Verify the following application policies:
+2. Select **Client Authentication** → **Remove**.
+3. Click **Add...**.
+4. Select **IP security IKE intermediate**.
+5. Verify that only the following application policies remain:
 
 | Application Policy | OID |
 | --- | --- |
@@ -354,7 +355,7 @@ Configure the following tabs before saving the template.
 6. Click **OK**.
 
 > [!important]
-> Templates configured with Supply in the request allow the requester to specify certificate identities. Enrollment must be restricted to authorized principals.
+> Templates configured with *Supply in the request* allow the requester to specify certificate identities. Enrollment must be restricted to authorized principals.
 
 ---
 ## 7. Create the NPS Server Authentication Certificate Template
@@ -469,7 +470,7 @@ vpn01.corp.test
 ---
 ## 11. Configure a GPO for Certificate Autoenrollment
 
-On `WIN11-01`:
+On `DC01`:
 
 1. Open **Group Policy Management**.
 2. Navigate to **Forest: corp.test** → **Domains** → **corp.test** → **Corp** → **Users**.

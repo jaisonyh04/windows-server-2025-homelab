@@ -159,7 +159,7 @@ Password: <ADM_PASSWORD>
 ---
 ## 11. Move VPN01 to the Servers OU
 
-1. On `WIN11-01`, open **Active Directory Users and Computers**.
+1. On `DC01`, open **Active Directory Users and Computers**.
 2. Navigate to **corp.test** → **Computers**.
 3. Right-click `VPN01` → **Move**.
 4. Navigate to **corp.test** → **Corp** → **Servers**.
