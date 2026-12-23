@@ -216,11 +216,11 @@ certutil -user -pulse
 
 | Property | Expected Value |
 | --- | --- |
-| Issued to | `mjohnson` |
+| Issued to | `jsmith` |
 | Issued by | `CORP-Root-CA` |
 | Certificate Template | VPN User Authentication |
 | Enhanced Key Usage | Client Authentication |
-| Subject Alternative Name | `mjohnson@corp.test` |
+| Subject Alternative Name | `jsmith@corp.test` |
 | Private Key | Present |
 | Certificate Status | Valid |
 
