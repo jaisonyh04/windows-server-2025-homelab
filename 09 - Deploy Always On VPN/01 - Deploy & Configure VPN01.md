@@ -18,7 +18,7 @@ Deploy `VPN01` to host the infrastructure required for Microsoft Always On VPN a
 | **Video**     | QXL                                                          |
 | **Display**   | SPICE                                                        |
 | **TPM**       | No                                                           |
-| **OS**        | Windows Server 2025 Standard Evaluation (Desktop Experience) |
+| **OS**        | Windows Server 2022 Standard Evaluation (Desktop Experience) |
 
 > [!IMPORTANT]
 > During Windows Server 2025 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
@@ -127,12 +127,12 @@ Alternate DNS server: Leave empty
 ## 9. Verify Connectivity with the Domain
 
 ### DNS resolution
-```
+```powershell
 Resolve-DnsName corp.test
 ```
 
 ### Validate DC discovery
-```
+```powershell
 nltest /dsgetdc:corp.test
 ```
 
