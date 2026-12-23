@@ -23,8 +23,8 @@ Deploy `VPN01` to host the infrastructure required for Microsoft Always On VPN a
 > [!IMPORTANT]
 > During Windows Server 2025 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
 >
-> - **VirtIO Block:** `viostor\2k25\amd64`
-> - **VirtIO Network:** `NetKVM\2k25\amd64`
+> - **VirtIO Block:** `viostor\2k22\amd64`
+> - **VirtIO Network:** `NetKVM\2k22\amd64`
 
 ---
 ## 2. Install VirtIO Guest Tools
