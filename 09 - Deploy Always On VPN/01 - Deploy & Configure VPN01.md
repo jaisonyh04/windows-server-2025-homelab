@@ -21,7 +21,7 @@ Deploy `VPN01` to host the infrastructure required for Microsoft Always On VPN a
 | **OS**        | Windows Server 2022 Standard Evaluation (Desktop Experience) |
 
 > [!IMPORTANT]
-> During Windows Server 2025 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
+> During Windows Server 2022 installation, if the disk or network adapter is not detected, select **Load driver** and browse the VirtIO driver ISO.
 >
 > - **VirtIO Block:** `viostor\2k22\amd64`
 > - **VirtIO Network:** `NetKVM\2k22\amd64`
