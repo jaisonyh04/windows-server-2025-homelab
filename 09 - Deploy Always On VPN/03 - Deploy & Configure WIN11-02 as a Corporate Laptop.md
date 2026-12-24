@@ -108,21 +108,7 @@ nltest /dsgetdc:corp.test
 ```
 
 ---
-## 11. Verify Certification Authority Connectivity
-
-```powershell
-certutil -config "VPN01.corp.test\CORP-Root-CA" -ping
-```
-
-Expected result:
-
-```text
-Server "CORP-Root-CA" ICertRequest2 interface is alive
-CertUtil: -ping command completed successfully.
-```
-
----
-## 12. Join WIN11-02 to the Active Directory Domain
+## 11. Join WIN11-02 to the Active Directory Domain
 
 1. Open: *Settings* → *System* → *About* → **Domain or workgroup**.
 2. Click **Change...**.
@@ -139,6 +125,20 @@ Password: <ADM_PASSWORD>
 8. Expected: `Welcome to the corp.test domain`.
 9. Restart.
 10. Sign in using `jaison-admin@corp.test`.
+
+---
+## 12. Verify Certification Authority Connectivity
+
+```powershell
+certutil -config "VPN01.corp.test\CORP-Root-CA" -ping
+```
+
+Expected result:
+
+```text
+Server "CORP-Root-CA" ICertRequest2 interface is alive
+CertUtil: -ping command completed successfully.
+```
 
 ---
 ## 13. Move WIN11-02 to the Laptops OU
