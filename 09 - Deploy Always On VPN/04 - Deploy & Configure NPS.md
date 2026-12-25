@@ -189,37 +189,23 @@ Microsoft: Smart Card or other certificate
 1. In **Network Policy Server**, expand **Policies** → **Connection Request Policies**.
 2. Double-click `Corporate VPN Connections`.
 3. Navigate to **Overview**.
-4. Verify that the policy is enabled.
+4. Ensure that the policy is enabled.
 5. Navigate to **Conditions**.
-6. Verify that the following condition exists:
+6. Configure:
 
 | Condition | Value |
 | --- | --- |
 | NAS Port Type | Virtual (VPN) |
 
-7. Click **Add...**.
-8. Select **Client Friendly Name** → **Add...**.
-9. Enter:
-
-```text
-VPN01-RRAS
-```
-
-10. Click **OK**.
-11. Navigate to **Settings** → **Authentication**.
-12. Verify that **Authenticate requests on this server** is selected.
-13. Click **Apply** → **OK**.
+7. Navigate to **Settings** → **Authentication**.
+8. Select **Authenticate requests on this server**.
+9. Click **Apply** → **OK**.
 
 ### Configure Policy Processing Order
 
 1. Right-click `Corporate VPN Connections`.
 2. Select **Move Up** until it is the first policy in the processing order.
 3. If `Use Windows authentication for all users` exists, right-click it → **Disable**.
-
-> [!note]
-> VPN01 is a dedicated NPS server for VPN authentication in this homelab.
->
-> Disabling the generic connection request policy prevents unrelated RADIUS requests from being processed through the default policy.
 
 ---
 ## 8. Configure the VPN Network Policy
@@ -242,20 +228,13 @@ Configure:
 
 ### Conditions
 
-Verify that the following conditions exist:
+1. Navigate to **Conditions**.
+2. Configure:
 
-| Condition | Value |
-| --- | --- |
+| Condition      | Value               |
+| -------------- | ------------------- |
 | Windows Groups | `CORP\GG_VPN_Users` |
-| NAS Port Type | Virtual (VPN) |
-
-Add the RADIUS client condition:
-
-1. Click **Add...**.
-2. Select **Client Friendly Name** → **Add...**.
-3. Enter `VPN01-RRAS`.
-4. Click **OK**.
-
+| NAS Port Type  | Virtual (VPN)       |
 ### Constraints
 
 1. Navigate to **Constraints** → **Authentication Methods**.
@@ -398,33 +377,18 @@ Verify that NPS is not listening on the following addresses:
 > [!NOTE]
 > If unexpected addresses appear, review the NPS listening port configuration and restart the IAS service.
 
-### Verify the RADIUS Client
-
-1. Open **Network Policy Server**.
-2. Navigate to **RADIUS Clients and Servers** → **RADIUS Clients**.
-3. Double-click `VPN01-RRAS`.
-4. Verify:
-
-| Setting | Expected Value |
-| --- | --- |
-| Friendly name | `VPN01-RRAS` |
-| Address | `127.0.0.1` |
-| Enabled | Yes |
-| Shared secret | Configured |
-
 ### Verify the Connection Request Policy
 
 Navigate to **Policies** → **Connection Request Policies**.
 
 Verify:
 
-| Setting | Expected Value |
-| --- | --- |
-| Policy name | Corporate VPN Connections |
-| Processing order | First |
-| Enabled | Yes |
-| Authentication | Local NPS server |
-| RADIUS client | VPN01-RRAS |
+| Setting          | Expected Value            |
+| ---------------- | ------------------------- |
+| Policy name      | Corporate VPN Connections |
+| Processing order | First                     |
+| Enabled          | Yes                       |
+| Authentication   | Local NPS server          |
 
 > [!NOTE]
 > ### How this policy works
@@ -450,7 +414,6 @@ Verify:
 | Access Type                            | Grant access              |
 | Windows Groups                         | `CORP\GG_VPN_Users`       |
 | NAS Port Type                          | Virtual (VPN)             |
-| RADIUS client                          | VPN01-RRAS                |
 | Authentication                         | EAP-TLS                   |
 | NPS Certificate                        | `vpn01.corp.test`         |
 | Ignore user account dial-in properties | Enabled                   |
