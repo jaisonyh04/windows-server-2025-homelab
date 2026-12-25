@@ -64,7 +64,7 @@ Deploy and configure Routing and Remote Access Services (RRAS) on `VPN01`.
 > Provided that these addresses are unused, this avoids IP address conflicts and removes the need to configure additional static routes on the corporate gateway.
 
 ---
-## 4. Configure RADIUS Authentication and Accounting
+## 4. Configure VPN Authentication Methods
 
 1. In **Routing and Remote Access**, right-click `VPN01` → **Properties**.
 2. Navigate to **Security**.
@@ -261,11 +261,6 @@ Name            Type  Section  IPAddress
 ----            ----  -------  ---------
 vpn.corp.test   A     Answer   192.168.122.40
 ```
-
-> [!note]
-> WIN11-02 must remain connected to the corporate network until the Always On VPN profile is centrally deployed.
->
-> Actual VPN connectivity, RADIUS authentication, address assignment, network isolation, and authorization will be verified in subsequent labs.
 
 ---
 ## Key Concepts

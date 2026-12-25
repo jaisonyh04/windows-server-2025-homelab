@@ -66,30 +66,7 @@ This certificate is OK.
 ```
 
 ---
-## 4. Configure VPN01 as a RADIUS Client
-
-1. Open **Server Manager** → **Tools** → **Network Policy Server**.
-2. Expand **RADIUS Clients and Servers**.
-3. Right-click **RADIUS Clients** → **New**.
-4. Configure:
-
-| Setting | Value |
-| --- | --- |
-| Enable this RADIUS client | Enabled |
-| Friendly name | `VPN01-RRAS` |
-| Address (IP or DNS) | `127.0.0.1` |
-| Shared secret | Generate |
-
-5. Click **Generate**.
-6. Store the generated shared secret securely.
-7. Click **OK**.
-
-
-> [!note]
-> NPS and RRAS are hosted on VPN01. The loopback address is used for local RADIUS communication without requiring a separate NPS server.
-
----
-## 5. Configure NPS Listening Ports
+## 4. Configure NPS Listening Ports
 
 1. In **Network Policy Server**, right-click **NPS (Local)** → **Properties**.
 2. Navigate to **Ports**.
@@ -112,7 +89,7 @@ This certificate is OK.
 > Binding these ports to the loopback address prevents NPS from listening for RADIUS requests on the Internal and External network adapters.
 
 ---
-## 6. Configure NPS as a RADIUS Server
+## 5. Configure NPS as a RADIUS Server
 
 1. Open **Network Policy Server**.
 2. Select **NPS (Local)**.
@@ -132,8 +109,8 @@ Click **Next**.
 
 ### Specify Dial-Up or VPN Server
 
-1. Verify that `VPN01-RRAS` is listed under RADIUS clients.
-2. Click **Next**.
+No separate RADIUS client is required because RRAS and NPS are installed on the same server.
+Click **Next** if permitted.
 
 ### Configure Authentication Methods
 
@@ -184,7 +161,7 @@ Microsoft: Smart Card or other certificate
 2. Click **Finish**.
 
 ---
-## 7. Configure the Connection Request Policy
+## 6. Configure the Connection Request Policy
 
 1. In **Network Policy Server**, expand **Policies** → **Connection Request Policies**.
 2. Double-click `Corporate VPN Connections`.
@@ -208,7 +185,7 @@ Microsoft: Smart Card or other certificate
 3. If `Use Windows authentication for all users` exists, right-click it → **Disable**.
 
 ---
-## 8. Configure the VPN Network Policy
+## 7. Configure the VPN Network Policy
 
 1. Navigate to **Policies** → **Network Policies**.
 2. Double-click `Corporate VPN Connections`.
@@ -269,7 +246,7 @@ Microsoft: Smart Card or other certificate
 > Users who do not satisfy the conditions of an access-granting policy must not be granted access through another policy.
 
 ---
-## 9. Enable NPS Auditing
+## 8. Enable NPS Auditing
 
 1. On `DC01`, open **Group Policy Management**.
 2. Navigate to **Forest: corp.test** → **Domains** → **corp.test** → **Corp**.
@@ -319,7 +296,7 @@ gpupdate /force
 > The GPO is linked to the Servers OU but restricted to VPN01 through security filtering.
 
 ---
-## 10. Verification
+## 9. Verification
 
 ### Verify the NPS Role
 
@@ -390,15 +367,10 @@ Verify:
 | Enabled          | Yes                       |
 | Authentication   | Local NPS server          |
 
-> [!NOTE]
-> ### How this policy works
-> 
-> NPS processes incoming RADIUS requests matching both conditions:
-> 
-> - The connection is a VPN connection.
-> - The request originates from the registered RADIUS client `VPN01-RRAS`.
-> 
-> The Network Policy then determines whether the user is authorized and satisfies the EAP-TLS authentication requirements.
+> [!note]
+> NPS processes VPN connection requests locally.
+>
+> The Network Policy determines whether the user is authorized and satisfies the EAP-TLS authentication requirements.
 
 ### Verify the Network Policy
 
