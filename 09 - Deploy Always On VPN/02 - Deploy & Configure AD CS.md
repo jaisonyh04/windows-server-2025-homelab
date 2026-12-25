@@ -370,7 +370,15 @@ Configure the following tabs before saving the template.
 
 ### Extensions
 
-Verify that **Server Authentication** is present under **Application Policies**.
+1. Select **Application Policies** → **Edit...**.
+2. Select **Client Authentication** → **Remove**.
+3. Verify that only the following application policy remains:
+
+| Application Policy | OID |
+| --- | --- |
+| Server Authentication | `1.3.6.1.5.5.7.3.1` |
+
+4. Click **OK**.
 
 ### Subject Name
 
