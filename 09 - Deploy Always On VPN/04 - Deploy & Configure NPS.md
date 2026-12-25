@@ -173,9 +173,6 @@ Microsoft: Smart Card or other certificate
 1. Retain the default settings.
 2. Click **Next**.
 
-> [!note]
-> IKEv2/IPsec encryption settings will be configured separately through RRAS. The NPS encryption options in this wizard are not the IKEv2 cryptographic configuration.
-
 ### Specify a Realm Name
 
 1. Leave the realm name blank.
@@ -398,7 +395,8 @@ Verify that NPS is not listening on the following addresses:
 - `10.10.10.40`
 - `192.168.122.40`
 
-If unexpected addresses appear, review the NPS listening port configuration and restart the IAS service.
+> [!NOTE]
+> If unexpected addresses appear, review the NPS listening port configuration and restart the IAS service.
 
 ### Verify the RADIUS Client
 
@@ -428,24 +426,34 @@ Verify:
 | Authentication | Local NPS server |
 | RADIUS client | VPN01-RRAS |
 
+> [!NOTE]
+> ### How this policy works
+> 
+> NPS processes incoming RADIUS requests matching both conditions:
+> 
+> - The connection is a VPN connection.
+> - The request originates from the registered RADIUS client `VPN01-RRAS`.
+> 
+> The Network Policy then determines whether the user is authorized and satisfies the EAP-TLS authentication requirements.
+
 ### Verify the Network Policy
 
 Navigate to **Policies** → **Network Policies**.
 
 Verify:
 
-| Setting | Expected Value |
-| --- | --- |
-| Policy name | Corporate VPN Connections |
-| Processing order | First |
-| Enabled | Yes |
-| Access Permission | Grant access |
-| Windows Groups | `CORP\GG_VPN_Users` |
-| NAS Port Type | Virtual (VPN) |
-| RADIUS client | VPN01-RRAS |
-| Authentication | EAP-TLS |
-| NPS Certificate | `vpn01.corp.test` |
-| Ignore user account dial-in properties | Enabled |
+| Setting                                | Expected Value            |
+| -------------------------------------- | ------------------------- |
+| Policy name                            | Corporate VPN Connections |
+| Processing order                       | 1                         |
+| Enabled                                | Yes                       |
+| Access Type                            | Grant access              |
+| Windows Groups                         | `CORP\GG_VPN_Users`       |
+| NAS Port Type                          | Virtual (VPN)             |
+| RADIUS client                          | VPN01-RRAS                |
+| Authentication                         | EAP-TLS                   |
+| NPS Certificate                        | `vpn01.corp.test`         |
+| Ignore user account dial-in properties | Enabled                   |
 
 ### Verify NPS Auditing
 
@@ -492,11 +500,5 @@ Logon/Logoff
 > [!note]
 > No VPN authentication events are expected at this stage because RRAS and the Always On VPN client profile have not yet been configured.
 >
-> End-to-end authentication and authorization will be verified in the final lab.
 
-### Expected Authentication Results
 
-| User | GG_VPN_Users Membership | VPN Certificate | Expected VPN Access |
-| --- | --- | --- | --- |
-| `jsmith` | Yes | Present | Granted |
-| `edavis` | No | Not present | Denied |
