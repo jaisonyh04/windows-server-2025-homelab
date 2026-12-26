@@ -153,40 +153,75 @@ Set-VpnServerConfiguration -TunnelType IKEv2 -CustomPolicy `
 ---
 ## 7. Configure Windows Defender Firewall
 
-1. Open **Server Manager** → **Tools** → **Windows Defender Firewall with Advanced Security**.
-2. Navigate to **Inbound Rules**.
-3. Review the existing RRAS and IPsec firewall rules.
+### Disable Unused Firewall Rules
+Select each of the following rules, right-click it, and select **Disable Rule**.
 
-Ensure that the following inbound traffic is permitted on the External network adapter:
+|Firewall Rule|Required Status|
+|---|---|
+|Routing and Remote Access (GRE-In)|Disabled|
+|Routing and Remote Access (L2TP-In)|Disabled|
+|Routing and Remote Access (PPTP-In)|Disabled|
+|Secure Socket Tunneling Protocol (SSTP-In)|Disabled|
 
-| Protocol | Port or Protocol Number | Purpose |
-| --- | --- | --- |
-| UDP | `500` | IKE negotiation |
-| UDP | `4500` | IPsec NAT Traversal |
-| ESP | IP protocol `50` | Native IPsec traffic |
+### Create the IKEv2 Firewall Rule
+1. Right-click **Inbound Rules** → **New Rule...**.
+2. Select **Custom** → **Next**.
+3. Select **All programs** → **Next**.
+4. Under **Protocol and Ports**, configure:
 
-### Configure the Firewall Rules
+|Setting|Value|
+|---|---|
+|Protocol type|UDP|
+|Local port|Specific Ports|
+|Port numbers|`500,4500`|
+|Remote port|All Ports|
+5. Click **Next**.
+6. Under **Scope**, configure:
 
-Reuse the existing inbound rules when available.
+|Setting|Value|
+|---|---|
+|Local IP address|`192.168.122.40`|
+|Remote IP address|`192.168.122.0/24`|
+7. Click **Next**.
+8. Select **Allow the connection** → **Next**.
+9. Enable **Domain**, **Private**, and **Public**.
+10. Click **Next**.
+11. Enter the rule name:
 
-For each applicable rule:
+```
+Always On VPN - IKEv2 (UDP-In)
+```
 
-1. Double-click the rule.
-2. Navigate to **Scope**.
-3. Under **Local IP address**, select **These IP addresses** → **Add...**.
-4. Enter `192.168.122.40`.
-5. Under **Remote IP address**, select **These IP addresses** → **Add...**.
-6. Enter `192.168.122.0/24`.
-7. Click **Apply** → **OK**.
+12. Click **Finish**.
 
-If the required rules do not exist, create inbound allow rules for UDP ports `500,4500` and IP protocol `50` with the same address scope.
+### Create the IPsec ESP Firewall Rule
+1. Right-click **Inbound Rules** → **New Rule...**.
+2. Select **Custom** → **Next**.
+3. Select **All programs** → **Next**.
+4. Under **Protocol and Ports**, configure:
 
-Ensure that broader VPN-specific rules do not bypass the configured restrictions.
+| Setting         | Value  |
+| --------------- | ------ |
+| Protocol type   | Custom |
+| Protocol number | `50`   |
+5. Click **Next**.
+6. Under **Scope**, configure:
 
-> [!important]
-> Do not expose RADIUS ports 1812 and 1813 to the external network.
->
-> Preserve the existing HTTP firewall rule used for certificate and CRL publication.
+|Setting|Value|
+|---|---|
+|Local IP address|`192.168.122.40`|
+|Remote IP address|`192.168.122.0/24`|
+7. Click **Next**.
+8. Select **Allow the connection** → **Next**.
+9. Enable **Domain**, **Private**, and **Public**.
+10. Click **Next**.
+11. Enter:
+
+```
+Always On VPN - IPsec ESP (In)
+```
+
+12. Click **Finish**.
 
 ---
 ## 8. Configure External DNS Resolution
@@ -212,55 +247,6 @@ This creates the following DNS record:
 >
 > No additional DNS server or manual hosts file configuration is required.
 
----
-## 9. Verification
-
-### Verify the Remote Access Service
-
-On `VPN01`, open PowerShell as administrator and run:
-
-```powershell
-Get-Service RemoteAccess
-```
-
-Expected result:
-
-```text
-Status   Name           DisplayName
-------   ----           -----------
-Running  RemoteAccess   Routing and Remote Access
-```
-
-### Verify IKEv2 Listening Ports
-
-```powershell
-Get-NetUDPEndpoint -LocalPort 500,4500 |
-    Format-Table LocalAddress, LocalPort, OwningProcess
-```
-
-Verify that UDP ports `500` and `4500` are listening.
-
-### Verify IKEv2 Cryptographic Settings
-
-```powershell
-Get-VpnServerConfiguration | Format-List *
-```
-
-Verify that the IKEv2 cryptographic settings match the configuration established in Step 6.
-
-### Verify External DNS Resolution
-
-```powershell
-Resolve-DnsName vpn.corp.test -Type A -Server 192.168.122.1
-```
-
-Expected result:
-
-```text
-Name            Type  Section  IPAddress
-----            ----  -------  ---------
-vpn.corp.test   A     Answer   192.168.122.40
-```
 
 ---
 ## Key Concepts
