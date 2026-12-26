@@ -39,36 +39,36 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 ## 2. Troubleshooting
 
 ### Domain sign-in failures
-- Troubleshot five simulated Help Desk tickets covering account lockout, recurring account lockout, disabled accounts, expired accounts, and broken workstation domain trust relationships. 
-- Used Security `Event ID 4740` to trace recurring lockouts and documented how to verify sign-in after remediation.
+1. Troubleshot five simulated Help Desk tickets covering account lockout, recurring account lockout, disabled accounts, expired accounts, and broken workstation domain trust relationships. 
+2. Used Security `Event ID 4740` to trace recurring lockouts and documented how to verify sign-in after remediation.
 
- [Ticket 001 — Account lockout](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20001.md)
- [Ticket 002 — Recurring account lockout](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20002.md)
- [Ticket 003 — Disabled account](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20003.md)
- [Ticket 004 — Expired account](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20004.md)
- [Ticket 005 — Broken workstation domain trust](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20005.md)
+ - [Ticket 001 — Account lockout](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20001.md)
+ - [Ticket 002 — Recurring account lockout](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20002.md)
+ - [Ticket 003 — Disabled account](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20003.md)
+ - [Ticket 004 — Expired account](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20004.md)
+ - [Ticket 005 — Broken workstation domain trust](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20005.md)
 
 ### Group Policy application
-- Used gpresult to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer.
+1. Used gpresult to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer.
 
-[Basic Group Policy troubleshooting](03%20-%20Group%20Policy%20Management%20%26%20Troubleshooting/10%20-%20Basic%20Group%20Policy%20Troubleshooting.md)
+- [Basic Group Policy troubleshooting](03%20-%20Group%20Policy%20Management%20%26%20Troubleshooting/10%20-%20Basic%20Group%20Policy%20Troubleshooting.md)
 
 ### Windows Server Backup failure
-- Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
+1. Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
 
-[Troubleshooting Windows Server Backup failure](06%20-%20Deploy%20Windows%20Server%20Backup/03%20-%20Troubleshooting%20Windows%20Server%20Backup%20Failure.md)
+- [Troubleshooting Windows Server Backup failure](06%20-%20Deploy%20Windows%20Server%20Backup/03%20-%20Troubleshooting%20Windows%20Server%20Backup%20Failure.md)
 
 ### Share and NTFS Permissions
-- Configured read-only access to the Software share for Help Desk and SysAdmins. 
-- Used NTFS permissions to restrict the Licenses subfolder to SysAdmins. 
-- Verified from `WIN11-01` that both teams could open files in Software and that Help Desk received Access denied when opening Licenses.
+1. Configured read-only access to the Software share for Help Desk and SysAdmins. 
+2. Used NTFS permissions to restrict the Licenses subfolder to SysAdmins. 
+3. Verified from `WIN11-01` that both teams could open files in Software and that Help Desk received Access denied when opening Licenses.
 
-[Ticket 006 — Shared folder and NTFS permissions](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20006.md)
+- [Ticket 006 — Shared folder and NTFS permissions](05%20-%20Troubleshooting%20The%20Most%20Common%20Active%20Directory%20Account%20Issues/Ticket%20006.md)
 
 ### Always On VPN connection
-- Verified that `VPN01` advertised the intended IKEv2 server certificate and confirmed that `WIN11-02` connected automatically from the external test network.
+1. Verified that `VPN01` advertised the intended IKEv2 server certificate and confirmed that `WIN11-02` connected automatically from the external test network.
 
-[Verify and troubleshoot Always On VPN](09%20-%20Deploy%20Always%20On%20VPN/07%20-%20Verify%20%26%20Troubleshoot%20Always%20On%20VPN.md)
+- [Verify and troubleshoot Always On VPN](09%20-%20Deploy%20Always%20On%20VPN/07%20-%20Verify%20%26%20Troubleshoot%20Always%20On%20VPN.md)
 
 ---
 ## 3. Home Lab Infrastructure
