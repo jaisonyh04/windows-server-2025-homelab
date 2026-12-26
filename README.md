@@ -1,4 +1,4 @@
-<img width="1254" height="1254" alt="Windows Server 2025 Homelab Infographic" src="https://github.com/user-attachments/assets/2dc7dc27-4dcc-4e90-a2b8-5abfa004b1a9" />
+<img width="1536" height="1024" alt="windowsserver2025" src="https://github.com/user-attachments/assets/348490b0-ca13-4bc9-a855-bf0ffeaa1913" />
 
 
 # Windows Server 2025 Homelab
@@ -76,11 +76,13 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - Hosts RRAS, NPS, and AD CS for Always On VPN.
 - Internal IP address: `10.10.10.40` on `vnet-corp`.
 - External IP address: `192.168.122.40` on `default`.
+<img width="1286" height="868" alt="VPN01" src="https://github.com/user-attachments/assets/d3349c7a-5436-409c-8996-d788088df55d" />
 
 #### WIN11-02
 - Windows 11 Pro.
 - Domain-joined corporate laptop for remote access testing.
 - Receives its VPN profile and user certificate through Group Policy.
+<img width="1286" height="868" alt="WIN11-02" src="https://github.com/user-attachments/assets/086f52ed-d493-406e-8d8d-c0d3752bed50" />
 
 ---
 
