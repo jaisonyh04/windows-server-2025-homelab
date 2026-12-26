@@ -123,7 +123,7 @@ The final configuration should be:
 > Disabling unused VPN protocols reduces the available attack surface.
 
 ---
-## 6. Configure IKEv2 Cryptographic Settings
+## 6. Configure IKEv2
 
 On `VPN01`, open PowerShell as administrator and run:
 
@@ -146,6 +146,20 @@ Set-VpnServerConfiguration -TunnelType IKEv2 -CustomPolicy `
 | Integrity algorithm | SHA-256 |
 | Diffie-Hellman group | Group 14 |
 | Perfect Forward Secrecy | PFS2048 |
+### Specify the IKEv2 Server Certificate
+
+1. On `VPN01`, open PowerShell as administrator.
+2. Configure RRAS to present the VPN server certificate:
+
+```powershell
+Set-VpnAuthProtocol -CertificateAdvertised $VPNCert -PassThru
+```
+
+> [!important]
+> Since VPN01 hosts AD CS, NPS, and RRAS, multiple certificates are present in the Local Computer Personal certificate store.
+>
+> Explicitly specifying the IKEv2 server certificate prevents RRAS from selecting an unsuitable certificate during VPN negotiation.
+
 ### Restart the Routing and Remote Access service
 1. Open *Server Manager* → *Tools* → *Routing and Remote Access*.
 2. Right-click `VPN01` → **All Tasks** → **Restart**.
