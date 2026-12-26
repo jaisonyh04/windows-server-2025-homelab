@@ -11,26 +11,39 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 
 ### Virtualization
 - Arch Linux  with KVM / QEMU / libvirt.
+
 ### Active Directory Domain Services (AD DS) and DNS
  - Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
+
 ### Active Directory administration
 - Managed organizational units, user accounts, and security groups. 
 - Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
+
 ### Group Policy
 - Documented workstation policies for mapped drives, desktop wallpaper, personal Microsoft accounts, Control Panel access, USB storage and Software deployment.
+
+### Windows LAPS
+- Used Group Policy to automatically rotate built-in local Administrator passwords and back them up to Active Directory in encrypted form.
+- Verified that a Domain Admin could retrieve the managed password for `WIN11-01`.
+
 ### SMB and NTFS
 - Managed file-share access through domain-local security groups using the AGDLP model.
+
 ### RSAT and Event Viewer
 - Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
+
 ### Windows Server Backup
 - Documented scheduled backups to a dedicated virtual disk, verified successful backup runs.
 - Performed a Bare Metal Recovery using Windows Recovery Environment (WinRE) to restore the server.
+
 ### Basic Networking 
 - Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. 
 - Configured `WIN11-01` to use DC01 as its DNS server and verified forward and reverse DNS lookups with nslookup.
+
 ### Infrastructure monitoring 
 - Used Zabbix Server on Ubuntu Server (`ZABBIX01`) to monitor `DC01` through Zabbix Agent. 
 - PostgreSQL stores monitoring data, and Apache serves the Zabbix web interface.
+
 ### Always On VPN
 - Deployed a certificate-based IKEv2 user tunnel with RRAS, NPS, and AD CS. 
 - Used Group Policy to provision the VPN profile and enroll user certificates automatically.
