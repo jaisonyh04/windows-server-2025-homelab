@@ -23,6 +23,8 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - Private subnet: `10.10.10.0/24`.
 - DHCP range: `10.10.10.100 – 10.10.10.200`.
 - Gateway: `10.10.10.1`.
+- External VPN test network: `default` (NAT, `192.168.122.0/24`).
+
 <img width="803" height="629" alt="Screenshot_20261211_022044" src="https://github.com/user-attachments/assets/4ca8b3d3-c930-4792-9749-9b82a2c24e86" />
 
 ### Domain
@@ -68,6 +70,18 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - Monitored host: `DC01` via Zabbix Agent.
 <img width="1276" height="862" alt="image" src="https://github.com/user-attachments/assets/03bff946-09d5-4d1f-80c5-5a7595c90c67" />
 
+
+#### VPN01
+- Windows Server 2022 Standard Evaluation (Desktop Experience).
+- Hosts RRAS, NPS, and AD CS for Always On VPN.
+- Internal IP address: `10.10.10.40` on `vnet-corp`.
+- External IP address: `192.168.122.40` on `default`.
+
+#### WIN11-02
+- Windows 11 Pro.
+- Domain-joined corporate laptop for remote access testing.
+- Receives its VPN profile and user certificate through Group Policy.
+
 ---
 
 ## 2. Tools and Technologies
@@ -81,6 +95,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - **Windows Server Backup**: Documented scheduled backups to a dedicated virtual disk, verified successful backup runs and Performed a Bare Metal Recovery using Windows Recovery Environment (WinRE) to restore the server.
 - **Basic Networking**: Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
 - **Infrastructure monitoring**: Used Zabbix Server on Ubuntu Server (`ZABBIX01`) to monitor `DC01` through Zabbix Agent. PostgreSQL stores monitoring data, and Apache serves the Zabbix web interface.
+- **Always On VPN**: Deployed a certificate-based IKEv2 user tunnel with RRAS, NPS, and AD CS. Used Group Policy to provision the VPN profile and enroll user certificates automatically.
 
 ---
 ## 3. Troubleshooting
@@ -89,6 +104,7 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - **Group Policy application**: Used `gpresult` to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
 - **Windows Server Backup failure**:  Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
 - **Share and NTFS Permissions**: Configured read-only access to the **Software** share for Help Desk and SysAdmins. Used NTFS permissions to restrict the **Licenses** subfolder to SysAdmins. Verified from `WIN11-01` that both teams could open files in **Software** and that Help Desk received **Access denied** when opening **Licenses**.
+- **Always On VPN connection**: Verified that `VPN01` advertised the intended IKEv2 server certificate and confirmed that `WIN11-02` connected automatically from the external test network.
 
 ---
 ## 4. Learning Resources & Tools
@@ -114,35 +130,47 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 
 ```
 Physical Machine
-┌──────────────────────────────────────────────────────────────┐
-│ OS: Arch Linux                                               │
-│ CPU: Intel Core i5-12400F (6 cores / 12 threads)             │
-│ GPU: NVIDIA GeForce RTX 3070 (8 GB VRAM)                     │
-│ RAM: 16 GB                                                   │
-│ Virtualization: KVM / QEMU / libvirt                         │
-│                                                              │
-│                                                              │
-│ Virtual Network: vnet-corp (NAT, 10.10.10.0/24)              │
-│ Active Directory Domain: corp.test                           │
-│                                                              │
-│ VM1 - DC01 (10.10.10.10)                                     │
-│       Windows Server 2025                                    │
-│       Domain Controller · AD DS, DNS, SMB File Shares        │
-│       Zabbix Agent                                           │
-│                                                              │
-│ VM2 - WIN11-01                                               │
-│       Windows 11 Pro                                         │
-│       Domain-joined IT Administrator Workstation             │
-│                                                              │
-│ VM3 - KIOSK-01                                               │
-│       Windows 10 Pro                                         │
-│       Kiosk Test Workstation                                 │
-│                                                              │
-│ VM4 - ZABBIX01 (10.10.10.20)                                 │
-│       Ubuntu Server 26.04.1 LTS                              │
-│       Zabbix Server · PostgreSQL · Apache                    │
-│       Monitors DC01 through Zabbix Agent                     │
-└──────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────┐
+│ OS: Arch Linux                                                 │
+│ CPU: Intel Core i5-12400F (6 cores / 12 threads)                 │
+│ GPU: NVIDIA GeForce RTX 3070 (8 GB VRAM)                         │
+│ RAM: 16 GB                                                     │
+│ Virtualization: KVM / QEMU / libvirt                            │
+│                                                                │
+│ Corporate Network: vnet-corp (NAT, 10.10.10.0/24)                │
+│ External Test Network: default (NAT, 192.168.122.0/24)           │
+│ Active Directory Domain: corp.test                             │
+│                                                                │
+│ VM1 - DC01 (10.10.10.10)                                        │
+│       Windows Server 2025                                      │
+│       Domain Controller · AD DS, DNS, SMB File Shares          │
+│       Zabbix Agent                                             │
+│                                                                │
+│ VM2 - WIN11-01                                                  │
+│       Windows 11 Pro                                           │
+│       Domain-joined IT Administrator Workstation               │
+│                                                                │
+│ VM3 - KIOSK-01                                                  │
+│       Windows 10 Pro                                           │
+│       Kiosk Test Workstation                                   │
+│                                                                │
+│ VM4 - ZABBIX01 (10.10.10.20)                                    │
+│       Ubuntu Server 26.04.1 LTS                                 │
+│       Zabbix Server · PostgreSQL · Apache                      │
+│       Monitors DC01 through Zabbix Agent                       │
+│                                                                │
+│ VM5 - VPN01                                                    │
+│       Windows Server 2022                                      │
+│       Always On VPN Server · RRAS, NPS, AD CS                   │
+│       Internal NIC: 10.10.10.40 on vnet-corp                    │
+│       External NIC: 192.168.122.40 on default                   │
+│                                                                │
+│ VM6 - WIN11-02                                                  │
+│       Windows 11 Pro                                           │
+│       Domain-joined corporate laptop                          │
+│       Uses default during remote access testing                │
+│       Connects to VPN01 through an IKEv2 user tunnel           │
+└────────────────────────────────────────────────────────────────┘
 ```
 
 
