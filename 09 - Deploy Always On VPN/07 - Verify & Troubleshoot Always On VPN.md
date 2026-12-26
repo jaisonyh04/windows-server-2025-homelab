@@ -120,6 +120,7 @@ Connected
 
 > [!note]
 > The initial Windows sign-in uses cached domain credentials. After the user tunnel is established, corporate resources become accessible.
+<img width="1275" height="765" alt="Screenshot_20261225_195301" src="https://github.com/user-attachments/assets/88b11dbb-4199-4937-87e7-c2e2df5f6445" />
 
 ---
 ## 5. Verification
@@ -196,6 +197,7 @@ Test-NetConnection www.microsoft.com -Port 443
 2. Expand `VPN01`.
 3. Select **Remote Access Clients**.
 4. Verify that an active connection associated with `CORP\jsmith` is present.
+<img width="1275" height="765" alt="Screenshot_20261225_200613" src="https://github.com/user-attachments/assets/1a264fbb-05e2-4866-a602-2d4bbd328b88" />
 
 ### Verify Successful NPS Authentication
 
@@ -221,6 +223,7 @@ Verify:
 | Authentication Type | EAP |
 | EAP Type | Microsoft: Smart Card or other certificate |
 | Network access | Granted |
+<img width="1271" height="726" alt="Screenshot_20261225_200853" src="https://github.com/user-attachments/assets/a9ff91b3-bf5c-46af-82dc-b4931445b84e" />
 
 ### Verify Unauthorized User Access
 
