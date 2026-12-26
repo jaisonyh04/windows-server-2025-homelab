@@ -306,7 +306,7 @@ Corporate VPN
 
 4. Expand the VPN connection.
 5. Verify that **Connect automatically** option is enabled.
-<img width="1277" height="719" alt="Screenshot_20261225_185618" src="https://github.com/user-attachments/assets/8415b5e9-6430-47fb-89c7-e4f8bea55e4b" />
+<img width="1276" height="719" alt="Screenshot_20261225_190926" src="https://github.com/user-attachments/assets/13cc0a8e-e06d-4fa8-9ad3-b27dafb4107d" />
 
 > [!note]
 > The VPN should remain disconnected while the laptop is connected to the corporate network if Trusted Network Detection recognizes the `corp.test` network.
