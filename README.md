@@ -7,7 +7,53 @@
 Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practice Windows administration and IT support. 
 
 ---
-## 1. Home Lab Infrastructure
+## 1. Tools and Technologies
+
+### Virtualization
+- Arch Linux  with KVM / QEMU / libvirt.
+### Active Directory Domain Services (AD DS) and DNS
+ - Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
+### Active Directory administration
+- Managed organizational units, user accounts, and security groups. 
+- Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
+### Group Policy
+- Documented workstation policies for mapped drives, desktop wallpaper, personal Microsoft accounts, Control Panel access, USB storage and Software deployment.
+### SMB and NTFS
+- Managed file-share access through domain-local security groups using the AGDLP model.
+### RSAT and Event Viewer
+- Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
+### Windows Server Backup
+- Documented scheduled backups to a dedicated virtual disk, verified successful backup runs.
+- Performed a Bare Metal Recovery using Windows Recovery Environment (WinRE) to restore the server.
+### Basic Networking 
+- Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. 
+- Configured `WIN11-01` to use DC01 as its DNS server and verified forward and reverse DNS lookups with nslookup.
+### Infrastructure monitoring 
+- Used Zabbix Server on Ubuntu Server (`ZABBIX01`) to monitor `DC01` through Zabbix Agent. 
+- PostgreSQL stores monitoring data, and Apache serves the Zabbix web interface.
+### Always On VPN
+- Deployed a certificate-based IKEv2 user tunnel with RRAS, NPS, and AD CS. 
+- Used Group Policy to provision the VPN profile and enroll user certificates automatically.
+
+---
+## 2. Troubleshooting
+
+### Domain sign-in failures
+- Troubleshot five simulated Help Desk tickets covering account lockout, recurring account lockout, disabled accounts, expired accounts, and broken workstation domain trust relationships. 
+- Used Security `Event ID 4740` to trace recurring lockouts and documented how to verify sign-in after remediation.
+### Group Policy application
+- Used gpresult to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
+### Windows Server Backup failure
+- Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
+### Share and NTFS Permissions
+- Configured read-only access to the Software share for Help Desk and SysAdmins. 
+- Used NTFS permissions to restrict the Licenses subfolder to SysAdmins. 
+- Verified from `WIN11-01` that both teams could open files in Software and that Help Desk received Access denied when opening Licenses.
+### Always On VPN connection
+- Verified that `VPN01` advertised the intended IKEv2 server certificate and confirmed that `WIN11-02` connected automatically from the external test network.
+
+---
+## 3. Home Lab Infrastructure
 
 ### Host Hardware
 - **Operating System**: Arch Linux.
@@ -84,51 +130,9 @@ Deployment of a virtualized Windows Server 2025 Homelab on Arch Linux to practic
 - Receives its VPN profile and user certificate through Group Policy.
 <img width="1286" height="868" alt="WIN11-02" src="https://github.com/user-attachments/assets/086f52ed-d493-406e-8d8d-c0d3752bed50" />
 
----
-
-## 2. Tools and Technologies
-
-- **Virtualization**: Arch Linux  with KVM / QEMU / libvirt.
-- **Active Directory Domain Services (AD DS) and DNS**: Deployed the `corp.test` forest, joined `WIN11-01` to the domain.
-- **Active Directory administration**: Managed organizational units, user accounts, and security groups. Documented Help Desk delegation for password resets and account unlocks, plus domain-wide and fine-grained password policies.
-- **Group Policy**: Documented workstation policies for mapped drives, desktop wallpaper, personal Microsoft accounts, Control Panel access, USB storage and Software deployment.
-- **SMB and NTFS**: Managed file-share access through domain-local security groups using the AGDLP model.
-- **RSAT and Event Viewer**: Used RSAT on `WIN11-01` for remote administration and Event Viewer to investigate account lockouts and Group Policy issues.
-- **Windows Server Backup**: Documented scheduled backups to a dedicated virtual disk, verified successful backup runs and Performed a Bare Metal Recovery using Windows Recovery Environment (WinRE) to restore the server.
-- **Basic Networking**: Configured a static IPv4 address (`10.10.10.10`) and default gateway (`10.10.10.1`) on `DC01`. Configured `WIN11-01` to use `DC01` as its DNS server and verified forward and reverse DNS lookups with `nslookup`.
-- **Infrastructure monitoring**: Used Zabbix Server on Ubuntu Server (`ZABBIX01`) to monitor `DC01` through Zabbix Agent. PostgreSQL stores monitoring data, and Apache serves the Zabbix web interface.
-- **Always On VPN**: Deployed a certificate-based IKEv2 user tunnel with RRAS, NPS, and AD CS. Used Group Policy to provision the VPN profile and enroll user certificates automatically.
 
 ---
-## 3. Troubleshooting
-
-- **Domain sign-in failures**: Troubleshot five simulated Help Desk tickets covering account lockout, recurring account lockout, disabled accounts, expired accounts, and broken workstation domain trust relationships. Used Security Event ID 4740 to trace recurring lockouts and documented how to verify sign-in after remediation.
-- **Group Policy application**: Used `gpresult` to check applied policies, reviewed OU placement, GPO links, and security filtering, and checked the Group Policy operational log in Event Viewer. |
-- **Windows Server Backup failure**:  Troubleshot a backup snap-in error on `DC01`. Reconfigured the backup schedule, and verified that a subsequent backup completed successfully.
-- **Share and NTFS Permissions**: Configured read-only access to the **Software** share for Help Desk and SysAdmins. Used NTFS permissions to restrict the **Licenses** subfolder to SysAdmins. Verified from `WIN11-01` that both teams could open files in **Software** and that Help Desk received **Access denied** when opening **Licenses**.
-- **Always On VPN connection**: Verified that `VPN01` advertised the intended IKEv2 server certificate and confirmed that `WIN11-02` connected automatically from the external test network.
-
----
-## 4. Learning Resources & Tools
-
-[EastCharmer](https://www.youtube.com/@EastCharmer)
-
-[labitpro](https://labitpro.com/)
-
-[writethedocs](https://www.writethedocs.org/)
-
-[project-docs-guide](https://github.com/kiril4ik/project-docs-guide)
-
-[Obsidian](https://obsidian.md/help/)
-
-[Online Training for Everyone](https://www.youtube.com/watch?v=BTLRQ_PZwp4)
-
-[Microsoft Learn](https://learn.microsoft.com/en-us/)
-
-[ChatGPT](https://chatgpt.com/)
-
----
-## 5. Homelab Architecture
+## 4. Homelab Architecture
 
 ```
 Physical Machine
@@ -175,6 +179,25 @@ Physical Machine
 └────────────────────────────────────────────────────────────────┘
 ```
 
+
+---
+## 5. Learning Resources & Tools
+
+[EastCharmer](https://www.youtube.com/@EastCharmer)
+
+[labitpro](https://labitpro.com/)
+
+[writethedocs](https://www.writethedocs.org/)
+
+[project-docs-guide](https://github.com/kiril4ik/project-docs-guide)
+
+[Obsidian](https://obsidian.md/help/)
+
+[Online Training for Everyone](https://www.youtube.com/watch?v=BTLRQ_PZwp4)
+
+[Microsoft Learn](https://learn.microsoft.com/en-us/)
+
+[ChatGPT](https://chatgpt.com/)
 
 ---
 ## 6. Technical Documentation Workflow
