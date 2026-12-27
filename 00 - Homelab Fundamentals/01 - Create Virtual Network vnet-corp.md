@@ -3,7 +3,7 @@
 Create a private virtual network for the homelab.
 
 ---
-## 1 - Create the Virtual Network
+## Create the Virtual Network
 
 1. Open *Virtual Machine Manager* → *Edit* → *Connection Details* → *Virtual Networks*.
 2. Press **Add Network** `+` to create a new network.

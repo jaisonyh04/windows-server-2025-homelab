@@ -13,7 +13,7 @@ Understand how *SMB Share* and *NTFS permissions* work together to control acces
 > When accessing a shared folder over the network, both **SMB** and **NTFS** permissions apply. 
 > **The effective access is determined by the most restrictive combination**.
 
-### 1.1 Permission Levels
+### Permission Levels
 
 |SMB Permission|Description|
 |---|---|
@@ -29,7 +29,7 @@ Understand how *SMB Share* and *NTFS permissions* work together to control acces
 |Modify|Read, create, edit, execute and delete files.|
 |Full Control|Modify files, change permissions and take ownership.|
 
-### 1.2 Effective Permission Examples
+### Effective Permission Examples
 
 |SMB Share|NTFS|Effective Network Access|
 |---|---|---|

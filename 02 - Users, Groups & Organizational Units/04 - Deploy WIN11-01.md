@@ -3,7 +3,7 @@
 Deploy the primary Windows 11 client.
 
 ---
-## 1 - Configure and Deploy the Virtual Machine
+## 1. Configure and Deploy the Virtual Machine
 
 | Hardware     | Configuration                                           |
 | ------------ | ------------------------------------------------------- |
@@ -11,7 +11,7 @@ Deploy the primary Windows 11 client.
 | **Firmware** | UEFI / OVMF_CODE.secboot                                |
 | **CPU**      | 4 vCPU / host-passthrough                               |
 | **RAM**      | 4096 MB                                                 |
-| **Disk**     | VirtIO, 128 GB                                          |
+| **Disk**     | VirtIO, 68 GB                                           |
 | **Storage**  | Add Hardware/Storage/CDROM device/SATA/`virtio-win.iso` |
 | **Network**  | VirtIO / Virtual network `vnet-corp`                    |
 | **Video**    | QXL                                                     |
@@ -24,14 +24,14 @@ Deploy the primary Windows 11 client.
 > - **VirtIO Network:** `NetKVM\w11\amd64`
 
 ---
-## 2 - Install VirtIO Guest Tools
+## 2. Install VirtIO Guest Tools
 
 1. Open File Explorer → `This PC`.
 2. Open CD Drive: `virtio-win`.
 3. Run `virtio-win-guest-tools.exe`.
 
 ---
-## 3 - Rename PC
+## 3. Rename PC
 
 1. Press **Win `+` I** → Home → **Rename**.
 2. Type: `WIN11-01`.
@@ -41,37 +41,33 @@ Deploy the primary Windows 11 client.
 6. Expected result: `WIN11-01`.
 
 ---
-## 4 - Time Zone
+## 4. Time Zone
 
 1. Press **Win** `+` **I** → Time & language → Date & time.
 2. Check and set the time zone correctly.
 
 ---
-## 5 - Verify External IP connectivity
+## 5. Verify Network Connectivity
 
-- Run powershell as administrator:
+- Open powershell as administrator and run:
 
 ```powershell
-ping 1.1.1.1
+Test-NetConnection 1.1.1.1 -Port 443
 ```
 
 Example output:
 
 ```powershell
-Pinging 1.1.1.1 with 32 bytes of data:
-Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
-Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
-Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
-Reply from 1.1.1.1: bytes=32 time=2ms TTL=56
-
-Ping statistics for 1.1.1.1:
-    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
-Approximate round trip times in milli-seconds:
-    Minimum = 2ms, Maximum = 2ms, Average = 2ms
+ComputerName     : 1.1.1.1 
+RemoteAddress    : 1.1.1.1                                         
+RemotePort       : 443
+InterfaceAlias   : vnet-corp
+SourceAddress    : 10.10.10.100
+TcpTestSucceeded : True
 ```
 
 ---
-## 6 - Update Windows
+## 6. Update Windows
 
 1. Press **Win** `+` **I** → Windows Update.
 2. `Check for updates`.
@@ -79,10 +75,10 @@ Approximate round trip times in milli-seconds:
 4. Check for updates again to verify that no applicable updates remain pending.
 
 ---
-## 7 - Verify Device Manager
+## 7. Verify Device Manager
 
-- Make sure there are no important devices marked with ⚠️ or `Unknown device`.
-
+1. Right-click **Start** → **Device Manager**.
+2. Make sure there are no important devices marked with ⚠️ or `Unknown device`.
 
 
 

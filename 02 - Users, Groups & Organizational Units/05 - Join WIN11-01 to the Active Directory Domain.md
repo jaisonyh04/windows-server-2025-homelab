@@ -1,5 +1,4 @@
 ### Purpose
-
 Join the client to the `corp.test` domain.
 
 ---

@@ -3,7 +3,7 @@
 Promoting a server to a domain controller is only half the job, a good administrator confirms the promotion actually succeeded before building on top of it. 
 
 ---
-## 1 - Check the Domain Controllers OU
+## 1. Check the Domain Controllers OU
 
 1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Expand `corp.test` → `Domain Controllers`.
@@ -17,7 +17,7 @@ Promoting a server to a domain controller is only half the job, a good administr
 > It holds the computer accounts of the domain controllers in that domain.
 
 ---
-## 2 - Check Active Directory Sites and Services
+## 2. Check Active Directory Sites and Services
 
 1. Open *Server Manager* → *Tools* → *Active Directory Sites and Services*.
 2. Expand *Sites* → *Default-First-Site-Name* → *Servers*.
@@ -38,7 +38,7 @@ Promoting a server to a domain controller is only half the job, a good administr
 
 
 ---
-## 3 - Check the DNS records
+## 3. Check the DNS records
 
 1. Open *Server Manager* → *Tools* → *DNS*.
 2. Expand `DC01` → `Forward Lookup Zones` → `corp.test`.
@@ -54,7 +54,7 @@ Promoting a server to a domain controller is only half the job, a good administr
 
 
 ---
-## 4 - Verify Domain Controller Health
+## 4. Verify Domain Controller Health
 
 On `DC01`, open PowerShell as Administrator.
 
