@@ -91,7 +91,7 @@ ipconfig /all
 
 >Identify the Ethernet adapter, IPv4 address, subnet mask, default gateway and DNS servers.
 
-### Using the GUI
+### Setting up a Static IPv4 Address Using the GUI
 
 1. Open: *Settings* (**Win** `+` **I**) → *Network & internet* → *Advanced network settings*.
 2. Click **Ethernet** → **More adapter options** → **Edit**.
@@ -128,7 +128,7 @@ Verify that the static IPv4 address has been applied and DHCP is disabled.
 5. Select **Obtain DNS server address automatically**.
 6. Click **OK** → **Close**.
 
-### Using the Command Line
+### Setting up a Static IPv4 Address Using the Command Line
 
 Open Windows PowerShell as Administrator.
 
@@ -184,24 +184,7 @@ Preferred DNS server: <DNS_SERVER>
 9. Expected result: `Welcome to the corp.test domain`.
 10. Restart the PC.
 
-### Verification
-
-1. At the Windows sign-in screen, select **Other user**.
-2. Sign in with a domain account.
-3. Verify that the domain account can successfully sign in.
-
-### Join a Computer to the Active Directory Domain Using PowerShell
-
-1. Open Windows PowerShell as Administrator and run:
-
-```powershell
-Add-Computer -DomainName "<YOURDOMAIN.COM>" -Credential "<YOURDOMAIN\ADMIN>" -Restart
-```
-
-2. Enter a domain account password when prompted.
-
----
-## 5. Remove a Computer from the Active Directory Domain
+### Remove a Computer from the Active Directory Domain
 
 1. Open **File Explorer**.
 2. Right-click **This PC** → **Properties**.
@@ -213,8 +196,21 @@ Add-Computer -DomainName "<YOURDOMAIN.COM>" -Credential "<YOURDOMAIN\ADMIN>" -Re
 8. Expected result: `Welcome to the WORKGROUP workgroup`.
 9. Restart the PC.
 
+### Join a Computer to the Active Directory Domain Using PowerShell
+
+1. Open Windows PowerShell as Administrator and run:
+
+```powershell
+Add-Computer -DomainName "<YOURDOMAIN.COM>" -Credential "<YOURDOMAIN\ADMIN>" -Restart
+```
+
+2. Enter a domain account password when prompted.
+
+> [!important]
+> The domain join require an existing domain controller.
+
 ---
-## 7. Adding Local User Accounts
+## 5. Adding Local User Accounts
 
 1. Press **Start** and enter *Edit local users and groups* (`Win` **+** `R`→`lusrmgr.msc`).
 2. Select **Users**.
@@ -235,7 +231,7 @@ Configure:
 5. Click **Create** → **Close**.
 
 ---
-## 8. Manage Local Security Group Membership
+## 6. Manage Local Security Group Membership
 
 ### Add the User to the Local Administrators Group
 
