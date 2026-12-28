@@ -3,7 +3,7 @@
 Organize Active Directory objects and create user accounts based on organizational roles and departments.
 
 ---
-## 1 - Create the Organizational Units (OU):
+## 1. Create the Organizational Units (OU):
 
 1. Open Server Manager → Tools → Active Directory Users and Computers.
 2. Right-click on `corp.test` → **New** → **Organizational Unit**.
@@ -37,7 +37,7 @@ corp.test
 <img width="1275" height="763" alt="image" src="https://github.com/user-attachments/assets/9a3e3a8e-369f-4b58-8bae-5c5b42838cdf" />
 
 ---
-## 2 - Create the users
+## 2. Create the users
 
 1. Right-click the `Users` OU.
 2. Select **New** → **User**.

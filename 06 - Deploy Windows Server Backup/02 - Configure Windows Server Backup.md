@@ -1,8 +1,8 @@
-## Purpose
+### Purpose
 Install and configure Windows Server Backup on `DC01` to create scheduled backups of the Domain Controller.
 
 ---
-## 1 - Install Windows Server Backup
+## 1. Install Windows Server Backup
 
 1. Open *Server Manager* → *Manage*→ *Add Roles and Features*.
 2. Click **Next** until *Features*.
@@ -11,7 +11,7 @@ Install and configure Windows Server Backup on `DC01` to create scheduled backup
 5. Wait for the installation to finish → **Close**.
 
 ---
-## 2 - Configure Windows Server Backup
+## 2. Configure Windows Server Backup
 
 1. Open: *Server Manager* → *Tools* → *Windows Server Backup*.
 2. Select *Local Backup*.
@@ -30,7 +30,7 @@ Install and configure Windows Server Backup on `DC01` to create scheduled backup
 <img width="975" height="509" alt="image" src="https://github.com/user-attachments/assets/c38dc807-f5cc-49aa-b835-c298afd0299f" />
 
 ---
-## 3 - Run the First Backup
+## 3. Run the First Backup
 
 1. In the *Actions* panel click **Backup Once...**.
 2. Backup Options: *Scheduled backup options*.

@@ -1,8 +1,8 @@
-## Purpose
+### Purpose
 Add and configure a dedicated virtual disk for backup storage on `DC01`.
 
 ---
-## 1 - Configure the Virtual Disk In KVM/QEMU (libvirt)
+## 1. Configure the Virtual Disk In KVM/QEMU (libvirt)
 
 1. Shut down `DC01`.
 2. Open *Virtual Machine Manager* (virt-manager).
@@ -19,7 +19,7 @@ Add and configure a dedicated virtual disk for backup storage on `DC01`.
 
 
 ---
-## 2 - Configure the Virtual Disk in Windows Server
+## 2. Configure the Virtual Disk in Windows Server
 
 1. Open *Server Manager* → *File and Storage Services* → *Volumes* → *Disks*.
 2. Right-click `Red Hat VirtIO` → **Bring Online**.

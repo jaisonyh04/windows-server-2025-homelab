@@ -66,5 +66,46 @@ Understand how *SMB Share* and *NTFS permissions* work together to control acces
 | Delete files       | ==🔴Denied== |
 | Change permissions | ==🔴Denied== |
 
-> [!NOTE]  
+> [!NOTE]
 > These examples assume that no additional group memberships, inherited permissions or ownership-related permissions grant broader access. Always verify effective permissions using the intended user account.
+
+---
+## 3. SMB Administrative Shares
+
+Windows automatically creates hidden administrative shares such as `C$`, `ADMIN$`, and `IPC$` for remote system administration.
+
+Administrators can access a remote computer's `C:` drive using its **UNC** path:
+
+```
+\\WIN11-01\C$
+```
+
+**Requirements:**
+
+- Administrative privileges on the remote computer.
+- Network connectivity and SMB access (TCP 445).
+- Windows Firewall configured to allow the required SMB traffic.
+
+Verification (PowerShell):
+
+On `WIN11-01`:
+
+```powershell
+Get-SmbShare -Special $true
+```
+
+Lists the special SMB shares on the local computer.
+
+On `DC01`:
+
+```powershell
+Test-NetConnection WIN11-01 -Port 445
+```
+
+Verifies SMB TCP connectivity to `WIN11-01`.
+
+
+> [!NOTE]
+> Administrative shares should only be accessible to authorized administrators. 
+> The `$` hides the share from normal browsing but does not provide security by itself.
+

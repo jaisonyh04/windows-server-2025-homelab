@@ -2,14 +2,14 @@
 Register `DC01` in Zabbix Server and configure infrastructure monitoring using the built-in Windows monitoring template to collect operating system metrics, monitor resource utilization, and detect availability issues.
 
 ---
-## 1 - Access Zabbix Web Interface
+## 1. Access Zabbix Web Interface
 
 1. Open a web browser on the Arch Linux host.
 2. Navigate to: `http://10.10.10.20/zabbix`.
 3. Sign in using the Zabbix administrator account.
 
 ---
-## 2 - Create the Host
+## 2. Create the Host
 
 1. Navigate to **Data collection** → **Hosts** → **Create host**.
 2. Configure the following parameters:
@@ -42,7 +42,7 @@ Register `DC01` in Zabbix Server and configure infrastructure monitoring using t
 > The `Windows by Zabbix agent` template provides predefined monitoring items, triggers, and discovery rules for Windows operating systems.
 
 ---
-## 3 - Verify Host Availability
+## 3. Verify Host Availability
 
 1. Navigate to **Monitoring** → **Hosts**.
 2. Locate `DC01`.
@@ -50,7 +50,7 @@ Register `DC01` in Zabbix Server and configure infrastructure monitoring using t
 4. Verify that the **ZBX** availability indicator becomes green.
 
 ---
-## 4 - Verify Collected Metrics
+## 4. Verify Collected Metrics
 
 1. Navigate to **Monitoring** → **Latest data**.
 2. Click **Reset** to reset previous filters.
@@ -75,7 +75,7 @@ Expected monitoring metrics include:
 >Some metrics depend on automatic discovery and may take longer to appear.
 
 ---
-## 5 - Verify Graphs
+## 5. Verify Graphs
 
 1. Navigate to **Monitoring** → **Latest data**.
 2. Click **Reset** to reset previous filters.
@@ -89,7 +89,7 @@ Expected monitoring metrics include:
 10. Verify that historical monitoring data is being recorded.
 
 ---
-## 6 - Verify the Global Dashboard
+## 6. Verify the Global Dashboard
 
 1. Navigate to **Dashboards** → **Global view**.
 2. Locate the **System information** widget.
@@ -98,7 +98,7 @@ Expected monitoring metrics include:
 5. Verify that both hosts are available.
 
 ---
-## 7 - Test Host Availability Monitoring
+## 7. Test Host Availability Monitoring
 
 1. On `DC01`, open `services.msc`.
 2. Locate `Zabbix Agent`.

@@ -3,7 +3,7 @@
 Delegate user account administration to the IT Administrators group.
 
 ---
-### Manage user accounts
+## 1. Manage user accounts
 
 1. Open Server Manager → Tools → Active Directory Users and Computers.
 2. Expand `corp.test`.
@@ -37,7 +37,7 @@ Delegate user account administration to the IT Administrators group.
 19. Click **Next** → **Finish**.
 
 ---
-### Manage Computers accounts
+## 2. Manage Computers accounts
 
 1. Right-click `Computers` OU → **Delegate Control**.
 2. Click **Next** → **Add...**.
@@ -57,7 +57,7 @@ Delegate user account administration to the IT Administrators group.
 10. Click **Next** → **Finish**.
 
 ---
-### Manage Domain Local group membership
+## 3. Manage Domain Local group membership
 
 1. Navigate to: `Corp` → `Groups`.
 2. Right-click `Groups` OU → **Delegate Control**.
@@ -73,7 +73,7 @@ Delegate user account administration to the IT Administrators group.
 7. Click **Next** → **Finish**.
 
 ---
-### Test delegated permissions
+## 4. Test delegated permissions
 
 1. On `WIN11-01` sign in using test accounts for `GG_IT_SysAdmins` (jsmith / abrown).
 2. Test the following:

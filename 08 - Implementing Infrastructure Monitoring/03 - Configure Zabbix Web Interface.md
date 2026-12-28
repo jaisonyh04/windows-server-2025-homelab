@@ -2,9 +2,9 @@
 Complete the Zabbix frontend configuration, establish connectivity with the PostgreSQL database, and verify access to the monitoring dashboard.
 
 ---
-## 1 - Configure Apache and PHP-FPM Integration
+## 1. Configure Apache and PHP-FPM Integration
 
-### 1.1 - Verify PHP Installation
+### Verify PHP Installation
 
 1. Verify the installed PHP version:
 
@@ -18,7 +18,7 @@ php -v
 systemctl list-unit-files 'php*-fpm.service'
 ```
 
-### 1.2 - Enable Apache Modules
+### Enable Apache Modules
 
 1. Enable the required Apache modules:
 
@@ -34,13 +34,13 @@ sudo a2enconf php8.5-fpm
 
 > The `proxy_fcgi` module allows Apache to forward PHP requests to PHP-FPM instead of serving raw PHP source code.
 
-### 1.3 - Start and Enable PHP-FPM
+### Start and Enable PHP-FPM
 
 ```bash
 sudo systemctl enable --now php8.5-fpm
 ```
 
-### 1.4 - Validate Apache Configuration
+### Validate Apache Configuration
 
 1. Check the Apache configuration syntax:
 
@@ -55,7 +55,7 @@ sudo apache2ctl configtest
 sudo systemctl restart apache2
 ```
 
-### 1.5 - Verify Services and Modules
+### Verify Services and Modules
 
 1. Verify that Apache and PHP-FPM are running:
 
@@ -77,7 +77,7 @@ proxy_fcgi_module (shared)
 ```
 
 ---
-## 2 - Access the Web Interface
+## 2. Access the Web Interface
 
 1. Open a web browser on the Arch Linux host.
 2. Navigate to: `http://10.10.10.20/zabbix`.
@@ -85,7 +85,7 @@ proxy_fcgi_module (shared)
 4. Click **Next step**.
 
 ---
-## 3 - Check of Pre-requisites
+## 3. Check of Pre-requisites
 
 1. Verify that all mandatory requirements display **OK**.
 2. Resolve any failed mandatory requirements before continuing.
@@ -94,7 +94,7 @@ proxy_fcgi_module (shared)
 > This step verifies that the PHP environment meets the Zabbix frontend requirements. Optional warnings do not necessarily prevent installation.
 
 ---
-## 4 - Configure DB Connection
+## 4. Configure DB Connection
 
 1. Database type: `PostgreSQL`.
 2. Database host: `localhost`.
@@ -113,7 +113,7 @@ proxy_fcgi_module (shared)
 
 
 ---
-## 5 - Settings
+## 5. Settings
 
 1. Zabbix server name: `zabbix01`.
 2. Default time zone: `<REGION>/<COUNTRY>`.
@@ -124,13 +124,14 @@ proxy_fcgi_module (shared)
 >The server name is a display label used within the web interface. It does not modify the Ubuntu hostname.
 
 ---
-## 6 - Pre-installation Summary
+## 6. Pre-installation Summary
 
 1. Review the configuration.
 2. Verify the database connection parameters.
 3. Click **Next step**.
 
-## 7 - Install
+---
+## 7. Install
 
 1. Wait until the frontend configuration completes.
 2. Verify that the installation reports success.
@@ -139,15 +140,14 @@ proxy_fcgi_module (shared)
 >The installation wizard generates the `zabbix.conf.php` frontend configuration file.
 
 ---
-## 8 - Sign In
+## 8. Sign In
 
 1. Username: `Admin`.
 2. Password: `zabbix`.
 3. Click **Sign in**.
 
-> The default `Admin` account has Zabbix Super Admin privileges. It is independent of Ubuntu and Active Directory accounts.
-
-## 9 - Change the Default Administrator Password
+---
+## 9. Change the Default Administrator Password
 
 1. Navigate to **User settings** → **Profile**.
 2. Select **Change password**.
@@ -156,11 +156,8 @@ proxy_fcgi_module (shared)
 5. Confirm the new password.
 6. Click **Update**.
 
-> [!important]
-> Changing the default administrator password immediately after installation is recommended by Zabbix.
-
 ---
-## 10 - Verify the Installation
+## 10. Verify the Installation
 
 1. Sign out and sign in using the new administrator password.
 2. Navigate to **Reports** → **System information**.

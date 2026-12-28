@@ -3,7 +3,7 @@
 Organize users and manage permissions through security groups.
 
 ---
-## 1 - Create the Global Groups (Users)
+## 1. Create the Global Groups (Users)
 
 >A Global Group represents **who** people are.
 >Membership in these groups defines a user's **department or role**.
@@ -27,7 +27,7 @@ Where:
 - **GG** = Global Group
 
 ---
-## 2 - Assign User Membership
+## 2. Assign User Membership
 
 1. Double-click on a group.
 2. Go to the `Members` tab → **Add...**.
@@ -44,7 +44,7 @@ Where:
 | GG_Operations   | dmiller / ogarcia     |
 
 ---
-## 3 - Create the Domain Local Groups (Permissions)
+## 3. Create the Domain Local Groups (Permissions)
 
 >A **Domain Local Group** represents **what resource can be accessed**.
 
@@ -71,7 +71,7 @@ Where:
 
 
 ---
-## 4 - Configure Group Nesting
+## 4. Configure Group Nesting
 
 1. Right-click the `GG_IT_SysAdmins` global group → **Add to a group...**.
 2. Write `dl` → **Check Names**.
@@ -87,7 +87,7 @@ Where:
 | `GG_Operations`   | `DL_FS_Operations_RW`   |
 
 ---
-## 5 - Verify Group Membership
+## 5. Verify Group Membership
 
 1. Open Server Manager → Tools → Active Directory Users and Computers.
 2. Navigate to `corp.test` → `Corp` → `Groups`.

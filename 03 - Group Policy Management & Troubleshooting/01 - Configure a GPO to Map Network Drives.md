@@ -1,5 +1,4 @@
-## Purpose
-
+### Purpose
 Map network drives for users when they log in.
 
 ---

@@ -2,7 +2,7 @@
 Create a separate privileged account for administration and keep the **built-in Administrator** account for emergency recovery ("break-glass" account).
 
 ---
-## 1 - Create the user
+## 1. Create the user
 
 1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to: `corp.test` → `Corp`.
@@ -19,7 +19,7 @@ Create a separate privileged account for administration and keep the **built-in 
 5. Click **Next** → **Finish**.
 
 ---
-## 2 - Add the Account to Domain Admins
+## 2. Add the Account to Domain Admins
 
 1. Right-click `Jaison Hernandez` user → **Properties**.
 2. Click **Member Of** → **Add...**.

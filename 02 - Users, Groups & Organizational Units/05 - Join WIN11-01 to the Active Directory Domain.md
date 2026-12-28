@@ -2,7 +2,7 @@
 Join the client to the `corp.test` domain.
 
 ---
-## 1 - Configure DNS Server
+## 1. Configure DNS Server
 
 1. Open: *Settings* (**Win** `+` **I**) → *Network & internet* → *Advanced network settings*.
 2. Click **Ethernet** → **More adapter options** → **Edit**.
@@ -16,7 +16,7 @@ Preferred DNS server: 10.10.10.10
 5. Click **OK** → **Close**.
 
 ---
-## 2 - Verify Network Configuration
+## 2. Verify Network Configuration
  
  Run powershell as administrator:
 
@@ -38,7 +38,7 @@ DNSServer            : 10.10.10.10
 ```
 
 ---
-## 3 - Verify Connectivity with the Domain
+## 3. Verify Connectivity with the Domain
 
 1. Open PowerShell and run: 
 
@@ -65,7 +65,7 @@ Approximate round trip times in milli-seconds:
 
 
 ---
-## 4 - Verify DNS Resolution
+## 4. Verify DNS Resolution
 
 Run powershell as administrador:
 
@@ -82,7 +82,7 @@ corp.test                                      A      600   Answer     10.10.10.
 ```
 
 ---
-## 5 - Validate DC discovery
+## 5. Validate DC discovery
 
 ```powershell
 nltest /dsgetdc:corp.test
@@ -104,7 +104,7 @@ The command completed successfully
 ```
 
 ---
-## 6 - Join the Domain
+## 6. Join the Domain
 
 1. Open: *Settings* → *System* → *About* → **Domain or workgroup**.
 2. Click **Change...**.
@@ -123,13 +123,13 @@ Password: <ADM_PASSWORD>
 
 
 ---
-## 7 - Log On with a Domain Account
+## 7. Log On with a Domain Account
 
 1. Select: `Other User`
 2. Sign in using: Username: `jaison-admin@corp.test`, Password: `<ADM_PASSWORD>`.
 
 ---
-## 8 - Verify Domain Membership
+## 8. Verify Domain Membership
 
 1. Open PowerShell as administrator and run:
 
@@ -144,7 +144,7 @@ Domain: corp.test
 ```
 
 ---
-## 9 - Verify the computer's trust relationship with Active Directory
+## 9. Verify the computer's trust relationship with Active Directory
 
 Open PowerShell as administrator and run: 
 
@@ -161,7 +161,7 @@ VERBOSE: The secure channel between the local computer and the domain corp.test 
 ```
 
 ---
-## 10 - Move WIN11-01 to the correct OU [IMPORTANT]
+## 10. Move WIN11-01 to the correct OU [IMPORTANT]
 
 1. On `DC01`, open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to: `corp.test` → `Computers` (This is the default container).

@@ -1,9 +1,8 @@
-## Purpose
-
+### Purpose
 Apply a default desktop wallpaper to domain users.
 
 ---
-## 1 - Create a folder for the wallpaper
+## 1. Create a folder for the wallpaper
 
 1. On `DC01`, create a folder:  `C:\Wallpapers`
 2. Copy an image into it.
@@ -14,7 +13,7 @@ Apply a default desktop wallpaper to domain users.
 > Microsoft's Desktop Wallpaper policy specifies JPEG (.jpg) and bitmap (.bmp) image formats. PNG may work in practice, but it is not explicitly documented for this policy.
 
 ---
-## 2 - Share the folder
+## 2. Share the folder
 
 1. Right-click the `Wallpapers` folder and select **Properties**.
 2. Go to the Sharing tab and click the **Advanced Sharing...** button.
@@ -28,7 +27,7 @@ Apply a default desktop wallpaper to domain users.
 10. Grant `Read & Execute` permissions.
 
 ---
-## 3 - Create the Desktop Wallpaper GPO
+## 3. Create the Desktop Wallpaper GPO
 
 1. Open Server Manager → Tools → Group Policy Management.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test` → `Corp`.
@@ -48,14 +47,14 @@ Apply a default desktop wallpaper to domain users.
 9. Click **Apply** → **OK**.
 
 ---
-## 4 - Prevent users from changing it
+## 4. Prevent users from changing it
 
 1. Navigate to *User Configuration* → *Policies* → *Administrative Templates* → *Control Panel* → *Personalization*.
 2. Open `Prevent changing desktop background` and set it to `Enabled`.
 3. Click **Apply** → **OK**.
 
 ---
-## 5 - Verification
+## 5. Verification
 
 1. On `WIN11-01`, log in using a domain account.
 2. Open PowerShell and run:

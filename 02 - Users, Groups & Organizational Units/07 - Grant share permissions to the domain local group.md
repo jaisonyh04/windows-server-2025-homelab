@@ -3,7 +3,7 @@
 Assign access to shared folders using Domain Local groups.
 
 ---
-### 1 - Create the shared folder
+## 1. Create the shared folder
 - On `DC01`, create a folder:
 
 ```
@@ -18,7 +18,7 @@ C:\File-sharing
 <img width="1275" height="763" alt="image" src="https://github.com/user-attachments/assets/54cdaa2e-063a-49ff-9ad1-0a2c3e8cc784" />
 
 ---
-### 2 - Set Up the Share (SMB)
+## 2. Set Up the Share (SMB)
 
 1. Right-click the `SysAdmins` folder and select **Properties**.
 2. Go to the **Sharing** tab and click the **Advanced Sharing...** button.
@@ -31,7 +31,7 @@ C:\File-sharing
 
 
 ---
-### 3 - Configure NTFS Security Permissions
+## 3. Configure NTFS Security Permissions
 
 1. In the same folder **Properties** window, go to the **Security** tab.
 2. Click **Edit...**, then **Add...**.
@@ -48,7 +48,7 @@ C:\File-sharing
 > 
 
 ---
-### 4 - Test delegated permissions
+## 4. Test delegated permissions
 
 1. On `WIN11-01` sign in as: `CORP\jsmith`
 2. Open File Explorer.
@@ -68,43 +68,4 @@ C:\File-sharing
 
 <img width="1275" height="763" alt="image" src="https://github.com/user-attachments/assets/5f800d3d-aa55-403b-9833-2fe10ca7169d" />
 
----
-### 5 - SMB Administrative Shares
-
-Windows automatically creates hidden administrative shares such as `C$`, `ADMIN$`, and `IPC$` for remote system administration.
-
-Administrators can access a remote computer's `C:` drive using its **UNC** path:
-
-```
-\\WIN11-01\C$
-```
-
-**Requirements:**
-
-- Administrative privileges on the remote computer.
-- Network connectivity and SMB access (TCP 445).
-- Windows Firewall configured to allow the required SMB traffic.
-
-Verification (PowerShell):
-
-On `WIN11-01`:
-
-```powershell
-Get-SmbShare -Special $true
-```
-
-Lists the special SMB shares on the local computer.
-
-On `DC01`:
-
-```powershell
-Test-NetConnection WIN11-01 -Port 445
-```
-
-Verifies SMB TCP connectivity to `WIN11-01`.
-
-
-> [!NOTE]
-> Administrative shares should only be accessible to authorized administrators. 
-> The `$` hides the share from normal browsing but does not provide security by itself.
 

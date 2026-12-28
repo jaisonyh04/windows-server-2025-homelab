@@ -3,7 +3,7 @@
 Delegate routine user account management tasks to the HelpDesk team.
 
 ---
-### Delegate Passwords Resets
+## 1. Delegate Passwords Resets
 
 1. Open Server Manager → Tools → Active Directory Users and Computers.
 2. Expand corp.test.
@@ -23,7 +23,7 @@ Delegate routine user account management tasks to the HelpDesk team.
 10. Repeat the same pattern for `Finance` and `Operations` OU.
 
 ---
-### Delegate account unlocking
+## 2. Delegate account unlocking
 
 1. Right-click `HR` → **Delegate Control**.
 2. Click **Next** → **Add...**.
@@ -43,7 +43,7 @@ Delegate routine user account management tasks to the HelpDesk team.
 10. Repeat the same pattern for `Finance` and `Operations` OU.
 
 ---
-### Test delegated permissions
+## 3. Test delegated permissions
 
 1. On `WIN11-01` sign in using test accounts for `GG_IT_HelpDesk` (dwilson / slee).
 2. Test the following:

@@ -2,7 +2,7 @@
 Practice common IT tasks when setting up a Windows 11 computer with Powershell commands.
 
 ---
-## 1. Setting up Windows 11 Virtual Machine with KVM / QEMU / libvirt.
+## 1. Deploy a Windows 11 Virtual Machine Using KVM / QEMU / libvirt
 
 1. On the Arch Linux host, open **Virtual Machine Manager**.
 2. Create a new virtual machine.
@@ -34,7 +34,7 @@ Configure:
 > - **VirtIO Network:** `NetKVM\w11\amd64`
 
 ---
-## 2. Setting up a hostname
+## 2. Setting Up a hostname
 
 ### Using the GUI
 
@@ -79,7 +79,7 @@ Expected result:
 ```
 
 ---
-## 3. Setting up a Static IPv4 Address
+## 3. Setting Up a Static IPv4 Address
 
 ### Identify the Current Network Configuration
 
@@ -91,7 +91,7 @@ ipconfig /all
 
 >Identify the Ethernet adapter, IPv4 address, subnet mask, default gateway and DNS servers.
 
-### Setting up a Static IPv4 Address Using the GUI
+### Setting Up a Static IPv4 Address Using the GUI
 
 1. Open: *Settings* (**Win** `+` **I**) → *Network & internet* → *Advanced network settings*.
 2. Click **Ethernet** → **More adapter options** → **Edit**.
@@ -128,7 +128,7 @@ Verify that the static IPv4 address has been applied and DHCP is disabled.
 5. Select **Obtain DNS server address automatically**.
 6. Click **OK** → **Close**.
 
-### Setting up a Static IPv4 Address Using the Command Line
+### Setting Up a Static IPv4 Address Using the Command Line
 
 Open Windows PowerShell as Administrator.
 

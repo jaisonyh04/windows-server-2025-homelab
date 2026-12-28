@@ -2,7 +2,7 @@
 All **IT** Department need access to the Software repository but only **SysAdmins** staff should be able to open the **Licenses** subfolder.
 
 ---
-## 1 - Configure the Security Groups
+## 1. Configure the Security Groups
 
 1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to: `corp.test` → `Corp` → `Groups`.
@@ -20,7 +20,7 @@ Where:
 - **RO** = Read Only
 
 ---
-## 2 - Configure the Software Share
+## 2. Configure the Software Share
 
 1. On `DC01`, create the **Software** folder and its **Licenses** subfolder: `C:\Software\Licenses`.
 2. Right-click *Software* → *Properties* → *Sharing* → *Advanced Sharing* → *Share this folder* → *Permissions*.
@@ -30,7 +30,7 @@ Where:
 6. Set **Applies to** to `This folder, subfolders and files`.
 
 ---
-## 3 - Restrict NTFS Permissions on Licenses
+## 3. Restrict NTFS Permissions on Licenses
 
 1. Right-click `Licenses` → **Properties → Security → Advanced**.
 2. Select **Disable inheritance → Convert inherited permissions into explicit permissions on this object**.
@@ -40,7 +40,7 @@ Where:
 6. Set **Applies to** to `This folder, subfolders and files`.
 
 ---
-## 4 - Verify Access from WIN11-01
+## 4. Verify Access from WIN11-01
 
 1. Sign in separately with a standard domain account from each team.
 2. Enter both paths directly in File Explorer:  `\\DC01\Software, \\DC01\Software\Licenses`.

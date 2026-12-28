@@ -1,10 +1,8 @@
 ### Purpose
 Configure Zabbix to send email notifications when monitoring problems are detected and recovery notifications when those problems are resolved.
 
-This procedure will use `DC01` to simulate a monitoring problem without interrupting critical Active Directory services.
-
 ---
-## 1 - Verify Service Failure Triggers
+## 1. Verify Service Failure Triggers
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click **Reset** to reset previous filters.
@@ -14,7 +12,7 @@ This procedure will use `DC01` to simulate a monitoring problem without interrup
 6. Repeat for **DNS**, **Netlogon**, **KDC**, **DFSR**, **ADWS**, **Windows Server Backup failed** and **Backup disk unavailable**.
 
 ---
-## 2 - Configure Email Media Type
+## 2. Configure Email Media Type
 
 1. Navigate to **Alerts** → **Media types** → **Create media type**.
 2. Configure the SMTP settings.
@@ -34,13 +32,8 @@ This procedure will use `DC01` to simulate a monitoring problem without interrup
 4. Verify that **Problem** and **Problem recovery** templates exist. Add them if missing.
 5. Click **Update**.
 
-> [!NOTE]
-> - Gmail requires an eligible account with two-step verification enabled to generate an App Password. 
-> - Do not use your regular Google account password.
-> - Zabbix also supports other SMTP providers and OAuth authentication.
-
 ---
-## 3 - Test Email Delivery
+## 3. Test Email Delivery
 
 1. Navigate to **Alerts** → **Media types**.
 2. Locate `Email`.
@@ -58,7 +51,7 @@ This procedure will use `DC01` to simulate a monitoring problem without interrup
 7. Verify that the email arrives in your inbox.
 
 ---
-## 4 - Configure User Media
+## 4. Configure User Media
 
 1. Navigate to **Users** → **Users**.
 2. Select `Admin`.
@@ -81,7 +74,7 @@ This procedure will use `DC01` to simulate a monitoring problem without interrup
 > User media defines the notification destination for a specific Zabbix user.
 
 ---
-## 5 - Configure Trigger Action
+## 5. Configure Trigger Action
 
 1. Navigate to **Alerts** → **Actions** → **Trigger actions**.
 2. Click **Create action**.
@@ -137,7 +130,7 @@ This procedure will use `DC01` to simulate a monitoring problem without interrup
 
 ---
 
-## 6 - Test Problem Notifications
+## 6. Test Problem Notifications
 
 On `DC01`, open PowerShell as Administrator.
 
@@ -165,7 +158,7 @@ Expected status: `Stopped`.
 > The detection time depends on the existing agent availability trigger configuration.
 
 ---
-## 7 - Test Recovery Notifications
+## 7. Test Recovery Notifications
 
 On `DC01`, start the Zabbix Agent 2 service:
 
@@ -186,7 +179,7 @@ Expected status: `Running`.
 3. Verify that a recovery notification arrives by email.
 
 ---
-## 8 - Verify Notification History
+## 8. Verify Notification History
 
 1. Navigate to **Reports** → **Action log**.
 2. Review the problem and recovery notifications.

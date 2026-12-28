@@ -1,8 +1,8 @@
-## Purpose
+### Purpose
 Implement a stricter password policy for privileged administrative accounts without modifying the existing *Default Domain Policy*.
 
 ---
-## 1 - Create a Global Security Group for Privileged Accounts
+## 1. Create a Global Security Group for Privileged Accounts
 
 1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to: `corp.test` → `Corp` → `Groups`.
@@ -24,7 +24,7 @@ Implement a stricter password policy for privileged administrative accounts with
 
 
 ---
-## 2 - Create the Fine-Grained Password Policy
+## 2. Create the Fine-Grained Password Policy
 
 1. Open *Active Directory Users and Computers* → *Active Directory Administrative Center*.
 2. Navigate to: `corp (local)` → `System` → `Password Settings Container`.
@@ -55,7 +55,7 @@ Implement a stricter password policy for privileged administrative accounts with
 
 
 ---
-## 3 - Test Password Policy Enforcement
+## 3. Test Password Policy Enforcement
 
 - [ ] Create a temporary standard user account named `fgpp-test`.
 - [ ] Add the account to `GG_Privileged_Accounts`.

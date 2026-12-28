@@ -2,7 +2,7 @@
 Recurring lockout issue.
 
 ---
-## 1 - Find the computer causing the issue
+## 1. Find the computer causing the issue
 
 1. On `DC01` open `Event Viewer` (`Win` **+** `R` → `eventvwr.msc`).
 2. Navigate to: *Windows Logs* → Click on *Security*.
@@ -16,7 +16,7 @@ Recurring lockout issue.
 <img width="1271" height="764" alt="Screenshot_20261118_233133" src="https://github.com/user-attachments/assets/51e81202-baf7-4fba-9029-1b678e576f9f" />
 
 ---
-## 2 - Resolve the Issue
+## 2. Resolve the Issue
 
 1. Go to the computer identified in the previous step.
 2. Restart the computer to clear any existing authentication sessions.
@@ -26,7 +26,7 @@ Recurring lockout issue.
 6. If the user signs in on multiple devices, update the password on each device.
 
 ---
-## 3 - Verify the resolution
+## 3. Verify the resolution
 
 1. Ask the user to continue working normally for several minutes.
 2. On `DC01`, monitor the **Security** log for new **Event ID 4740** entries.

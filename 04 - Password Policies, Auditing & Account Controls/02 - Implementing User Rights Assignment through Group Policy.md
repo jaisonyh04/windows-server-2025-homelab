@@ -1,8 +1,8 @@
-## Purpose
+### Purpose
 Assign and restrict user rights to enhance security.
 
 ---
-## 1 - Configure User Rights Assignment for Domain Controllers
+## 1. Configure User Rights Assignment for Domain Controllers
 
 1. Open *Server Manager* → *Tools* → *Group Policy Management*.
 2. Navigate to `Forest: corp.test` → `Domains` → `corp.test`.
@@ -29,7 +29,7 @@ Computer Configuration
 12. Add: `BUILTIN\Administrators`.
 
 ---
-## 2 - Testing deny log on locally
+## 2. Testing deny log on locally
 
 1. On `DC01` sign-out from Admin account.
 2. Sign-in using test accounts for `GG_IT_HelpDesk`, `GG_HR`, `GG_Finance` and `GG_Operations`.
@@ -38,7 +38,7 @@ Computer Configuration
 <img width="1277" height="763" alt="image" src="https://github.com/user-attachments/assets/778fc493-5758-4481-85ef-bb4c8d5f66c8" />
 
 ---
-## 3 - Testing Allow log on through Remote Desktop Services
+## 3. Testing Allow log on through Remote Desktop Services
 
 1. Verify *Remote Desktop* is enabled on `DC01`.
 2. On `WIN11-01`, sign-in as `dwilson`, `mjohnson`, `janderson` and `dmiller`.

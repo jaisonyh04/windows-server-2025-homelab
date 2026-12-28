@@ -2,7 +2,7 @@
 Configure Zabbix to monitor Windows Server Backup on `DC01`, detect backup disk unavailability, and collect backup success and failure events from Windows Event Logs.
 
 ---
-## 1 - Configure Backup Event Monitoring
+## 1. Configure Backup Event Monitoring
 
 ### Create the Backup Events Item
 
@@ -32,7 +32,7 @@ Configure Zabbix to monitor Windows Server Backup on `DC01`, detect backup disk 
 |`skip`|Ignores existing historical events when monitoring begins|
 
 ---
-## 2 - Configure Backup Failure Trigger
+## 2. Configure Backup Failure Trigger
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click **Reset** to reset previous filters.
@@ -55,7 +55,7 @@ Configure Zabbix to monitor Windows Server Backup on `DC01`, detect backup disk 
 > The `logeventid()` function evaluates the event ID of the most recently collected log entry.
 
 ---
-## 3 - Configure Backup Disk Availability Monitoring
+## 3. Configure Backup Disk Availability Monitoring
 
 ### Verify the Backup Disk GUID
 
@@ -81,7 +81,7 @@ Get-CimInstance -Namespace root/Microsoft/Windows/Storage `
 > [!NOTE]
 > The `MSFT_Disk` WMI class provides access to GPT disk identifiers and disk availability information.
 
-### **Create the Backup Disk Item**
+### Create the Backup Disk Item
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click **Reset** to reset previous filters.
@@ -123,7 +123,7 @@ return JSON.parse(value).length > 0 ? 1 : 0;
 |`0`|Backup disk missing or offline|
 
 ---
-## 4 - Configure Backup Disk Failure Trigger
+## 4. Configure Backup Disk Failure Trigger
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click the ellipsis (**...**) next to `DC01`.
@@ -152,7 +152,7 @@ return JSON.parse(value).length > 0 ? 1 : 0;
 6. Verify that **Windows Server Backup - Disk availability** returns `1`.
 
 ---
-## 5 - Verify Backup Event Collection
+## 5. Verify Backup Event Collection
 
 On `DC01`:
 

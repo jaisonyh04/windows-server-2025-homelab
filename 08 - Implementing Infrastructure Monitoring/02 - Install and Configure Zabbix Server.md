@@ -1,67 +1,51 @@
 ### Purpose
 Install and configure *Zabbix Server* on `zabbix01` to provide centralized infrastructure monitoring for `DC01`.
 
-Software stack:
-
-|Component|Technology|
-|---|---|
-|Operating system|Ubuntu Server 26.04.1 LTS|
-|Monitoring platform|Zabbix|
-|Database server|PostgreSQL|
-|Web server|Apache|
-|Web frontend|PHP|
-|Monitoring agent|Zabbix Agent 2|
-|Server IP address|`10.10.10.20`|
-
-
 > [!NOTE]
 > - **PostgreSQL** will store monitoring data, configuration, events, and historical metrics. 
 > - **Apache** will serve the Zabbix web interface, accessible from the Arch Linux host.
 
 ---
-## 1 - Install the Zabbix Repository
+## 1. Install the Zabbix Repository
 
 1. Download the official repository package:
 
-```
+```bash
 wget https://repo.zabbix.com/zabbix/8.0/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_8.0-1+ubuntu26.04_all.deb
 ```
 
 2. Install the repository package:
 
-```
+```bash
 sudo dpkg -i zabbix-release_8.0-1+ubuntu26.04_all.deb
 ```
 
 3. Update the APT package index:
 
-```
+```bash
 sudo apt update
 ```
 
 4. Verify the available Zabbix version and repository:
 
-```
+```bash
 apt-cache policy zabbix-server-pgsql
 ```
 
 >The candidate version should belong to the `8.0` series and originate from `repo.zabbix.com`.
 
-> [!NOTE]
-> The `zabbix-release` package configures the official Zabbix APT repository. It does not install Zabbix Server itself.
-
 ---
-## 2 - Install Zabbix and PostgreSQL
+## 2. Install Zabbix and PostgreSQL
 
 1. Install PostgreSQL:
 
-```
+```bash
 sudo apt install postgresql
 ```
 
 2. Install the Zabbix components:
 
-```
+```bash
 sudo apt install zabbix-server-pgsql zabbix-frontend-php php-pgsql zabbix-apache-conf zabbix-sql-scripts zabbix-agent2
 ```
 
@@ -79,7 +63,7 @@ sudo apt install zabbix-server-pgsql zabbix-frontend-php php-pgsql zabbix-apache
 
 3. Verify PostgreSQL:
 
-```
+```bash
 sudo systemctl status postgresql
 pg_lsclusters
 ```
@@ -87,18 +71,18 @@ pg_lsclusters
 >The PostgreSQL cluster should report `online`.
 
 ---
-## 3 - Create the Zabbix Database
+## 3. Create the Zabbix Database
 
 1. Create the PostgreSQL user:
 
-```
+```bash
 sudo -u postgres createuser --pwprompt zabbix
 ```
 
 2. Enter and confirm a dedicated database password.
 3. Create the database:
 
-```
+```bash
 sudo -u postgres createdb -O zabbix zabbix
 ```
 
@@ -112,24 +96,24 @@ sudo -u postgres createdb -O zabbix zabbix
 
 4. Verify database authentication:
 
-```
+```bash
 psql -h localhost -U zabbix -d zabbix
 ```
 
 5. Exit the PostgreSQL interactive shell:
 
-```
+```bash
 \q
 ```
 
 > The PostgreSQL user `zabbix` is a database role, separate from the Linux system account named `zabbix`.
 
 ---
-## 4 - Import the Initial Database Schema
+## 4. Import the Initial Database Schema
 
 1. Import the Zabbix database schema and initial data:
 
-```
+```bash
 zcat /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz | psql -h localhost -U zabbix -d zabbix -v ON_ERROR_STOP=1
 ```
 
@@ -137,18 +121,18 @@ zcat /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz | psql -h localhost 
 3. Wait until the import completes.
 4. Verify that the database tables were created:
 
-```
+```bash
 psql -h localhost -U zabbix -d zabbix -c '\dt'
 ```
 
 >The output should display multiple Zabbix database tables.
 
 ---
-## 5 - Configure Zabbix Server
+## 5. Configure Zabbix Server
 
 1. Open the Zabbix Server configuration file:
 
-```
+```bash
 sudo nano /etc/zabbix/zabbix_server.conf
 ```
 
@@ -168,41 +152,41 @@ DBPassword=<DB_PASSWORD>
 - `Ctrl + X` — Exit.
 
 ---
-## 6 - Start and Enable Services
+## 6. Start and Enable Services
 
 1. Start or restart the required services:
 
-```
+```bash
 sudo systemctl restart zabbix-server zabbix-agent2 apache2
 ```
 
 2. Enable the services to start automatically at boot:
 
-```
+```bash
 sudo systemctl enable postgresql zabbix-server zabbix-agent2 apache2
 ```
 
 ---
-## 7 - Verify the Installation
+## 7. Verify the Installation
 
-### 7.1 - Verify service status
+### Verify service status
 
-```
+```bash
 systemctl is-active postgresql zabbix-server zabbix-agent2 apache2
 ```
 
 Expected output:
 
-```
+```bash
 active
 active
 active
 active
 ```
 
-### 7.2 - Verify listening ports
+### Verify listening ports
 
-```
+```bash
 sudo ss -lnt
 ```
 
@@ -215,9 +199,9 @@ Expected listening ports:
 |TCP 10050|Zabbix Agent 2|
 |TCP 10051|Zabbix Server|
 
-### 7.3 - Verify Zabbix Server logs
+### Verify Zabbix Server logs
 
-```
+```bash
 sudo tail -n 30 /var/log/zabbix/zabbix_server.log
 ```
 

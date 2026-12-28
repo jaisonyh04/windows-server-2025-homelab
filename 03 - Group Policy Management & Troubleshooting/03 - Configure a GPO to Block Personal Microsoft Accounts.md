@@ -1,4 +1,4 @@
-## Purpose
+### Purpose
 
 Prevent users from adding or signing in with personal Microsoft accounts on domain-joined computers.
 

@@ -2,7 +2,7 @@
 Configure Zabbix to monitor critical Active Directory Domain Services and DNS services on `DC01`, detect service failures, and verify DNS functionality.
 
 ---
-## 1 - Identify Critical Windows Services
+## 1. Identify Critical Windows Services
 
 On `DC01`, open PowerShell and run:
 
@@ -24,7 +24,7 @@ Running  NTDS               Active Directory Domain Services
 ```
 
 ---
-## 2 - Verify Existing Windows Service Monitoring
+## 2. Verify Existing Windows Service Monitoring
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click the ellipsis (**...**) next to `DC01` → **Discovery**.
@@ -34,7 +34,7 @@ Running  NTDS               Active Directory Domain Services
 6. Allow a few minutes for discovery to complete.
 
 ---
-## 3 - Verify Active Directory Service Monitoring
+## 3. Verify Active Directory Service Monitoring
 
 1. Navigate to **Monitoring** → **Latest data**.
 2. Click **Reset** to reset previous filters.
@@ -53,7 +53,7 @@ Running  NTDS               Active Directory Domain Services
 |State of service "ADWS"|Running (0)|
 
 ---
-## 4 - Verify Service Failure Triggers
+## 4. Verify Service Failure Triggers
 
 1. Navigate to Data collection → Hosts.
 2. Click the ellipsis (**...**) next to `DC01` → Click **Triggers**.
@@ -62,13 +62,9 @@ Running  NTDS               Active Directory Domain Services
 5. Repeat for **DNS**, **Netlogon**, **KDC**, **DFSR**, and **ADWS**.
 
 ---
-## 5 - Configure DNS Resolution Monitoring
+## 5. Configure DNS Resolution Monitoring
 
-> [!NOTE]
-> A running DNS service does not necessarily mean that DNS queries are being resolved successfully. 
-> Configure additional items to verify actual DNS functionality.
-
-### 5.1 - Create the DNS A Record Item
+### Create the DNS A Record Item
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click the ellipsis (**...**) next to `Zabbix server` → **Items** → **Create item**.
@@ -87,7 +83,7 @@ Running  NTDS               Active Directory Domain Services
 6. Expected result: `1`.
 7. Click **Close (X)** → **Add**.
 
-### 5.2 - Create the Active Directory SRV Record Item
+### Create the Active Directory SRV Record Item
 
 Repeat the previous procedure with the following parameters:
 
@@ -105,12 +101,12 @@ Repeat the previous procedure with the following parameters:
 > These items are configured on the `Zabbix server` host rather than `DC01` so that DNS queries originate from Ubuntu, independently verifying DNS functionality over the network.
 
 ---
-## 6 - Configure DNS Failure Triggers
+## 6. Configure DNS Failure Triggers
 
 1. Navigate to **Data collection** → **Hosts**.
 2. Click the ellipsis (**...**) next to `Zabbix server` → **Triggers** → **Create trigger**.
 
-### 6.1 - DNS A Record Failure
+### DNS A Record Failure
 
 | Setting    | Value                                                            |
 | ---------- | ---------------------------------------------------------------- |
@@ -120,7 +116,7 @@ Repeat the previous procedure with the following parameters:
 | Enabled    | Checked                                                          |
 - Click **Add**.
 
-### 6.2 - Active Directory SRV Record Failure
+### Active Directory SRV Record Failure
 
 Create another trigger:
 
@@ -137,7 +133,7 @@ Create another trigger:
 <img width="1461" height="114" alt="Screenshot_20261205_195643" src="https://github.com/user-attachments/assets/26261009-b793-4d87-88a4-a9bdb3eececa" />
 
 ---
-## 7 - Verify DNS Monitoring
+## 7. Verify DNS Monitoring
 
 1. Navigate to **Monitoring** → **Latest data**.
 2. Click **Reset** to reset the filters.

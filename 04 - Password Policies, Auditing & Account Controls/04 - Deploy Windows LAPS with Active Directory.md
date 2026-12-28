@@ -1,5 +1,4 @@
 ### Purpose
-
 Configure Windows LAPS for computers in the `Computers` OU and its child OUs, including `Desktops` and `Laptops`, where Group Policy inheritance applies.
 Each computer backs up the encrypted password of its **built-in local Administrator account** to Active Directory. 
 A Domain Admin can retrieve it when needed. 
@@ -23,12 +22,8 @@ Other members of the local **Administrators** group keep their own passwords.
 - The account used for the schema update is a member of **Schema Admins**. By default, the forest-root `CORP\Administrator` account is a member.
 - The domain functional level is **Windows Server 2016 or higher** to support encrypted password backup.
 
-### Information source
-
-- [Get started with Windows LAPS and Windows Server Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory)
-
 ---
-## 1 - Verify the workstation OU and Domain Functional Level
+## 1. Verify the workstation OU and Domain Functional Level
 
 On `DC01`, open Windows PowerShell as administrator and run:
 
@@ -62,7 +57,7 @@ corp.test Windows2025Domain
 ```
 
 ---
-## 2 - Update the Windows Server Active Directory Schema
+## 2. Update the Windows Server Active Directory Schema
 
 Before you can use Windows LAPS, you must update the Windows Server Active Directory schema.
 
@@ -78,7 +73,7 @@ Update-LapsADSchema -Verbose
 > Continue only after `Update-LapsADSchema` completes successfully.
 
 ---
-## 3 - Grant the managed device permission to update its password
+## 3. Grant the managed device permission to update its password
 
 When you use Windows LAPS to manage a password on a device, that managed device needs to be granted permission to update its password. You can perform this action by setting inheritable permissions on the organizational unit (OU) that contains the device.
 
@@ -92,7 +87,7 @@ Set-LapsADComputerSelfPermission -Identity 'OU=Computers,OU=Corp,DC=corp,DC=test
 > This grants computers in that OU permission to back up their **own** LAPS passwords to Active Directory.
 
 ---
-## 4 - Configure the Windows LAPS GPO
+## 4. Configure the Windows LAPS GPO
 
 1. On `DC01`, open *Server Manager* → *Tools* → *Group Policy Management*.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test` → `Corp` → `Computers`.
@@ -117,7 +112,7 @@ Set-LapsADComputerSelfPermission -Identity 'OU=Computers,OU=Corp,DC=corp,DC=test
 <img width="1277" height="766" alt="Screenshot_20261206_191819" src="https://github.com/user-attachments/assets/f0dc5fb5-92fe-453f-afbe-7037a525b542" />
 
 ---
-## 5 - Apply the Policy and Verify Backup
+## 5. Apply the Policy and Verify Backup
 
 1. On `WIN11-01`, open Windows PowerShell as administrator and run:
 
@@ -140,7 +135,7 @@ Invoke-LapsPolicyProcessing
 <img width="1277" height="765" alt="Screenshot_20261206_192208" src="https://github.com/user-attachments/assets/3de9fd4d-0d11-4a5b-b867-b14654cadb10" />
 
 ---
-## 6 - Retrieve the Password
+## 6. Retrieve the Password
 
 On `DC01`, run the following as a Domain Admin:
 

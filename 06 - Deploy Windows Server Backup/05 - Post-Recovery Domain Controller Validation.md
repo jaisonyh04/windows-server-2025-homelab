@@ -174,10 +174,3 @@ TcpTestSucceeded : True
 gpupdate /force
 gpresult /r
 ```
-
----
-## Official documentation
-
-- [Microsoft Performing a full server recovery](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-perform-full-server-recovery)
-- [Microsoft Performing an authoritative synchronization of DFSR-replicated SYSVOL](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-authoritative-recovery-sysvol)
-- [Microsoft Perform initial Active Directory recovery](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery)

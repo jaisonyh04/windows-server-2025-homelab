@@ -2,7 +2,7 @@
 A user is unable to log in and receives a message that their account is locket out.
 
 ---
-## 1 - Lock the User Account
+## 1. Lock the User Account
 To simulate a real Help Desk ticket, intentionally lock a user account.
 
 1. On `WIN11-01` Sign out of Windows.
@@ -17,7 +17,7 @@ To simulate a real Help Desk ticket, intentionally lock a user account.
 <img width="1273" height="765" alt="image" src="https://github.com/user-attachments/assets/5c98a530-2b77-4a9a-8a60-63fbb3cefe39" />
 
 ---
-## 2 - Verify the Account Status
+## 2. Verify the Account Status
 
 1. On `DC01` Open *Server Manager* → *Tools* → *Active Directory Users and Computers* → `corp.test`.
 2. Right-click `corp.test` → **Find...**.
@@ -33,7 +33,7 @@ This account is currently locked out on this Active Directory Domain Controller.
 
 
 ---
-## 3 - Unlock the Account
+## 3. Unlock the Account
 
 1. If the user remember the password just check `Unlock account` → **Apply** → **OK**.
 2. If the user doesn't remember the password, right click the user name → **Reset Password...**.
@@ -42,7 +42,7 @@ This account is currently locked out on this Active Directory Domain Controller.
 5. Click **OK** → **OK**.
 
 ---
-## 4 - Test the Resolution
+## 4. Test the Resolution
 
 1. Return to `WIN11-01`.
 2. At the sign-in screen, sign in using the temporary password.

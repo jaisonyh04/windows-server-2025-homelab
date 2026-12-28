@@ -2,18 +2,6 @@
 Perform a **Bare Metal Recovery (BMR)** using Windows Recovery Environment (WinRE) to restore the server, including its operating system, Active Directory Domain Services, DNS, applications and backed-up data.
 The backup resides on a separate virtual disk attached to the original `DC01`.
 
-### Lab Environment
-
-|Component|Configuration|
-|---|---|
-|Server|`DC01`|
-|Operating system|Windows Server 2025|
-|Active Directory domain|`corp.test`|
-|IP address|`10.10.10.10`|
-|Hypervisor|KVM / QEMU / libvirt|
-|Recovery method|Bare Metal Recovery|
-|Backup software|Windows Server Backup|
-
 ---
 ## 1. Verify the Full Server Backup
 

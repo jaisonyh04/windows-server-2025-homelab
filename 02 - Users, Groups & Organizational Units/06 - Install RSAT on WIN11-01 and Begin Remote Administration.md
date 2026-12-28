@@ -23,7 +23,7 @@ To use Remote Server Administration Tools, you need the following prerequisites:
 5. `WIN11-01` is joined to `corp.test` and uses `10.10.10.10` for DNS.
 
 ---
-## 1 - Install RSAT (Remote Server Administration Tools)
+## 1. Install RSAT (Remote Server Administration Tools)
 
 1. On `WIN11-01` sign in as `jaison-admin@corp.test`.
 2. Go to Settings → System → Optional features → View features → See available features.
@@ -37,7 +37,7 @@ To use Remote Server Administration Tools, you need the following prerequisites:
 6. Open **Windows Tools** and verify that Active Directory Users and Computers, DNS, Group Policy Management, and Server Manager are available.
 
 ---
-## 2 - Verify Remote Management and Firewall Rules on DC01
+## 2. Verify Remote Management and Firewall Rules on DC01
 
 1. On `DC01`, open *Server Manager* → *Local Server*.
 2. Verify that *Remote management* shows `Enabled`.
@@ -69,7 +69,7 @@ ProductVersion  : OS: 0.0.0 SP: 0.0 Stack: 3.0
   - Core Network Diagnostics – ICMP Echo Request (ICMPv4-In)
 
 ---
-## 3 - Begin Remote Server Administration Using Server Manager
+## 3. Begin Remote Server Administration Using Server Manager
 
 1. On `WIN11-01`, open *Server Manager* → *Manage* → *Add Servers*.
 2. Select the **Active Directory** tab.

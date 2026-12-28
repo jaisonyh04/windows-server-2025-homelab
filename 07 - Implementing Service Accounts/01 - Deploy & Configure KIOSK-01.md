@@ -1,4 +1,4 @@
-## Purpose
+### Purpose
 Configure a single-purpose computer to display a specific web page without human intervention.
 
 - Use a service account as login account.
@@ -8,7 +8,7 @@ Configure a single-purpose computer to display a specific web page without human
 - Restrict logon for service account.
 
 ---
-## 1 - Create a Service Account
+## 1. Create a Service Account
 
 1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to `corp.test` → `Corp` → `Service Accounts`.
@@ -31,7 +31,7 @@ Dedicated service account for automatic logon and website display.
 ```
 
 ---
-## 2 - Create a New Client
+## 2. Create a New Client
 
 1. Create a new Windows Pro or Enterprise client.
 2. Rename it `KIOSK-01`.
@@ -41,7 +41,7 @@ Dedicated service account for automatic logon and website display.
 6. On `KIOSK-01`, sign-in as `svc_website`.
 
 ---
-## 3 - Download and Install Sysinternals
+## 3. Download and Install Sysinternals
 
 1. On `KIOSK-01`, download *Microsoft Sysinternals Autologon*: [sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon)
 2. Extract the downloaded ZIP file.
@@ -59,7 +59,7 @@ Dedicated service account for automatic logon and website display.
 8. Verify that Windows automatically signs in as `CORP\svc_website`.
 
 ---
-## 4 - Configure the Browser to Display a Specific Website
+## 4. Configure the Browser to Display a Specific Website
 
 Perform the following steps while signed in as `CORP\svc_website`.
 
@@ -73,7 +73,7 @@ Perform the following steps while signed in as `CORP\svc_website`.
 8. Verify that the configured website opens automatically.
 
 ---
-## 5 - Configure Google Chrome to Start in Full-Screen Mode
+## 5. Configure Google Chrome to Start in Full-Screen Mode
 
 1. Create a Google Chrome shortcut on the desktop.
 2. Right-click the shortcut → **Properties**.
@@ -85,7 +85,7 @@ Perform the following steps while signed in as `CORP\svc_website`.
 8. Verify Google Chrome start in full-screen mode.
 
 ---
-## 6 - Configure Google Chrome to Launch Automatically at Logon
+## 6. Configure Google Chrome to Launch Automatically at Logon
 
  1. Press `Win + R`.
 2. Enter: 
@@ -100,10 +100,7 @@ shell:startup
 6. Verify that the service account automatically signs in and Google Chrome launches in full-screen mode.
 
 ---
-## 7 - Configure Power Management
-
-### Purpose
-Prevent the computer and display from entering sleep mode during normal operation.
+## 7. Configure Power Management
 
 1. Open **Settings** → **System** → **Power & Sleep** (or **Power**).
 2. Configure:
@@ -117,7 +114,7 @@ Prevent the computer and display from entering sleep mode during normal operatio
 6. Verify that the power settings persist.
 
 ---
-## 8 - Create the All Employees Security Group
+## 8. Create the All Employees Security Group
 
 1. Open *Server Manager* → *Tools* → *Active Directory Users and Computers*.
 2. Navigate to: `Corp` → `Groups`.
@@ -130,7 +127,7 @@ Prevent the computer and display from entering sleep mode during normal operatio
 9. Click **Apply** → **OK**.
 
 ---
-## 9 - Create a GPO to Restrict Logon Locally
+## 9. Create a GPO to Restrict Logon Locally
 
 1. On `DC01`, open *Server Manager* → *Tools* → *Group Policy Management*.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test`.
@@ -158,7 +155,7 @@ Computer Configuration
 14. Select `Restrict Logon to Service Accounts` → **OK**.
 
 ---
-## 10 - Force the GPO on KIOSK-01
+## 10. Force the GPO on KIOSK-01
 
 1. On `KIOSK-01`, open an elevated PowerShell session: 
 
@@ -175,50 +172,9 @@ gpresult /scope computer /r
 Example output:
 
 ```powershell
-RSOP data for  on KIOSK-01 : Logging Mode
-------------------------------------------
-
-OS Configuration:            Member Workstation
-OS Version:                  10.0.19045
-Site Name:                   Default-First-Site-Name
-Roaming Profile:
-Local Profile:
-Connected over a slow link?: No
-
-
-COMPUTER SETTINGS
-------------------
-    CN=KIOSK-01,OU=Kiosk,OU=Computers,OU=Corp,DC=corp,DC=test
-    Last time Group Policy was applied: 11/29/2026 at 1:24:06 AM
-    Group Policy was applied from:      DC01.corp.test
-    Group Policy slow link threshold:   500 kbps
-    Domain Name:                        CORP
-    Domain Type:                        Windows 2008 or later
-
-    Applied Group Policy Objects
+Applied Group Policy Objects
     -----------------------------
-        Local Admins
-        Block Personal Microsoft Accounts
         Restrict Logon to Service Accounts
-        Default Domain Policy
-
-    The following GPOs were not applied because they were filtered out
-    -------------------------------------------------------------------
-        Local Group Policy
-            Filtering:  Not Applied (Empty)
-
-    The computer is a part of the following security groups
-    -------------------------------------------------------
-        BUILTIN\Administrators
-        Everyone
-        BUILTIN\Users
-        NT AUTHORITY\NETWORK
-        NT AUTHORITY\Authenticated Users
-        This Organization
-        KIOSK-01$
-        Domain Computers
-        Authentication authority asserted identity
-        System Mandatory Level
 ```
 
 

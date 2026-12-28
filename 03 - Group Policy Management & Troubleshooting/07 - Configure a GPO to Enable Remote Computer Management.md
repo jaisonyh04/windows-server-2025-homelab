@@ -11,7 +11,7 @@ Restrict remote management firewall exceptions to `DC01` and `WIN11-01`.
 - An administrative account with appropriate permissions.
 
 ---
-## 1 - Verify the Administration Computers' IP Addresses
+## 1. Verify the Administration Computers' IP Addresses
 
 1. On `DC01` and `WIN11-01`, open PowerShell and run:
 
@@ -30,7 +30,7 @@ ipconfig
 > Both administration computers must use static or reserved IPv4 addresses to prevent remote management connectivity issues caused by IP address changes.
 
 ---
-## 2 - Configure the GPO
+## 2. Configure the GPO
 
 1. Open *Server Manager* → *Tools* → *Group Policy Management*.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test`.
@@ -59,7 +59,7 @@ ipconfig
 19. Select `Remote Computer Management` → **OK**.
 
 ---
-## 3 - Configure Firewall Rule Scope
+## 3. Configure Firewall Rule Scope
 
 1. Right-click the firewall rule → **Properties**.
 2. Open the **Scope** tab.
@@ -75,7 +75,7 @@ ipconfig
 Repeat the procedure for all newly created inbound firewall rules.
 
 ---
-## 4 - Verification
+## 4. Verification
 
 ### Verify the GPO
 

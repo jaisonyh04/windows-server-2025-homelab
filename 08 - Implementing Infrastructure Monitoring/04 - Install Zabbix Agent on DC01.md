@@ -2,7 +2,7 @@
 Install and configure Zabbix Agent 2 on `DC01` to allow Zabbix Server to collect Windows Server performance metrics, service availability, and system information.
 
 ---
-## **1 - Download Zabbix Agent 2**
+## 1. Download Zabbix Agent 2
 
 1. Log in to `DC01` using an administrative account.
 2. Open the [official Zabbix Agent download page](https://www.zabbix.com/download_agents/?utm_source=chatgpt.com).
@@ -20,7 +20,7 @@ Install and configure Zabbix Agent 2 on `DC01` to allow Zabbix Server to collect
 4. Download **Zabbix Agent 2 v8.0.0**.
 
 ---
-## 2 - Install Zabbix Agent 2
+## 2. Install Zabbix Agent 2
 
 1. Run the downloaded MSI installer.
 2. Click **Next**.
@@ -44,7 +44,7 @@ Install and configure Zabbix Agent 2 on `DC01` to allow Zabbix Server to collect
 > The configured host name (`DC01`) must match the host name registered in the Zabbix web interface for active checks to work.
 
 ---
-## 3 - Verify the Agent Configuration
+## 3. Verify the Agent Configuration
 
 1. Navigate to:
 
@@ -70,7 +70,7 @@ ListenPort=10050
 |`ListenPort`|Port used for incoming passive checks|
 
 ---
-## 4 - Verify the Windows Service
+## 4. Verify the Windows Service
 
 1. Open **Run** (`Win + R`) → `services.msc`.
 2. Locate **Zabbix Agent**.
@@ -88,7 +88,7 @@ Get-Service -DisplayName "Zabbix Agent 2"
 ```
 
 ---
-## 5 - Verify Windows Firewall Configuration
+## 5. Verify Windows Firewall Configuration
 
 1. Open **Run** (`Win + R`) → `wf.msc` → **Inbound Rules**.
 2. Locate the firewall rule created by the Zabbix installer.
@@ -111,9 +111,9 @@ If the installer did not create a firewall rule, create an inbound port rule wit
 | Profile           | Domain                   |
 
 ---
-## 6 - Verify Network Connectivity
+## 6. Verify Network Connectivity
 
-### 6.1 - Verify active check connectivity
+### Verify active check connectivity
 
 On `DC01`, open PowerShell:
 
@@ -127,7 +127,7 @@ Expected result:
 TcpTestSucceeded : True
 ```
 
-### 6.2 - Verify passive check connectivity
+### Verify passive check connectivity
 
 On `zabbix01`, install the Zabbix testing utility:
 

@@ -1,9 +1,8 @@
 ### Objective
-
 Prevent users from using USB storage devices.
 
 ---
-## 1 - Configure the GPO
+## 1. Configure the GPO
 
 1. Open Server Manager → Tools → Group Policy Management.
 2. Navigate to: `Forest: corp.test` → `Domains` → `corp.test` → `Corp` → `Computers`.
@@ -16,7 +15,7 @@ Prevent users from using USB storage devices.
 9. Click **Apply** → **OK**.
 
 ---
-## 2 - Verification
+## 2. Verification
 
 1. On `WIN11-01`, log in using a domain account.
 2. Open PowerShell and run:
@@ -45,7 +44,7 @@ Expected output:
 
 
 ---
-## 3 - Understanding the policy
+## 3. Understanding the policy
 
 | Device                | Effect of this GPO           |
 | --------------------- | ---------------------------- |
