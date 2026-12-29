@@ -28,10 +28,12 @@ Create a new Active Directory user account for a new hire in the HR department.
 3. Configure the following attributes:
    - Job title: `HR Assistant`
    - Department: `Human Resources`
-4. Select the **Member Of** tab.
-5. Click **Add** and enter `GG_HR`.
-6. Click **Check Names** → **OK**.
-7. Click **Apply** → **OK**.
+4. Select the **General** tab.
+5. In the **E-mail** field, enter `anaranjo@corp.test`.
+6. Select the **Member Of** tab.
+7. Click **Add** and enter `GG_HR`.
+8. Click **Check Names** → **OK**.
+9. Click **Apply** → **OK**.
 
 ## 4. Verification
 
