@@ -23,7 +23,7 @@ Create a new Active Directory user account for a new hire in the HR department.
 
 ## 3. Configure user properties
 
-1. Right-click **Taylor Nguyen** → **Properties**.
+1. Right-click **Ana Naranjo** → **Properties**.
 2. Select the **Organization** tab.
 3. Configure the following attributes:
    - Job title: `HR Assistant`
