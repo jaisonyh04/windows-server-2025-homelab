@@ -1,6 +1,5 @@
 ### Purpose
-Deploy Active Directory Certificate Services (AD CS).
-Configure certificate templates and automatic certificate enrollment through Group Policy to support certificate-based authentication.
+Deploy and configure Active Directory Certificate Services (AD CS).
 
 ---
 ## 1. Install Active Directory Certificate Services
